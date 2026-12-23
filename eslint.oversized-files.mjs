@@ -4,9 +4,7 @@
  */
 export const oversizedFiles = [
   "app/\\(main\\)/cars/\\[id\\]/page.tsx",
-  "app/\\(main\\)/listings/\\[id\\]/page.tsx",
   "app/\\(main\\)/marketplace/page.tsx",
-  "app/\\(main\\)/profile/\\[username\\]/UserProfileContent.tsx",
   "app/\\(main\\)/settings/\\[username\\]/SettingsPage.tsx",
   "components/auth/AuthCard.tsx",
   "components/cars/onboarding/CarBlueprint.tsx",
@@ -21,9 +19,7 @@ export const oversizedFiles = [
   "components/layout/RightPanel.tsx",
   "components/layout/Sidebar.tsx",
   "components/marketplace/EditListingPanel.tsx",
-  "components/marketplace/InspectionSection.tsx",
   "components/marketplace/ListingCard.tsx",
-  "components/marketplace/forms/MultiStepInspectionForm.tsx",
   "components/messaging/FloatingChatWindow.tsx",
   "components/posts/EditPostModal.tsx",
   "components/profile/CreateGarageModal.tsx",

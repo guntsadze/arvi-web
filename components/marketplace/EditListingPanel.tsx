@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -14,11 +14,18 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import { Select, toSelectOptions } from "../ui/Select";
 import { Input } from "../ui/Input";
 import { Textarea } from "../ui/Textarea";
+import { Checkbox } from "../ui/Checkbox";
+import { InspectionFields } from "./inspection/InspectionFields";
+import {
+  INSPECTION_DEFAULTS,
+  inspectionToSend,
+} from "./inspection/inspectionValues";
+import { CURRENCIES } from "@/types/listing.types";
 
 interface EditListingPanelProps {
   listing: any;
@@ -31,9 +38,9 @@ interface EditListingPanelProps {
 type TabId = "info" | "contact" | "inspection";
 
 const TABS: { id: TabId; label: string; icon: React.ElementType }[] = [
-  { id: "info", label: "Listing_Info", icon: FileText },
-  { id: "contact", label: "Contact", icon: Phone },
-  { id: "inspection", label: "Inspection", icon: ShieldCheck },
+  { id: "info", label: "მონაცემები", icon: FileText },
+  { id: "contact", label: "კონტაქტი", icon: Phone },
+  { id: "inspection", label: "შემოწმება", icon: ShieldCheck },
 ];
 
 export const EditListingPanel = ({
@@ -47,31 +54,33 @@ export const EditListingPanel = ({
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    watch,
-    formState: { errors },
-  } = useForm({
+  const savedInspection = listing?.vehicleInspections?.[0];
+  const hadInspection = !!savedInspection;
+
+  const form = useForm({
     values: listing
       ? {
           ...listing,
           price: listing.price,
-          inspection: listing.vehicleInspections?.[0] ?? {},
+          withInspection: hadInspection,
+          inspection: savedInspection ?? INSPECTION_DEFAULTS,
         }
       : {},
   });
+  const { register, handleSubmit, control } = form;
 
   // მნიშვნელობების სათვალთვალოდ რეალურ დროში (ვიზუალური ეფექტებისთვის)
-  const watchedValues = watch();
+  const watchedValues = useWatch({ control });
 
   const onSubmit = async (data: any) => {
-    console.log("🚀 ~ onSubmit ~ data:", data);
     setSaving(true);
     try {
       const payload = {
         ...data,
         price: Number(data.price),
+        inspection: data.withInspection
+          ? inspectionToSend(data.inspection)
+          : undefined,
       };
       const updated = await updateFn(listing.id, payload);
       onSave(updated);
@@ -110,7 +119,7 @@ export const EditListingPanel = ({
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 bg-highlight animate-pulse" />
                 <span className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-accent">
-                  Edit_Listing
+                  რედაქტირება
                 </span>
                 <ChevronRight size={12} className="text-text-muted" />
                 <span className="text-[11px] font-mono text-text-secondary uppercase truncate max-w-[150px]">
@@ -144,177 +153,92 @@ export const EditListingPanel = ({
             </div>
 
             {/* CONTENT */}
-            <form
-              id="edit-form"
-              onSubmit={handleSubmit(onSubmit)}
-              className="flex-1 overflow-y-auto p-5"
-            >
-              <AnimatePresence mode="wait">
-                {activeTab === "info" && (
-                  <motion.div
-                    key="info"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    className="space-y-5"
-                  >
-                    <SectionLabel>Basic Information</SectionLabel>
-                    <Input label="Title" {...register("title")} />
-                    <Textarea
-                      label="Description"
-                      rows={5}
-                      {...register("description")}
-                    />
-                    <div className="grid grid-cols-2 gap-4">
+            <FormProvider {...form}>
+              <form
+                id="edit-form"
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex-1 overflow-y-auto p-5"
+              >
+                <AnimatePresence mode="wait">
+                  {activeTab === "info" && (
+                    <motion.div
+                      key="info"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      className="space-y-5"
+                    >
+                      <SectionLabel>ძირითადი</SectionLabel>
+                      <Input label="სათაური" {...register("title")} />
+                      <Textarea
+                        label="აღწერა"
+                        rows={5}
+                        {...register("description")}
+                      />
+                      <div className="grid grid-cols-2 gap-4">
+                        <Input
+                          label="ფასი"
+                          type="number"
+                          {...register("price")}
+                        />
+                        <Select
+                          label="ვალუტა"
+                          options={toSelectOptions(CURRENCIES)}
+                          {...register("currency")}
+                        />
+                      </div>
+                      <Input label="ქალაქი" {...register("location")} />
+                    </motion.div>
+                  )}
+
+                  {activeTab === "contact" && (
+                    <motion.div
+                      key="contact"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      className="space-y-5"
+                    >
+                      <SectionLabel>კონტაქტი</SectionLabel>
                       <Input
-                        label="Price"
-                        type="number"
-                        {...register("price")}
+                        label="ტელეფონი"
+                        type="tel"
+                        {...register("phone")}
                       />
-                      <Select
-                        label="Currency"
-                        options={toSelectOptions(["GEL", "USD", "EUR"] as const)}
-                        {...register("currency")}
+                      <Input
+                        label="ელფოსტა"
+                        type="email"
+                        {...register("email")}
                       />
-                    </div>
-                    <Input label="Location" {...register("location")} />
-                  </motion.div>
-                )}
+                      <Toggle
+                        label="შემიძლია შეტყობინების მიღება"
+                        name="allowMessages"
+                        register={register}
+                        checked={watchedValues.allowMessages}
+                      />
+                    </motion.div>
+                  )}
 
-                {activeTab === "contact" && (
-                  <motion.div
-                    key="contact"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    className="space-y-5"
-                  >
-                    <SectionLabel>Contact Information</SectionLabel>
-                    <Input label="Phone" type="tel" {...register("phone")} />
-                    <Input
-                      label="Email"
-                      type="email"
-                      {...register("email")}
-                    />
-                    <Toggle
-                      label="Allow Direct Messages"
-                      name="allowMessages"
-                      register={register}
-                      checked={watchedValues.allowMessages}
-                    />
-                  </motion.div>
-                )}
-
-                {activeTab === "inspection" && (
-                  <motion.div
-                    key="inspection"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    className="space-y-6"
-                  >
-                    <div>
-                      <SectionLabel>Ratings</SectionLabel>
-                      <div className="space-y-4 mt-3">
-                        {[
-                          ["Exterior Visual", "exteriorVisualRating"],
-                          ["Cabin / Comfort / Tech", "cabinComfortTechRating"],
-                          ["Chassis / Structural", "chassisStructuralRating"],
-                          [
-                            "Drivetrain / Performance",
-                            "drivetrainPerformanceRating",
-                          ],
-                          ["Lights / Exhaust", "lightsExhaustRating"],
-                        ].map(([label, fieldName]) => (
-                          <RatingSlider
-                            key={fieldName}
-                            label={label}
-                            name={`inspection.${fieldName}`}
-                            register={register}
-                            value={watchedValues.inspection?.[fieldName]}
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <SectionLabel>Exterior & Chassis</SectionLabel>
-                      <div className="space-y-3 mt-3">
-                        <Select
-                          label="Body Condition"
-                          options={toSelectOptions(
-                            ["ORIGINAL", "REPAINTED", "DAMAGED"] as const,
-                          )}
-                          {...register("inspection.bodyCondition")}
+                  {activeTab === "inspection" && (
+                    <motion.div
+                      key="inspection"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      className="space-y-6"
+                    >
+                      {!hadInspection && (
+                        <Checkbox
+                          label="ტექნიკური შემოწმების დამატება"
+                          {...register("withInspection")}
                         />
-                        <Select
-                          label="Glass Condition"
-                          options={toSelectOptions(
-                            ["ORIGINAL", "REPLACED", "CRACKED"] as const,
-                          )}
-                          {...register("inspection.glassCondition")}
-                        />
-                        <div className="grid grid-cols-2 gap-3">
-                          <Input
-                            label="Tire Tread (mm)"
-                            type="number"
-                            {...register("inspection.tireTreadDepth")}
-                          />
-                          <Input
-                            label="Tire Age (Year)"
-                            type="number"
-                            {...register("inspection.tireAge")}
-                          />
-                        </div>
-                        <Toggle
-                          label="Has Rust"
-                          name="inspection.hasRust"
-                          register={register}
-                          checked={watchedValues.inspection?.hasRust}
-                        />
-                        <Toggle
-                          label="Panel Symmetry"
-                          name="inspection.panelSymmetry"
-                          register={register}
-                          checked={watchedValues.inspection?.panelSymmetry}
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <SectionLabel>Mechanical</SectionLabel>
-                      <div className="space-y-3 mt-3">
-                        <Select
-                          label="Engine Oil"
-                          options={toSelectOptions(
-                            ["CLEAN", "DARK", "LOW", "LEAKING"] as const,
-                          )}
-                          {...register("inspection.engineOilStatus")}
-                        />
-                        <Select
-                          label="Transmission"
-                          options={toSelectOptions(
-                            ["SMOOTH", "ROUGH", "SLIPPING"] as const,
-                          )}
-                          {...register("inspection.transmissionShift")}
-                        />
-                        <Toggle
-                          label="Oil Leaking"
-                          name="inspection.oilLeaking"
-                          register={register}
-                          checked={watchedValues.inspection?.oilLeaking}
-                        />
-                        <Textarea
-                          label="Inspector Notes"
-                          rows={3}
-                          {...register("inspection.inspectorNotes")}
-                        />
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </form>
+                      )}
+                      {watchedValues.withInspection && <InspectionFields />}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </form>
+            </FormProvider>
 
             {/* FOOTER */}
             <div className="px-5 py-4 border-t border-border bg-black/20 shrink-0">
@@ -337,7 +261,7 @@ export const EditListingPanel = ({
                 ) : (
                   <Save size={14} />
                 )}
-                {saving ? "Saving..." : saved ? "Saved!" : "Save_Changes"}
+                {saving ? "ინახება..." : saved ? "შენახულია" : "შენახვა"}
               </button>
             </div>
           </motion.div>
@@ -360,49 +284,6 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
     </span>
     <div className="h-px flex-1 bg-surface-2" />
   </div>
-);
-
-const Field = ({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) => (
-  <div className="space-y-1.5">
-    <label className="block text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary">
-      {label}
-    </label>
-    {children}
-  </div>
-);
-
-const RatingSlider = ({
-  label,
-  name,
-  register,
-  value,
-}: {
-  label: string;
-  name: string;
-  register: any;
-  value: any;
-}) => (
-  <Field label={label}>
-    <div className="flex items-center gap-3">
-      <input
-        type="range"
-        min={0}
-        max={10}
-        step={1}
-        {...register(name, { valueAsNumber: true })}
-        className="flex-1 accent-accent h-1 cursor-pointer"
-      />
-      <span className="w-8 text-right text-accent font-mono text-sm font-bold">
-        {value ?? 0}
-      </span>
-    </div>
-  </Field>
 );
 
 const Toggle = ({

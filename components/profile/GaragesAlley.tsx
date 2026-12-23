@@ -14,6 +14,7 @@ interface GaragesAlleyProps {
   onAddCar: (garageId: string) => void;
   onParkVehicle: (garageId: string) => void;
   onEditCar: (car: Car) => void;
+  onSellCar: (car: Car) => void;
   onGarageCreated: (garage: GarageSummary) => void;
 }
 
@@ -30,6 +31,7 @@ export function GaragesAlley({
   onAddCar,
   onParkVehicle,
   onEditCar,
+  onSellCar,
   onGarageCreated,
 }: GaragesAlleyProps) {
   const [createOpen, setCreateOpen] = useState(false);
@@ -46,6 +48,7 @@ export function GaragesAlley({
             onAddCar={() => onAddCar(garage.id)}
             onParkVehicle={() => onParkVehicle(garage.id)}
             onEditCar={onEditCar}
+            onSellCar={onSellCar}
           />
         ))}
 

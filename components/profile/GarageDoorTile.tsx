@@ -13,8 +13,6 @@ import {
   PanelLeftClose,
   Plus,
   ArrowDownToLine,
-  Pencil,
-  Car as CarIcon,
 } from "lucide-react";
 import type {
   GarageSummary,
@@ -22,6 +20,7 @@ import type {
   GarageMaterial,
 } from "@/types/user";
 import type { Car } from "@/types/car.types";
+import { GarageCarThumb, carItemVariants } from "./GarageCarThumb";
 
 export interface GarageDoorTileProps {
   garage: GarageSummary;
@@ -34,6 +33,8 @@ export interface GarageDoorTileProps {
   onParkVehicle?: () => void;
   /** Called with the car when the owner clicks the edit overlay on a revealed car thumbnail. */
   onEditCar?: (car: Car) => void;
+  /** Called with the car when the owner wants to put it up for sale. */
+  onSellCar?: (car: Car) => void;
 }
 
 const DOOR_SPRING: Transition = { type: "spring", stiffness: 80, damping: 14 };
@@ -142,15 +143,6 @@ const carsContainerVariants: Variants = {
   visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 };
 
-const carItemVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 220, damping: 22 },
-  },
-};
-
 /**
  * One garage in the future "Garages Alley" grid. Purely presentational —
  * controls its own open/closed state locally, triggered by clicking the
@@ -164,6 +156,7 @@ export function GarageDoorTile({
   onAddCar,
   onParkVehicle,
   onEditCar,
+  onSellCar,
 }: GarageDoorTileProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [lightsOn, setLightsOn] = useState(false);
@@ -273,27 +266,28 @@ export function GarageDoorTile({
               {carsVisible && (
                 <motion.div
                   key="interior-content"
-                  className="absolute inset-0 z-10 flex flex-col justify-end gap-1.5 p-2.5"
+                  className="absolute inset-0 z-10 flex flex-col gap-1.5 overflow-y-auto p-2.5"
                   variants={carsContainerVariants}
                   initial="hidden"
                   animate="visible"
                   exit={{ opacity: 0, transition: { duration: 0.15 } }}
                 >
                   {cars.length > 0 ? (
-                    <div className="flex w-full flex-wrap gap-1.5">
-                      {cars.slice(0, 6).map((car) => (
+                    <div className="mt-auto flex w-full shrink-0 flex-wrap gap-1.5">
+                      {cars.map((car) => (
                         <GarageCarThumb
                           key={car.id}
                           car={car}
                           isOwner={isOwner}
                           onEdit={onEditCar}
+                          onSell={onSellCar}
                         />
                       ))}
                     </div>
                   ) : (
                     <motion.p
                       variants={carItemVariants}
-                      className="text-[11px] uppercase tracking-widest text-text-secondary/60 italic"
+                      className="mt-auto text-[11px] uppercase tracking-widest text-text-secondary/60 italic"
                     >
                       გარაჟი ცარიელია
                     </motion.p>
@@ -302,7 +296,7 @@ export function GarageDoorTile({
                   {isOwner && (
                     <motion.div
                       variants={carItemVariants}
-                      className="flex w-full flex-wrap gap-1.5"
+                      className="flex w-full shrink-0 flex-wrap gap-1.5"
                     >
                       <button
                         onClick={(e) => {
@@ -477,53 +471,5 @@ function SlidingDoor({ isOpen, backgroundImage, onOpenComplete }: DoorPanelProps
         if (isOpen) onOpenComplete();
       }}
     />
-  );
-}
-
-/**
- * Lightweight teaser thumbnail — deliberately not ProfileCarCard.tsx (that's
- * a full-detail card with edit/sell actions, too heavy for this reveal
- * slot). The plain `Car` type (types/car.types.ts) has no photo field, so
- * every thumbnail shows a placeholder icon rather than a real cover image.
- * The edit overlay (owner-only) reveals on hover, matching the same
- * hover-to-reveal pattern ShowOffStep's photo-remove button already uses.
- */
-function GarageCarThumb({
-  car,
-  isOwner,
-  onEdit,
-}: {
-  car: Car;
-  isOwner: boolean;
-  onEdit?: (car: Car) => void;
-}) {
-  const title = car.nickname || `${car.make} ${car.model}`;
-  return (
-    <motion.div
-      variants={carItemVariants}
-      className="group relative flex min-w-0 items-center gap-1.5 rounded border border-border/60 bg-black/30 px-1.5 py-1"
-    >
-      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-border/50 bg-surface-2">
-        <CarIcon size={12} className="text-text-secondary" />
-      </div>
-      <div className="min-w-0">
-        <p className="truncate text-[11px] font-bold text-text-primary">{title}</p>
-        <p className="font-mono text-[11px] text-text-secondary">{car.year}</p>
-      </div>
-
-      {isOwner && onEdit && (
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onEdit(car);
-          }}
-          className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-border bg-surface-2 text-text-secondary opacity-0 shadow-md transition-opacity duration-200 hover:border-primary/60 hover:text-primary group-hover:opacity-100"
-          aria-label="რედაქტირება"
-        >
-          <Pencil size={10} />
-        </button>
-      )}
-    </motion.div>
   );
 }

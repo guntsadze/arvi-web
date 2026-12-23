@@ -1,12 +1,13 @@
 import { apiClient } from "@/lib/api";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { Marketplace, MarketplaceInput } from "@/types/groups.types";
+import type { SellCarInput } from "@/types/listing.types";
 
 class MarketplaceService extends BaseApiService<Marketplace> {
   protected endpoint = "/marketplace";
 
-  createListing(data: MarketplaceInput) {
-    return apiClient.post(this.endpoint, data);
+  createListing(data: SellCarInput) {
+    return apiClient.post<{ id: string }>(this.endpoint, data);
   }
 
   getFeatured() {

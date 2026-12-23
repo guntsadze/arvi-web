@@ -81,24 +81,6 @@ export const DEFAULT_FORM_VALUES: CarFormData = {
   characterTag: undefined,
   isPublic: true,
   photos: [],
-
-  inspection: {
-    hasRust: false,
-    panelSymmetry: true,
-    tireUniformity: true,
-    lightsFunctional: true,
-    catalystPresent: true,
-    isSmokedIn: false,
-    hasWaterDamage: false,
-    acFunctional: true,
-    airbagsIntact: true,
-    oilLeaking: false,
-    exteriorVisualRating: 5,
-    chassisStructuralRating: 5,
-    lightsExhaustRating: 5,
-    cabinComfortTechRating: 5,
-    drivetrainPerformanceRating: 5,
-  },
 };
 
 export const MODIFICATIONS_TYPES = [

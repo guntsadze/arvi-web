@@ -1,19 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Activity, Users, UserPlus } from "lucide-react";
-import { UserPosts } from "@/components/profile/UserPosts";
-import { UserFollowers } from "@/components/profile/UserFollowers";
-import { UserFollowing } from "@/components/profile/UserFollowing";
 import { GaragesAlley } from "@/components/profile/GaragesAlley";
+import { ProfileTabs } from "@/components/profile/ProfileTabs";
 import { ParkVehicleModal } from "@/components/profile/ParkVehicleModal";
+import { SellCarModal } from "@/components/marketplace/sell/SellCarModal";
 import { EditCarModal } from "@/components/cars/onboarding/EditCarModal";
 import { GarageInductionWizard } from "@/components/cars/onboarding/GarageInductionWizard";
 import { useGaragedCars } from "@/hooks/useGaragedCars";
 import type { GarageSummary } from "@/types/user";
 import type { Car } from "@/types/car.types";
-
-type TabType = "posts" | "followers" | "following";
 
 interface Props {
   user: any;
@@ -34,7 +30,6 @@ export default function ProfileContentWrapper({
   userId,
   isOwner,
 }: Props) {
-  const [activeTab, setActiveTab] = useState<TabType>("posts");
   const [garages, setGarages] = useState<GarageSummary[]>(user.garages ?? []);
   const [addingCarToGarage, setAddingCarToGarage] = useState<string | null>(
     null,
@@ -43,6 +38,7 @@ export default function ProfileContentWrapper({
     null,
   );
   const [editingCar, setEditingCar] = useState<Car | null>(null);
+  const [sellingCar, setSellingCar] = useState<Car | null>(null);
 
   const { carsByGarage, refresh: refreshCars } = useGaragedCars(userId);
 
@@ -92,39 +88,15 @@ export default function ProfileContentWrapper({
           onAddCar={(garageId) => setAddingCarToGarage(garageId)}
           onParkVehicle={(garageId) => setParkingIntoGarage(garageId)}
           onEditCar={(car) => setEditingCar(car)}
+          onSellCar={(car) => setSellingCar(car)}
           onGarageCreated={handleGarageCreated}
         />
 
-        {/* ── DEMOTED SECONDARY TABS ── */}
-        <div className="border border-border bg-surface-1">
-          <div className="flex border-b border-border font-mono text-[11px] tracking-widest">
-            <TabButton
-              icon={<Activity size={12} />}
-              label="სიახლეები"
-              isActive={activeTab === "posts"}
-              onClick={() => setActiveTab("posts")}
-            />
-            <TabButton
-              icon={<Users size={12} />}
-              label="გამომწერები"
-              count={user.followersCount}
-              isActive={activeTab === "followers"}
-              onClick={() => setActiveTab("followers")}
-            />
-            <TabButton
-              icon={<UserPlus size={12} />}
-              label="გამოწერილი"
-              count={user.followingCount}
-              isActive={activeTab === "following"}
-              onClick={() => setActiveTab("following")}
-            />
-          </div>
-          <div className="p-4">
-            {activeTab === "posts" && <UserPosts userId={userId} />}
-            {activeTab === "followers" && <UserFollowers userId={userId} />}
-            {activeTab === "following" && <UserFollowing userId={userId} />}
-          </div>
-        </div>
+        <ProfileTabs
+          userId={userId}
+          followersCount={user.followersCount}
+          followingCount={user.followingCount}
+        />
       </div>
 
       {addingCarToGarage && (
@@ -162,42 +134,10 @@ export default function ProfileContentWrapper({
           }}
         />
       )}
-    </div>
-  );
-}
 
-function TabButton({
-  icon,
-  label,
-  count,
-  isActive,
-  onClick,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  count?: number;
-  isActive: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={`relative flex flex-1 items-center justify-center gap-1.5 border-r border-border/50 px-4 py-3 uppercase transition-all last:border-r-0 ${
-        isActive
-          ? "bg-accent/5 text-accent"
-          : "text-text-secondary hover:bg-surface-1-hover/30"
-      }`}
-    >
-      {isActive && (
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-highlight shadow-[0_0_10px_rgba(249,115,22,0.5)]" />
+      {sellingCar && (
+        <SellCarModal car={sellingCar} onClose={() => setSellingCar(null)} />
       )}
-      <span className={isActive ? "text-accent" : "text-text-secondary"}>
-        {icon}
-      </span>
-      <span className="hidden sm:inline">{label}</span>
-      {count !== undefined && (
-        <span className="text-[11px] opacity-80">[{count}]</span>
-      )}
-    </button>
+    </div>
   );
 }
