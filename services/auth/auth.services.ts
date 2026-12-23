@@ -1,7 +1,7 @@
 import { apiClient } from "@/lib/api";
 import { clearUser } from "@/store/slices/userSlice";
 import { store } from "@/store/store";
-import { User } from "@/types/messaging.types";
+import { User } from "@/types/user";
 
 export interface RequestOtpResponse {
   message: string;

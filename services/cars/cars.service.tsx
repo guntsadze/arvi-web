@@ -1,4 +1,6 @@
+import type { AxiosRequestConfig } from "axios";
 import { apiClient } from "@/lib/api";
+import type { CarFormData } from "@/types/carForm.types";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { PaginationParams } from "@/types/pagination.types";
 import { MediaDto } from "@/services/media.service";
@@ -48,14 +50,32 @@ export interface Car {
   updatedAt: string;
 }
 
-class CarsService extends BaseApiService<Car> {
+/** A car as the public pages get it, with its owner. */
+export interface CarWithOwner extends Car {
+  user: {
+    id: string;
+    username: string;
+    firstName: string;
+    lastName: string;
+    avatar?: { url: string } | null;
+  };
+}
+
+export type CarInput = Partial<Omit<CarFormData, "photos">> & {
+  garageId?: string | null;
+  mediaIds?: string[];
+  coverMediaId?: string;
+  removedMediaIds?: string[];
+};
+
+class CarsService extends BaseApiService<Car, CarInput> {
   protected endpoint = "/cars";
 
   getTrending(limit = 20) {
     return apiClient.get(`/trending?limit=${limit}`);
   }
 
-  search(params: PaginationParams) {
+  search(params: PaginationParams = {}) {
     return apiClient.get(`${this.endpoint}/search`, params);
   }
 
@@ -67,8 +87,11 @@ class CarsService extends BaseApiService<Car> {
     return apiClient.post(`${this.endpoint}/${id}/like`);
   }
 
-  getCarDetails(carId: string, options?: { headers?: HeadersInit }) {
-    return apiClient.get(`/cars/${carId}`, undefined, options);
+  getCarDetails(
+    carId: string,
+    options?: { headers?: AxiosRequestConfig["headers"] },
+  ) {
+    return apiClient.get<CarWithOwner>(`/cars/${carId}`, undefined, options);
   }
 
   delete(carId: string) {

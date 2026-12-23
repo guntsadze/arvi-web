@@ -8,36 +8,9 @@ import {
   Fuel,
   Gauge,
   Settings,
-  MapPin,
 } from "lucide-react";
 import { carsService } from "@/services/cars/cars.service";
 import { cookies } from "next/headers";
-
-// ტიპები (შეგიძლია გადაიტანო ცალკე ფაილში თუ გინდა)
-type CarData = {
-  id: string;
-  make: string;
-  model: string;
-  year: number;
-  nickname?: string | null;
-  description?: string | null;
-  horsepower?: number | null;
-  torque?: number | null;
-  fuelType?: string | null;
-  transmission?: string | null;
-  driveType?: string | null;
-  mileage?: number | null;
-  location?: string | null;
-  images: string[]; // მასივი URL-ების
-  createdAt: string;
-  user: {
-    id: string;
-    username: string;
-    firstName: string;
-    lastName: string;
-    avatar?: string | null;
-  };
-};
 
 export default async function CarPage({ params }: { params: { id: string } }) {
   const { id } = await params;
@@ -205,16 +178,6 @@ export default async function CarPage({ params }: { params: { id: string } }) {
                   <p className="text-xl font-bold">
                     {car.mileage.toLocaleString()} კმ
                   </p>
-                </div>
-              )}
-
-              {car.location && (
-                <div className="bg-surface-1 rounded-lg p-4 col-span-2">
-                  <p className="text-text-secondary text-sm flex items-center gap-2">
-                    <MapPin size={16} />
-                    ადგილმდებარეობა
-                  </p>
-                  <p className="text-xl font-bold">{car.location}</p>
                 </div>
               )}
             </div>

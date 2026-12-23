@@ -60,7 +60,7 @@ export default function AccountSettingsPage({ user }: { user: User }) {
         )}
       </section>
 
-      <DangerZone />
+      <DangerZone email={user.email} phone={phone} />
     </div>
   );
 }

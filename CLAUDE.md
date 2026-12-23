@@ -23,14 +23,13 @@ Talk to the user in Georgian. Be critical, don't just agree.
 
 ```bash
 npm run dev                  # API: NEXT_PUBLIC_API_URL, else http://localhost:5013
-npx tsc --noEmit             # 50 old errors: a change must not add any
+npx tsc --noEmit             # must print nothing
 npx eslint <changed files>   # must be clean for files you add
 npm run build
 ```
 
-**A passing build does not mean the types are right**: `next.config.ts` sets
-`ignoreBuildErrors`, so only `tsc` tells you. It comes out once the old errors
-are gone. There are no tests here, so check a change in the browser.
+The build checks types too and stops on an error. There are no tests here, so
+check a change in the browser.
 
 ## Where things are
 

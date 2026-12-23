@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import type { CarListingFormData } from "@/types/carForm.types";
 import { marketplaceService } from "@/services/marketplace.service";
 import { FormHeader } from "../cars/carForm/shared/FormHeader";
 import { FormSection } from "../cars/carForm/shared/FormSection";
@@ -13,7 +14,7 @@ export const MarketplaceForm = ({ car, onClose, onSuccess }: any) => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({
+  } = useForm<CarListingFormData>({
     defaultValues: {
       carId: car.id,
       title: `${car.year} ${car.make} ${car.model}`,
@@ -75,10 +76,7 @@ export const MarketplaceForm = ({ car, onClose, onSuccess }: any) => {
 
           {/* DIGITAL INSPECTION SECTION (Rugged Style) */}
           <div className="space-y-8">
-            <FormSection
-              title="Technical Health Report"
-              description="Full system scan and manual inspection data"
-            />
+            <FormSection title="Technical Health Report" />
             <InspectionSection register={register} />
           </div>
 

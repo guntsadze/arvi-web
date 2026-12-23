@@ -4,7 +4,7 @@ import { Car } from "lucide-react";
 import { CarCard } from "@/components/cars/CarCard";
 import { useRouter } from "next/navigation";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
-import { carsService } from "@/services/cars/cars.service";
+import { carsService, type CarWithOwner } from "@/services/cars/cars.service";
 
 export default function CarCollectionPage() {
   const router = useRouter();
@@ -13,7 +13,7 @@ export default function CarCollectionPage() {
     data: cars,
     loading,
     refresh,
-  } = useInfiniteScroll((page) => carsService.search({ page, limit: 10 }));
+  } = useInfiniteScroll<CarWithOwner>((page) => carsService.search({ page, limit: 10 }));
 
   const isInitialLoading = loading && (!cars || cars.length === 0);
   const isFetchingNextPage = loading && cars && cars.length > 0;

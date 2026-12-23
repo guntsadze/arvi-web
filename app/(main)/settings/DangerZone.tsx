@@ -1,136 +1,81 @@
 "use client";
+
 import { useState } from "react";
-import { AlertTriangle, Loader2 } from "lucide-react";
-import { apiClient } from "@/lib/api";
-import { useRouter } from "next/navigation";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { AlertTriangle } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import { authService } from "@/services/auth/auth.services";
-import { selectCurrentUser } from "@/store/slices/userSlice";
+import { usersService } from "@/services/user/user.service";
 
-export function DangerZone() {
-  const [showConfirm, setShowConfirm] = useState(false);
-  const [password, setPassword] = useState("");
-  const [confirmEmail, setConfirmEmail] = useState("");
-  const [loading, setLoading] = useState(false);
+interface DangerZoneProps {
+  email?: string | null;
+  phone?: string | null;
+}
 
-  const router = useRouter();
-  const dispatch = useAppDispatch();
+/** There are no passwords: retyping the email, or else the phone, confirms. */
+export function DangerZone({ email, phone }: DangerZoneProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
-  const user = useAppSelector(selectCurrentUser);
-  const isGoogleUser = user?.avatar?.provider === "GOOGLE";
+  const expected = email || phone || "";
+  const isConfirmed =
+    typed.trim().toLowerCase() === expected.toLowerCase() && expected !== "";
 
-  const handleDelete = async () => {
-    if (isGoogleUser && confirmEmail !== user?.email) {
-      alert("Email does not match!");
-      return;
-    }
+  const close = () => {
+    setIsOpen(false);
+    setTyped("");
+  };
 
-    setLoading(true);
-
-    const payload = isGoogleUser
-      ? { confirmEmail: confirmEmail }
-      : { password: password };
-
+  const deleteAccount = async () => {
+    setIsDeleting(true);
     try {
-      await apiClient.delete("/users/me", payload);
-
-      authService.logout();
-      router.push("/");
-    } catch (err: any) {
-      alert(err.data?.message || "Failed to delete account.");
-    } finally {
-      setLoading(false);
+      await usersService.deleteMyAccount(
+        email ? { confirmEmail: email } : { confirmPhone: phone ?? "" },
+      );
+      await authService.logout();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "ანგარიში ვერ წაიშალა"));
+      setIsDeleting(false);
     }
   };
 
-  const isFormValid = isGoogleUser
-    ? confirmEmail === user?.email
-    : password.length > 0;
-
   return (
-    <div className="mt-12 pt-8 border-t border-error/30">
-      <div className="flex items-start gap-4 p-4 bg-error/10/10 border border-error/20">
-        <div className="p-2 bg-error/10/20 text-error">
-          <AlertTriangle size={20} />
-        </div>
-        <div className="flex-1">
-          <h3 className="text-xs font-black uppercase tracking-widest text-error">
-            Danger Zone / Purge Account
-          </h3>
-          <p className="text-[10px] text-text-secondary font-mono mt-1 uppercase leading-relaxed">
-            Permanently deactivate your operative profile. This action will
-            disconnect all tactical data.
-          </p>
+    <section className="mt-12 space-y-4 rounded-md border border-error/30 p-4">
+      <h2 className="flex items-center gap-2 text-sm font-medium text-error">
+        <AlertTriangle size={16} />
+        ანგარიშის წაშლა
+      </h2>
 
-          {!showConfirm ? (
-            <button
-              type="button"
-              onClick={() => setShowConfirm(true)}
-              className="mt-4 px-4 py-2 border border-error/50 text-error text-[10px] font-black uppercase tracking-widest hover:bg-error hover:text-white transition-all"
+      {isOpen ? (
+        <>
+          <Input
+            label={`ჩაწერე ${expected}`}
+            value={typed}
+            onChange={(event) => setTyped(event.target.value)}
+            autoComplete="off"
+          />
+          <div className="flex gap-2">
+            <Button
+              variant="danger"
+              onClick={deleteAccount}
+              disabled={!isConfirmed}
+              isLoading={isDeleting}
             >
-              Initiate_Purge_Sequence()
-            </button>
-          ) : (
-            <div className="mt-4 space-y-3 animate-in fade-in slide-in-from-top-2">
-              <p className="text-[10px] text-error font-bold uppercase">
-                Confirm identity to proceed:
-              </p>
-
-              {isGoogleUser ? (
-                <div className="space-y-2">
-                  <p className="text-[10px] text-text-secondary font-mono uppercase">
-                    To confirm, please type your email:{" "}
-                    <span className="text-white selection:bg-error">
-                      {user?.email}
-                    </span>
-                  </p>
-                  <input
-                    type="email"
-                    placeholder="TYPE_YOUR_EMAIL_HERE"
-                    value={confirmEmail}
-                    onChange={(e) => setConfirmEmail(e.target.value)}
-                    className="w-full bg-background border border-error/50 p-2 text-xs font-mono text-error outline-none focus:border-error placeholder:text-error/30"
-                  />
-                </div>
-              ) : (
-                <input
-                  type="password"
-                  placeholder="ENTER_PASSWORD"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-background border border-error/50 p-2 text-xs font-mono text-error outline-none focus:border-error"
-                />
-              )}
-
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={handleDelete}
-                  disabled={loading || !isFormValid}
-                  className="flex-1 bg-error text-white py-2 text-[10px] font-black uppercase tracking-widest hover:bg-error disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-                >
-                  {loading ? (
-                    <Loader2 className="animate-spin mx-auto" size={14} />
-                  ) : (
-                    "CONFIRM_DELETE"
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowConfirm(false);
-                    setConfirmEmail("");
-                    setPassword("");
-                  }}
-                  className="flex-1 border border-border text-text-secondary py-2 text-[10px] font-black uppercase tracking-widest hover:text-white"
-                >
-                  ABORT
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+              სამუდამოდ წაშლა
+            </Button>
+            <Button variant="secondary" onClick={close} disabled={isDeleting}>
+              გაუქმება
+            </Button>
+          </div>
+        </>
+      ) : (
+        <Button variant="danger" onClick={() => setIsOpen(true)}>
+          წაშლა
+        </Button>
+      )}
+    </section>
   );
 }

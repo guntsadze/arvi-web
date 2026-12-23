@@ -1,44 +1,6 @@
 import { apiClient } from "@/lib/api";
 import { BaseApiService } from "@/services/common/base-api.service";
-
-export interface Message {
-  id: string;
-  conversationId: string;
-  senderId: string;
-  receiverId?: string;
-  content: string;
-  type: "TEXT" | "IMAGE" | "VIDEO" | "FILE";
-  mediaUrls: string[];
-  isRead: boolean;
-  createdAt: string;
-  sender: {
-    id: string;
-    firstName: string;
-    lastName: string;
-    username: string;
-    avatar?: string;
-  };
-}
-
-export interface Conversation {
-  id: string;
-  type: "DIRECT" | "GROUP";
-  lastMessageAt: string;
-  unreadCount: number;
-  isMuted: boolean;
-  isPinned: boolean;
-  participants: Array<{
-    user: {
-      id: string;
-      firstName: string;
-      lastName: string;
-      username: string;
-      avatar?: string;
-      isVerified: boolean;
-    };
-  }>;
-  messages: Message[];
-}
+import type { Conversation, Message } from "@/types/messaging.types";
 
 class MessagingService extends BaseApiService<any> {
   protected endpoint = "/messages";
@@ -69,7 +31,6 @@ class MessagingService extends BaseApiService<any> {
     limit: number = 20,
   ) {
     const data = await apiClient.get(`${this.endpoint}/${conversationId}`);
-    console.log(data);
     return data as Message[];
   }
 

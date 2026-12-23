@@ -42,21 +42,6 @@ export const UserAvatarItem = ({
     xl: "w-full h-full",
   };
 
-  const Wrapper = disableLink ? "div" : Link;
-  const wrapperProps = disableLink
-    ? {
-        className: cn(
-          "flex flex-col items-center group shrink-0 cursor-default",
-          className,
-        ),
-        onClick,
-      }
-    : {
-        href: `/profile/${user.username || user.id}`,
-        className: cn("flex flex-col items-center group shrink-0", className),
-        onClick,
-      };
-
   const avatarUrl =
     typeof user?.avatar === "string" ? user.avatar : user?.avatar?.url;
 
@@ -144,31 +129,8 @@ export const UserAvatarItem = ({
   }
 
   // ── DEFAULT VARIANT ───────────────────────────────────────────
-  return (
-    // <Link
-    //   href={`/profile/${user.username || user.id}`}
-    //   className={cn("flex flex-col items-center group shrink-0", className)}
-    // >
-    //   <div className="relative">
-    //     <div
-    //       className={cn(
-    //         sizes[size],
-    //         "rounded-sm border-2 border-border overflow-hidden group-hover:border-accent transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]",
-    //       )}
-    //     >
-    //       <AvatarImage />
-    //     </div>
-    //     {isOnline && <OnlineIndicator />}
-    //     {user.role === "ADMIN" && <AdminBadge size={size} />}
-    //   </div>
-    //   {showName && (
-    //     <p className="text-[8px] font-mono text-text-secondary text-center mt-1.5 truncate w-full uppercase">
-    //       {user.username || "Anonymous"}
-    //     </p>
-    //   )}
-    // </Link>
-
-    <Wrapper {...wrapperProps}>
+  const content = (
+    <>
       <div className="relative">
         <div
           className={cn(
@@ -189,12 +151,32 @@ export const UserAvatarItem = ({
           {/* აქაც შეიძლება პატარა headline-ის ჩამატება თუ საჭიროა */}
           {user.headline && size === "lg" && (
             <p className="text-[7px] text-text-muted truncate italic">
-              {user.headline}ასსს
+              {user.headline}
             </p>
           )}
         </div>
       )}
-    </Wrapper>
+    </>
+  );
+
+  return disableLink ? (
+    <div
+      className={cn(
+        "flex flex-col items-center group shrink-0 cursor-default",
+        className,
+      )}
+      onClick={onClick}
+    >
+      {content}
+    </div>
+  ) : (
+    <Link
+      href={`/profile/${user.username || user.id}`}
+      className={cn("flex flex-col items-center group shrink-0", className)}
+      onClick={onClick}
+    >
+      {content}
+    </Link>
   );
 };
 

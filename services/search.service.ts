@@ -8,7 +8,7 @@ export interface User {
   firstName: string;
   lastName: string;
   username: string;
-  avatar: string | null;
+  avatar: { url: string } | null;
   bio: string | null;
   isVerified: boolean;
   followersCount: number;
@@ -26,7 +26,7 @@ export interface Car {
     firstName: string;
     lastName: string;
     username: string;
-    avatar: string | null;
+    avatar: { url: string } | null;
   };
 }
 
@@ -40,7 +40,7 @@ export interface Post {
     firstName: string;
     lastName: string;
     username: string;
-    avatar: string | null;
+    avatar: { url: string } | null;
   };
   _count: {
     likes: number;
@@ -59,7 +59,7 @@ export interface Group {
     firstName: string;
     lastName: string;
     username: string;
-    avatar: string | null;
+    avatar: { url: string } | null;
   };
 }
 
@@ -76,7 +76,7 @@ export interface Event {
     firstName: string;
     lastName: string;
     username: string;
-    avatar: string | null;
+    avatar: { url: string } | null;
   };
 }
 

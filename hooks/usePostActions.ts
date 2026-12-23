@@ -4,9 +4,7 @@ import { postsService } from "@/services/posts/posts.service";
 import { Comment, Post } from "@/types/post.types";
 
 export function usePostActions(post: Post, refresh: () => void) {
-  const [isLiked, setIsLiked] = useState(post.isLiked);
   const [isSaved, setIsSaved] = useState(post.isSaved);
-  const [likesCount, setLikesCount] = useState(post.likesCount);
 
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -65,16 +63,6 @@ export function usePostActions(post: Post, refresh: () => void) {
     const next = !showComments;
     setShowComments(next);
     if (next) fetchComments();
-  };
-
-  const handleLike = async () => {
-    try {
-      const res = await postsService.likePost(post.id);
-      setIsLiked(res.liked);
-      setLikesCount(res.likesCount);
-    } catch (err) {
-      console.error(err);
-    }
   };
 
   const handleSave = async () => {
@@ -144,11 +132,8 @@ export function usePostActions(post: Post, refresh: () => void) {
   };
 
   return {
-    // like/save
-    isLiked,
+    // save and delete
     isSaved,
-    likesCount,
-    handleLike,
     handleSave,
     handleDeletePost,
     // comments

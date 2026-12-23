@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
-import { Car, CarFormData } from "@/types/carForm.types";
+import type { Car } from "@/types/car.types";
+import type { CarFormData, CarListingFormData } from "@/types/carForm.types";
 import { InspectionStep1Exterior } from "./InspectionSteps/InspectionStep1Exterior";
 import { InspectionStep2Chassis } from "./InspectionSteps/InspectionStep2Chassis";
 import { InspectionStep3LightsExhaust } from "./InspectionSteps/InspectionStep3LightsExhaust";
@@ -23,7 +24,7 @@ interface MultiStepInspectionFormProps {
 export const MultiStepInspectionForm: React.FC<
   MultiStepInspectionFormProps
 > = ({ car, onClose, onSuccess }) => {
-  const methods = useForm<CarFormData>({
+  const methods = useForm<CarListingFormData>({
     defaultValues: {
       carId: car.id,
       type: "CAR",

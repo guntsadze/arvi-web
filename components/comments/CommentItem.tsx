@@ -6,10 +6,10 @@ import { CommentFooterActions } from "./CommentFooterActions";
 
 interface CommentItemProps {
   comment: any;
-  replyTo?: string;
+  replyTo?: string | null;
   setReplyTo?: any;
   onLikeClick?: any;
-  editingId?: string;
+  editingId?: string | null;
   setEditingId?: any;
   onEdit?: any;
   onDelete?: any;

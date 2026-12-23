@@ -3,10 +3,10 @@ import React from "react";
 import { UseFormRegister } from "react-hook-form";
 import { Input } from "@/components/ui/Input";
 import { Select, toSelectOptions } from "@/components/ui/Select";
-import { CarFormData } from "@/types/carForm.types";
+import type { CarListingFormData } from "@/types/carForm.types";
 
 interface InspectionSectionProps {
-  register: UseFormRegister<CarFormData>;
+  register: UseFormRegister<CarListingFormData>;
 }
 
 export const PAINT_CONDITION = [

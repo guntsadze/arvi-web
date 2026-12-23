@@ -5,12 +5,15 @@ interface FormActionsProps {
   isSubmitting: boolean;
   isEditing: boolean;
   onCancel: () => void;
+  /** Replaces the car texts when the form is about something else. */
+  submitLabel?: string;
 }
 
 export const FormActions: React.FC<FormActionsProps> = ({
   isSubmitting,
   isEditing,
   onCancel,
+  submitLabel = isEditing ? "ავტომობილის განახლება" : "ავტომობილის დამატება",
 }) => {
   return (
     <div className="flex gap-4 pt-10 border-t border-border sticky bottom-0 bg-background/95 backdrop-blur py-6 z-20">
@@ -19,17 +22,9 @@ export const FormActions: React.FC<FormActionsProps> = ({
         disabled={isSubmitting}
         className="flex-1 bg-accent text-background py-4 font-black uppercase tracking-[0.2em] hover:bg-primary-hover transition-all shadow-[0_0_20px_rgba(180,83,9,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] active:scale-[0.99] flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {isSubmitting ? (
-          <>
-            <Save className="w-5 h-5" />
-            {isEditing ? "ავტომობილის განახლება..." : "ავტომობილის დამატება..."}
-          </>
-        ) : (
-          <>
-            <Save className="w-5 h-5" />
-            {isEditing ? "ავტომობილის განახლება" : "ავტომობილის დამატება"}
-          </>
-        )}
+        <Save className="w-5 h-5" />
+        {submitLabel}
+        {isSubmitting && "..."}
       </button>
       <button
         type="button"

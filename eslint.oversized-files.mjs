@@ -45,6 +45,5 @@ export const oversizedFiles = [
   "hooks/useNotifications.ts",
   "hooks/usePostActions.ts",
   "lib/api.ts",
-  "services/common/base-api.service.ts",
   "services/search.service.ts",
 ];

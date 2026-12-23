@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback } from "react";
 import { marketplaceService } from "@/services/marketplace.service";
-import { Listing } from "@/services/search.service";
+import type { ListingSummary } from "@/types/listing.types";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
-const ListingCard: React.FC<{ listing: Listing }> = ({ listing }) => {
+const ListingCard: React.FC<{ listing: ListingSummary }> = ({ listing }) => {
   return (
     <Link href={`/listings/${listing.id}`} className="group">
       <div className="relative bg-surface-1/40 border border-border/50 rounded-xl overflow-hidden hover:border-border transition-all duration-300 flex flex-col h-full">
@@ -77,17 +77,15 @@ const MarketplacePage: React.FC = () => {
   });
 
   const debouncedFilters = useDebounce(filters, 500);
-  console.log("🚀 ~ MarketplacePage ~ debouncedFilters:", debouncedFilters);
 
   const {
     data: listings,
     loading,
     refresh,
-  } = useInfiniteScroll(
+  } = useInfiniteScroll<ListingSummary>(
     (page) => marketplaceService.searchListings(page, debouncedFilters),
     [debouncedFilters],
   );
-  console.log("🚀 ~ MarketplacePage ~ listings:", listings);
 
   const handleFilterChange = (key: any, value: any) => {
     setFilters((prev) => ({

@@ -29,6 +29,8 @@ export interface Group {
   // Relations
   isJoined?: boolean; // UI-სთვის დამხმარე ველი
   memberRole?: GroupMemberRole;
+  // Only on a single group, not in lists
+  _count?: { members: number; posts: number };
 }
 
 export interface Marketplace {}

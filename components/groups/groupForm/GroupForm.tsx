@@ -59,7 +59,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
       const response = await groupsService.createGroup(data);
       if (onSuccess) onSuccess();
       onClose();
-      router.push(`/groups/${response.data.slug}`);
+      router.push(`/groups/${response.slug}`);
     } catch (error) {
       console.error("FAILED_TO_INITIALIZE_NODE:", error);
     }
@@ -69,9 +69,8 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
     <div className="fixed inset-0 bg-background z-[60] overflow-y-auto">
       <div className="relative z-10 max-w-5xl mx-auto py-10 px-4 min-h-screen">
         <FormHeader
-          isEditing={false}
           onClose={onClose}
-          title="INIT_NEW_COMMUNITY_NODE"
+          title="ახალი ჯგუფი"
         />
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-16 pb-24">
@@ -99,6 +98,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
               isSubmitting={isSubmitting}
               isEditing={false}
               onCancel={onClose}
+              submitLabel="ჯგუფის შექმნა"
             />
 
             <div className="mt-4 opacity-50">

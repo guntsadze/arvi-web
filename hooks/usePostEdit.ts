@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { postsService } from "@/services/posts/posts.service";
-import { Post } from "@/types/post.types";
+import type { Post, Posts } from "@/types/post.types";
 
 type PostType = "regular" | "group";
 
@@ -37,7 +37,7 @@ export function usePostEdit(
     setError(null);
   };
 
-  const handleSave = async (data) => {
+  const handleSave = async (data: Posts) => {
     try {
       type === "group"
         ? await postsService.updateGroupPost(postId, data)

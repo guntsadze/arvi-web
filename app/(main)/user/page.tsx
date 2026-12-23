@@ -2,6 +2,7 @@
 
 import UserCard from "@/components/user/UserCard";
 import { usersService } from "@/services/user/user.service";
+import type { User } from "@/types/user";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { GlobalLoader } from "@/components/loaders/GlobalLoader";
 import CircleLoader from "@/components/loaders/CircleLoader";
@@ -13,7 +14,7 @@ export default function Page() {
     hasMore,
     refresh,
     error,
-  } = useInfiniteScroll(
+  } = useInfiniteScroll<User>(
     (page) => usersService.findAll({ page, limit: 10 }),
     [],
   );

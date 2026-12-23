@@ -1,14 +1,3 @@
-export interface User {
-  id: string;
-  email: string;
-  username: string;
-  phone: string | null;
-  firstName: string;
-  lastName: string;
-  avatar?: string;
-  isVerified?: boolean;
-}
-
 export interface Message {
   id: string;
   conversationId: string;

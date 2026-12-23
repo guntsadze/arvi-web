@@ -9,12 +9,14 @@ interface CarDetailViewProps {
   car: Car;
   onClose: () => void;
   onEdit: (car: Car) => void;
+  isOwner: boolean;
 }
 
 export const CarDetailView: React.FC<CarDetailViewProps> = ({
   car,
   onClose,
   onEdit,
+  isOwner,
 }) => {
   const [viewMode, setViewMode] = useState<ViewMode>("overview");
 
@@ -46,7 +48,12 @@ export const CarDetailView: React.FC<CarDetailViewProps> = ({
             onViewFullDetails={() => setViewMode("full")}
           />
         ) : (
-          <CarFullDetails car={car} onEdit={onEdit} onClose={handleBackClick} />
+          <CarFullDetails
+            car={car}
+            isOwner={isOwner}
+            onEdit={onEdit}
+            onClose={handleBackClick}
+          />
         )}
       </div>
     </div>

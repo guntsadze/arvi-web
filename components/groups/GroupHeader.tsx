@@ -30,7 +30,7 @@ export const GroupHeader = ({
             </div>
             <p className="font-mono text-[10px] text-text-secondary uppercase tracking-widest">
               Uptime: {new Date(group.createdAt).toLocaleDateString()} // Nodes:{" "}
-              {group._count.members}
+              {group._count?.members ?? group.membersCount}
             </p>
           </div>
 

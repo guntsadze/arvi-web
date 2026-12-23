@@ -8,16 +8,12 @@ export interface CarFormProps {
   garageId?: string;
 }
 
-// types/carForm.types.ts
-
 export const PAINT_CONDITION_OPTIONS = [
   "ORIGINAL",
   "REPAINTED",
   "MINOR_SCRATCHES",
   "MAJOR_SCRATCHES",
 ] as const;
-
-export const EXHAHAUST_CONDITION_OPTIONS = ["ORIGINAL"];
 
 export const GLASS_STATE_OPTIONS = ["ORIGINAL", "REPLACED", "CRACKED"] as const;
 
@@ -69,6 +65,15 @@ export interface ModificationRecord {
   installDate?: string;
   description?: string;
 }
+
+/** A car plus what selling it adds. */
+export type CarListingFormData = CarFormData & {
+  carId: string;
+  type: "CAR";
+  title: string;
+  price?: string | number;
+  location?: string;
+};
 
 export type CarFormData = {
   make: string;

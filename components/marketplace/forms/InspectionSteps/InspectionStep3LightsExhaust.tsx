@@ -4,7 +4,6 @@ import React from "react";
 import { useFormContext } from "react-hook-form";
 import { Select, toSelectOptions } from "@/components/ui/Select";
 import {
-  EXHAHAUST_CONDITION_OPTIONS,
   EXHAUST_CONDITION_OPTIONS,
 } from "@/types/carForm.types";
 import { RatingSlider } from "@/components/ui/RatingSlider";
@@ -29,7 +28,7 @@ export const InspectionStep3LightsExhaust: React.FC = () => {
           />
           <Select
             label="გამონაბოლქვი"
-            options={toSelectOptions(EXHAHAUST_CONDITION_OPTIONS)}
+            options={toSelectOptions(EXHAUST_CONDITION_OPTIONS)}
             {...register("inspection.exhaustCondition")}
           />
         </div>

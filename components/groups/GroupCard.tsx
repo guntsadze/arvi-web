@@ -10,7 +10,7 @@ import { GroupMembershipButton } from "./GroupMembershipButton";
 import { Card } from "../ui/Card";
 
 export const GroupCard = ({ group }: { group: Group }) => {
-  const initialIsMemberStatus = group.members.length > 0;
+  const initialIsMemberStatus = Boolean(group.isMember);
   const { isMember, isLoading, toggleMembership } = useGroupMembership(
     group.id,
     initialIsMemberStatus,

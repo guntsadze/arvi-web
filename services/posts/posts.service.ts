@@ -73,11 +73,11 @@ class PostsService extends BaseApiService<Posts> {
     return apiClient.delete(`${this.endpoint}/comments/${commentId}`);
   }
 
-  getComments(postId: string, params: PaginationParams) {
+  getComments(postId: string, params?: PaginationParams) {
     return apiClient.get(`${this.endpoint}/${postId}/comments`, params);
   }
 
-  getGroupComments(postId: string, params: PaginationParams) {
+  getGroupComments(postId: string, params?: PaginationParams) {
     return apiClient.get(`${this.endpoint}/group/${postId}/comments`, params);
   }
 

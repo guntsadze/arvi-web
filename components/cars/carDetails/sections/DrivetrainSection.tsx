@@ -1,5 +1,5 @@
 import React from "react";
-import { Cpu, Activity, Gauge, Fuel, Settings, Move } from "lucide-react";
+import { Cpu, Activity, Fuel, Settings, Move } from "lucide-react";
 import { SectionHeader } from "../shared/SectionHeader";
 import { DataRow } from "../shared/DataRow";
 import { Car } from "../../../../types/car.types";
@@ -15,11 +15,6 @@ export const DrivetrainSection: React.FC<DrivetrainSectionProps> = ({
     <SectionHeader icon={Cpu} title="Drivetrain" />
     <div className="space-y-1">
       <DataRow label="ძრავი" value={car.engine} icon={Activity} />
-      <DataRow
-        label="Displacement"
-        value={car.engineCapacity ? `${car.engineCapacity}L` : undefined}
-        icon={Gauge}
-      />
       <DataRow label="საწვავის ტიპი" value={car.fuelType} icon={Fuel} />
       <DataRow
         label="გადაცემათა კოლოფი"

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 
 export function useInfiniteScroll<T extends { id: string }>(
   fetchFn: (page: number) => Promise<any>,
@@ -31,8 +32,6 @@ export function useInfiniteScroll<T extends { id: string }>(
         const response = await fetchFn(pageNumber);
         const newData = response.data?.data || response.data || response;
 
-        console.log("Loaded data:", newData);
-
         if (!newData || newData.length === 0) {
           setHasMore(false);
           return;
@@ -42,7 +41,7 @@ export function useInfiniteScroll<T extends { id: string }>(
         setPage(pageNumber + 1);
       } catch (error) {
         console.error("InfiniteScroll error:", error);
-        setError(error.message || "An unexpected error occurred");
+        setError(getApiErrorMessage(error, "ჩატვირთვა ვერ მოხერხდა"));
       } finally {
         setLoading(false);
       }

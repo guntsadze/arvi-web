@@ -105,7 +105,6 @@ export function GroupPostCard({ post, refresh, myRole }: GroupPostCardProps) {
               <CommentForm
                 onSubmit={(data) => actions.handleAddComment(data)}
                 placeholder="..."
-                buttonText="დამატება"
               />
               <div className="space-y-8 mt-8 pl-2">
                 {actions.comments.map((comment) => (

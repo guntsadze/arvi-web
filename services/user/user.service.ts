@@ -36,6 +36,11 @@ class UsersService extends BaseApiService<User> {
     return apiClient.patch(`${this.endpoint}/me/${type}`, { mediaId });
   }
 
+  /** Needs the account's own email, or its phone when it has no email. */
+  deleteMyAccount(confirm: { confirmEmail: string } | { confirmPhone: string }) {
+    return apiClient.delete(`${this.endpoint}/me`, confirm);
+  }
+
   async deleteUserMedia(_userId: string, type: "avatar" | "cover") {
     return apiClient.delete(`${this.endpoint}/me/${type}`);
   }

@@ -42,11 +42,11 @@ export const CarOverview: React.FC<CarOverviewProps> = ({
 
       <p className="text-xs md:text-sm text-text-secondary font-mono">
         Year: <span className="text-accent">{car.year}</span>
-        {car.engineCapacity && (
+        {car.engine && (
           <>
             {" "}
             | Engine:{" "}
-            <span className="text-accent">{car.engineCapacity}L</span>
+            <span className="text-accent">{car.engine}</span>
           </>
         )}
       </p>
