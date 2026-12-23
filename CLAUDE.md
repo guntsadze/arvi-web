@@ -1,0 +1,70 @@
+# CLAUDE.md
+
+arvi is a social network for car lovers: garages, car histories, posts, groups,
+events, chat and a marketplace. This repo is the website: Next.js 16 App Router,
+React 19, Tailwind 4, Redux Toolkit. The API is a separate repo next to it,
+`../arvi`, and its CLAUDE.md holds the security rules.
+
+Talk to the user in Georgian. Be critical, don't just agree.
+
+## Rules
+
+- **No file over 150 lines.** ESLint enforces it. `eslint.oversized-files.mjs`
+  lists the older files that still break it; the list only shrinks. Changing
+  one of those files a lot? Split it first.
+- **Code must be easy for a person to read.** Small components, plain names, one
+  job per file. Comments say why, not what.
+- **Commit finished work, never push** until the user says so. The API is pushed
+  first and must be live before this repo is pushed to `master`.
+- Search for an existing component, hook or helper before writing one.
+- Text the user sees is Georgian.
+
+## Commands
+
+```bash
+npm run dev                  # API: NEXT_PUBLIC_API_URL, else http://localhost:5013
+npx tsc --noEmit             # 50 old errors: a change must not add any
+npx eslint <changed files>   # must be clean for files you add
+npm run build
+```
+
+**A passing build does not mean the types are right**: `next.config.ts` sets
+`ignoreBuildErrors`, so only `tsc` tells you. It comes out once the old errors
+are gone. There are no tests here, so check a change in the browser.
+
+## Where things are
+
+```
+app/(main)/       the site itself         app/(auth)/   login, register
+components/<area> by feature              components/ui basic controls
+services/         all API calls           hooks/        data and behaviour
+types/            API and form types      store/        Redux: user, open chats
+constants/routes.ts  public routes        proxy.ts      sends guests to login
+```
+
+A page loads data and picks the layout, a component draws, a hook holds the
+behaviour, a service talks to the API. Don't call the API from a component
+without a service.
+
+## Use these
+
+- **API calls:** `apiClient` in the browser (`lib/api.ts`: refreshes the session,
+  opens the login window), `serverGet` in server components.
+- **Errors:** `getApiErrorMessage(error, fallback)`. `apiClient` rejects with a
+  plain `Error`, not an `AxiosError`. Every request needs a failure state: a
+  missing `catch` leaves the spinner turning forever.
+- **Long lists:** `useInfiniteScroll<T>`.
+- **Uploads:** `useMediaUpload`. **SMS codes:** `useOtpRequest`.
+- **Colours:** the tokens in `app/globals.css`, never hex values. `primary` is
+  the green action colour. `accent` is a quiet grey, not a highlight.
+
+## Traps
+
+- The session is in HttpOnly cookies, so scripts can't read it.
+- The API leaves out what the viewer may not see: `vin` and `licensePlate` come
+  only to the car's owner, `phone` and `email` only to the user. Render them
+  only when present.
+- An edit form must load everything it later saves. Sending a list replaces the
+  old one, and that has already erased photos once.
+- A new page that guests may open must be added to `constants/routes.ts`.
+- React Compiler is on: don't add `useMemo` or `useCallback` by habit.
