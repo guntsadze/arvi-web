@@ -85,28 +85,39 @@ export const useCarForm = ({
       // writes the resulting Media objects into this field. Submitting the
       // car form is now just sending the ids to attach.
       const photos = (data.photos ?? []) as MediaDto[];
-      const { photos: _photos, ...rest } = data;
+      const {
+        photos: _photos,
+        modifications,
+        maintenanceRecords,
+        ...rest
+      } = data;
 
       const submitData = {
         ...stripEmptyOptionalStrings(rest as CarFormData),
         mediaIds: photos.map((p) => p.id),
         coverMediaId: photos[0]?.id,
-        modifications: (data.modifications ?? []).map((m) => ({
-          ...m,
-          carId: initialData?.id,
-        })),
-        maintenanceRecords: (data.maintenanceRecords ?? []).map((r) => ({
-          ...r,
-          carId: initialData?.id,
-        })),
       };
 
       if (isEditing) {
-        await carsService.update(initialData.id, submitData);
+        // Modifications and service records are saved on their own by
+        // ZoneRecordsPanel, so an edit never sends them.
+        const keptIds = new Set(submitData.mediaIds);
+        const initialPhotos = (initialData.photos ?? []) as MediaDto[];
+        const removedMediaIds = initialPhotos
+          .map((p) => p.id)
+          .filter((id) => !keptIds.has(id));
+
+        await carsService.update(initialData.id, {
+          ...submitData,
+          removedMediaIds,
+        });
       } else {
-        await carsService.create(
-          garageId ? { ...submitData, garageId } : submitData,
-        );
+        await carsService.create({
+          ...submitData,
+          modifications: modifications ?? [],
+          maintenanceRecords: maintenanceRecords ?? [],
+          ...(garageId ? { garageId } : {}),
+        });
       }
 
       onSuccess?.();

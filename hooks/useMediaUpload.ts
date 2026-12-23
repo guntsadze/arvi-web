@@ -10,6 +10,8 @@ export interface MediaUploadItem {
   /** Known immediately from the picked File's mimetype, before upload finishes. */
   kind: "image" | "video";
   media?: MediaDto;
+  /** Was already saved on the entity when the form opened. */
+  attached?: boolean;
   error?: string;
 }
 
@@ -21,16 +23,17 @@ function toItem(media: MediaDto): MediaUploadItem {
     progress: 100,
     kind: media.mediaType === "VIDEO" ? "video" : "image",
     media,
+    attached: true,
   };
 }
 
 /**
  * Uploads files to POST /media the moment they're selected (not on form
  * submit) — by the time the user finishes the form, every photo is already
- * uploaded and `mediaIds` is just a list of ids to send along. Removing an
- * item that already finished uploading deletes it server-side immediately
- * too, so nothing gets orphaned in storage if the user changes their mind
- * mid-form. See docs/MEDIA_REFACTOR_PROPOSAL.md for the two-step flow this
+ * uploaded and `mediaIds` is just a list of ids to send along. Removing a
+ * fresh upload deletes it server-side immediately, but media that was already
+ * attached is only dropped from the list: the entity's own save deletes it, so
+ * cancelling the form loses nothing. See docs/MEDIA_REFACTOR_PROPOSAL.md for the two-step flow this
  * implements.
  */
 export function useMediaUpload(folder?: string, initialMedia: MediaDto[] = []) {
@@ -86,7 +89,7 @@ export function useMediaUpload(folder?: string, initialMedia: MediaDto[] = []) {
   const removeItem = useCallback((localId: string) => {
     setItems((prev) => {
       const target = prev.find((it) => it.localId === localId);
-      if (target?.media) {
+      if (target?.media && !target.attached) {
         mediaService.remove(target.media.id).catch(() => {});
       }
       if (target?.previewUrl.startsWith("blob:")) {

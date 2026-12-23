@@ -7,6 +7,7 @@ import { UserFollowers } from "@/components/profile/UserFollowers";
 import { UserFollowing } from "@/components/profile/UserFollowing";
 import { GaragesAlley } from "@/components/profile/GaragesAlley";
 import { ParkVehicleModal } from "@/components/profile/ParkVehicleModal";
+import { EditCarModal } from "@/components/cars/onboarding/EditCarModal";
 import { GarageInductionWizard } from "@/components/cars/onboarding/GarageInductionWizard";
 import { useGaragedCars } from "@/hooks/useGaragedCars";
 import type { GarageSummary } from "@/types/user";
@@ -151,9 +152,9 @@ export default function ProfileContentWrapper({
       )}
 
       {editingCar && (
-        <GarageInductionWizard
-          variant="modal"
-          initialData={editingCar}
+        <EditCarModal
+          key={editingCar.id}
+          carId={String(editingCar.id)}
           onClose={() => setEditingCar(null)}
           onSuccess={() => {
             refreshCars();
