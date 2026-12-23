@@ -25,7 +25,7 @@ Talk to the user in Georgian. Be critical, don't just agree.
 ## Commands
 
 ```bash
-npm run dev                  # API: NEXT_PUBLIC_API_URL, else http://localhost:5013
+npm run dev                  # http://localhost:5012, API: NEXT_PUBLIC_API_URL, else :5013
 npx tsc --noEmit             # must print nothing
 npx eslint <changed files>   # must be clean for files you add
 npm run build

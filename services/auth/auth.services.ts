@@ -1,3 +1,4 @@
+import { API_URL } from "@/lib/api-url";
 import { apiClient } from "@/lib/api";
 import { clearUser } from "@/store/slices/userSlice";
 import { store } from "@/store/store";
@@ -30,7 +31,7 @@ class AuthService {
   }
 
   redirectToGoogle(): void {
-    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
+    window.location.href = `${API_URL}/auth/google`;
   }
 
   async requestOtp(phone: string): Promise<RequestOtpResponse> {

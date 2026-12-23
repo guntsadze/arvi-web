@@ -1,3 +1,4 @@
+import { API_URL } from "@/lib/api-url";
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 
 export class ApiClient {
@@ -197,6 +198,4 @@ export class ApiClient {
   }
 }
 
-export const apiClient = new ApiClient(
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5013",
-);
+export const apiClient = new ApiClient(API_URL);

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { API_URL } from "@/lib/api-url";
 
 export async function serverGet<T>(path: string): Promise<T> {
   const cookieStore = await cookies();
@@ -6,7 +7,7 @@ export async function serverGet<T>(path: string): Promise<T> {
   const cookieHeader = cookieStore.toString();
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5013"}${path}`,
+    `${API_URL}${path}`,
     {
       headers: {
         "Content-Type": "application/json",

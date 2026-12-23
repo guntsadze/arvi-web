@@ -9,14 +9,13 @@ import React, {
   useMemo,
 } from "react";
 import { io } from "socket.io-client";
+import { API_URL } from "@/lib/api-url";
 import { useAppSelector } from "@/store/hooks";
 import {
   selectCurrentUser,
   selectIsAuthenticated,
   selectIsInitialized,
 } from "@/store/slices/userSlice";
-
-const SOCKET_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 interface PresenceContextType {
   onlineUsers: string[];
@@ -48,7 +47,7 @@ export const PresenceProvider = ({
       return;
     }
 
-    const socket = io(`${SOCKET_URL}/presence`, {
+    const socket = io(`${API_URL}/presence`, {
       withCredentials: true,
       transports: ["websocket"],
     });
