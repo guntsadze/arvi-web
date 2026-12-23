@@ -9,7 +9,8 @@ import {
 } from "@/store/slices/userSlice";
 import { authService } from "@/services/auth/auth.services";
 import { usePathname } from "next/navigation";
-import { AUTH_ROUTES } from "@/constants/routes";
+import { AUTH_ROUTES, isPublicRoute } from "@/constants/routes";
+import { requireLogin } from "@/lib/requireLogin";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
@@ -25,6 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         dispatch(setUser({ user }));
       } catch {
         dispatch(clearUser());
+        if (!isPublicRoute(pathname)) requireLogin();
       }
     };
     initAuth();

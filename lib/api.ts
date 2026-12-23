@@ -1,14 +1,19 @@
 import { API_URL } from "@/lib/api-url";
+import { requireLogin } from "@/lib/requireLogin";
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
+
+const REFRESH_URL = "/auth/refresh";
+
+declare module "axios" {
+  interface AxiosRequestConfig {
+    /** A guest may get a 401 here without being sent to the login page. */
+    guestAllowed?: boolean;
+  }
+}
 
 export class ApiClient {
   private client: AxiosInstance;
-  private isRefreshing = false;
-  private failedQueue: Array<{
-    resolve: (value?: any) => void;
-    reject: (reason?: any) => void;
-    config: AxiosRequestConfig;
-  }> = [];
+  private refreshing: Promise<unknown> | null = null;
 
   constructor(baseUrl: string) {
     this.client = axios.create({
@@ -22,66 +27,36 @@ export class ApiClient {
     this.setupInterceptors();
   }
 
+  /** Requests that expire together share one refresh. */
+  private refreshSession() {
+    this.refreshing ??= this.client.post(REFRESH_URL).finally(() => {
+      this.refreshing = null;
+    });
+    return this.refreshing;
+  }
+
   private setupInterceptors() {
     this.client.interceptors.response.use(
       (response) => response.data,
       async (error) => {
         const originalRequest = error.config;
 
-        // ფუნქცია, რომელიც გამოიძახებს მოდალს
-        const triggerAuthModal = () => {
-          if (typeof window !== "undefined") {
-            const currentPath = window.location.pathname;
-            window.dispatchEvent(
-              new CustomEvent("AUTH_REQUIRED", {
-                detail: { returnTo: currentPath },
-              }),
-            );
-          }
-        };
-
-        // 1. თუ refresh-ზე მოვიდა 401 — სესია მკვდარია
-        if (
+        const sessionExpired =
           error.response?.status === 401 &&
-          originalRequest.url?.includes("/auth/refresh")
-        ) {
-          triggerAuthModal(); // ლოგინის ნაცვლად ვაღებთ მოდალს
-          return Promise.reject(error);
-        }
+          originalRequest.url !== REFRESH_URL &&
+          !originalRequest._retry;
 
-        // 2. სხვა endpoint-ზე 401
-        if (error.response?.status === 401 && !originalRequest._retry) {
-          if (this.isRefreshing) {
-            return new Promise((resolve, reject) => {
-              this.failedQueue.push({
-                resolve,
-                reject,
-                config: originalRequest,
-              });
-            });
-          }
-
+        if (sessionExpired) {
           originalRequest._retry = true;
-          this.isRefreshing = true;
-
           try {
-            await this.client.post("/auth/refresh");
-
-            this.failedQueue.forEach(({ resolve, config }) => {
-              resolve(this.client(config));
-            });
-            this.failedQueue = [];
-            this.isRefreshing = false; // არ დაგავიწყდეს flag-ის ჩამოყრა
-
-            return this.client(originalRequest);
-          } catch (refreshError) {
-            this.failedQueue.forEach(({ reject }) => reject(refreshError));
-            this.failedQueue = [];
-            this.isRefreshing = false;
-
-            triggerAuthModal(); // აქაც მოდალი
+            await this.refreshSession();
+          } catch (refreshError: any) {
+            if (refreshError.status === 401 && !originalRequest.guestAllowed) {
+              requireLogin();
+            }
             return Promise.reject(refreshError);
           }
+          return this.client(originalRequest);
         }
 
         // შეცდომის ფორმატირება (როგორც გქონდა)
@@ -101,12 +76,9 @@ export class ApiClient {
   get<T = any>(
     path: string,
     query?: Record<string, string | number | boolean>,
-    options?: { headers?: AxiosRequestConfig["headers"] },
+    options?: Pick<AxiosRequestConfig, "headers" | "guestAllowed">,
   ): Promise<T> {
-    return this.client.get(path, {
-      params: query,
-      headers: options?.headers,
-    });
+    return this.client.get(path, { params: query, ...options });
   }
 
   post<T = any>(

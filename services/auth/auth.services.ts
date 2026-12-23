@@ -25,8 +25,13 @@ class AuthService {
     await apiClient.post("/auth/refresh");
   }
 
+  /** Rejects for a guest, who stays on the page. */
   async getMe(): Promise<User> {
-    const response = await apiClient.get<{ user: User }>("/auth/me");
+    const response = await apiClient.get<{ user: User }>(
+      "/auth/me",
+      undefined,
+      { guestAllowed: true },
+    );
     return response.user;
   }
 

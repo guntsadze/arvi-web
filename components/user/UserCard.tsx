@@ -44,9 +44,7 @@ export default function UserCard({ user }: { user: User }) {
       user.followersCount ?? 0,
     );
 
-  if (!currentUser || currentUser?.id === user.id) {
-    return null;
-  }
+  if (currentUser?.id === user.id) return null;
 
   const handleCardClick = () => {
     router.push(`/profile/${user.username || user.id}`);
@@ -56,8 +54,6 @@ export default function UserCard({ user }: { user: User }) {
     e.stopPropagation();
     toggleFollow();
   };
-
-  console.log(user, "usersssss");
 
   return (
     <div className="relative group">

@@ -17,7 +17,10 @@ export default function proxy(request: NextRequest) {
   const isPublic = isPublicRoute(pathname);
 
   if (isPublic) {
-    if (token && AUTH_ROUTES.includes(pathname)) {
+    // `redirect` means a page found the session dead: the leftover cookie must
+    // not keep the visitor away from the login form.
+    const sessionDied = request.nextUrl.searchParams.has("redirect");
+    if (token && !sessionDied && AUTH_ROUTES.includes(pathname)) {
       return NextResponse.redirect(new URL("/feed", request.url));
     }
     return NextResponse.next();
