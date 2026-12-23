@@ -4,7 +4,7 @@ import { ShieldCheck, Settings, Check, LogOut } from "lucide-react";
 import { GroupAvatarItem } from "../ui/GroupAvatarItem";
 import { GroupCoverItem } from "../ui/GroupCoverItem";
 import { useGroupMembership } from "@/hooks/useGroupMembership";
-import { Group } from "@/types/groups.types";
+import { Group, GroupPrivacy } from "@/types/groups.types";
 import { GroupMembershipButton } from "./GroupMembershipButton";
 
 export const GroupHeader = ({
@@ -36,7 +36,7 @@ export const GroupHeader = ({
 
           {/* Actions */}
           <div className="flex gap-2 pb-2">
-            {!isOwner && (
+            {!isOwner && (group.isMember || group.privacy === GroupPrivacy.PUBLIC) && (
               <GroupMembershipButton
                 groupId={group.id}
                 initialIsMember={group.isMember}

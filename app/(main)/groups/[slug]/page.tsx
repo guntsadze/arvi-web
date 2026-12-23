@@ -1,14 +1,14 @@
 "use client";
 
-import React, { use, useEffect } from "react";
-import { groupsService } from "@/services/groups.service";
+import { use, useEffect, useState } from "react";
+import { Loader2, Lock } from "lucide-react";
 import { GroupHeader } from "@/components/groups/GroupHeader";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
-import { Loader2, Terminal } from "lucide-react";
-import { UnifiedPostForm } from "@/components/shared/forms/UnifiedPostForm";
-import { GroupPostCard } from "@/components/groups/GroupPostCard";
+import { GroupPosts } from "@/components/groups/GroupPosts";
+import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
+import { groupsService } from "@/services/groups.service";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
+import { GroupPrivacy, type Group } from "@/types/groups.types";
 
 export default function GroupPage({
   params,
@@ -16,30 +16,31 @@ export default function GroupPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = use(params);
-
   const currentUser = useAppSelector(selectCurrentUser);
-
-  const [group, setGroup] = React.useState<any>(null);
+  const [group, setGroup] = useState<Group | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    groupsService.getGroupBySlug(slug).then((res) => setGroup(res.data || res));
+    groupsService
+      .getGroupBySlug(slug)
+      .then((res) => setGroup(res.data || res))
+      .catch((err: unknown) =>
+        setError(getApiErrorMessage(err, "ჯგუფი ვერ მოიძებნა")),
+      );
   }, [slug]);
-
-  const {
-    data: posts,
-    loading,
-    refresh,
-  } = useInfiniteScroll(
-    (page) => groupsService.getGroupPosts([group?.id], { page, limit: 10 }),
-    [group?.id],
-  );
 
   if (!group)
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <Loader2 className="animate-spin text-accent" size={40} />
+        {error ? (
+          <p className="text-text-primary">{error}</p>
+        ) : (
+          <Loader2 className="animate-spin text-accent" size={40} />
+        )}
       </div>
     );
+
+  const canRead = group.privacy === GroupPrivacy.PUBLIC || group.isMember;
 
   return (
     <div className="min-h-screen bg-background relative">
@@ -55,53 +56,15 @@ export default function GroupPage({
 
       <GroupHeader group={group} isOwner={currentUser?.id === group.ownerId} />
 
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        {/* <div className="grid gap-12">
-          {/* <div className="lg:col-span-2 space-y-10"> */}
-        <div className="flex justify-center">
-          <div className="w-full lg:w-[60%] space-y-10">
-            <UnifiedPostForm
-              storageFolder="group-posts"
-              placeholder="გაგვიზიარე..."
-              onSave={async (data) => {
-                await groupsService.createGroupPost(group.id, data);
-              }}
-              onSuccess={() => refresh()}
-            />
-
-            {/* POSTS LIST */}
-            <div className="space-y-8">
-              {[...posts]
-                .sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
-                .map((post: any) => (
-                  <GroupPostCard
-                    key={post.id}
-                    post={post}
-                    refresh={refresh}
-                    myRole={group.myRole}
-                  />
-                ))}
-
-              {loading && (
-                <div className="flex flex-col items-center py-10 gap-3">
-                  <Loader2 className="animate-spin text-accent" size={30} />
-                  <span className="font-mono text-[10px] text-text-secondary uppercase tracking-widest">
-                    Syncing_Node_Data...
-                  </span>
-                </div>
-              )}
-
-              {!loading && posts.length === 0 && (
-                <div className="border border-border bg-surface-1 p-20 text-center">
-                  <Terminal className="mx-auto mb-4 text-text-secondary" size={30} />
-                  <p className="font-mono text-text-primary text-sm uppercase tracking-widest">
-                    // Sector_Manifest_Empty
-                  </p>
-                </div>
-              )}
-            </div>
+      <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+        {canRead ? (
+          <GroupPosts group={group} />
+        ) : (
+          <div className="flex items-center gap-3 text-text-primary">
+            <Lock size={18} className="text-text-muted" />
+            ეს ჯგუფი დახურულია
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

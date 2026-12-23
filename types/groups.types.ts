@@ -28,7 +28,7 @@ export interface Group {
   isMember?: boolean;
   // Relations
   isJoined?: boolean; // UI-სთვის დამხმარე ველი
-  myRole?: GroupMemberRole;
+  memberRole?: GroupMemberRole;
 }
 
 export interface Marketplace {}

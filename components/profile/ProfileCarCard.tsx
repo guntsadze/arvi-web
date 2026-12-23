@@ -196,12 +196,14 @@ export const ProfileCarCard = ({
           {/* Carbon texture */}
           <div className="absolute inset-0 pointer-events-none opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
 
-          {/* License Plate */}
-          <div className="absolute bottom-3 left-3 z-20">
-            <div className="bg-white/90 backdrop-blur text-black text-[9px] font-bold px-2 py-0.5 rounded-sm border-l-4 border-info">
-              {car.licensePlate || "NO_PLATE"}
+          {/* License plate: the API sends it to the car's owner only */}
+          {car.licensePlate && (
+            <div className="absolute bottom-3 left-3 z-20">
+              <div className="bg-white/90 backdrop-blur text-black text-[9px] font-bold px-2 py-0.5 rounded-sm border-l-4 border-info">
+                {car.licensePlate}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* ── LISTED FOR SALE OVERLAY BADGE ── */}
           {isListed && (
