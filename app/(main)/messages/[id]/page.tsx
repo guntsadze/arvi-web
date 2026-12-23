@@ -1,17 +1,11 @@
-import { Suspense } from "react";
-import MessagesClient from "../MessagesClient";
+import { redirect } from "next/navigation";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+/** Old links; a chat now opens inside /messages. */
 export default async function Page({ params }: PageProps) {
-  const resolvedParams = await params;
-  const id = resolvedParams.id;
-
-  return (
-    <Suspense fallback={<div>Loading messages...</div>}>
-      <MessagesClient initialActiveId={id} />
-    </Suspense>
-  );
+  const { id } = await params;
+  redirect(`/messages?id=${encodeURIComponent(id)}`);
 }

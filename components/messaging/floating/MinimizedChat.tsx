@@ -1,0 +1,60 @@
+import { X } from "lucide-react";
+import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
+import { useMessaging } from "@/context/MessagingContext";
+import { usePresence } from "@/context/PresenceContext";
+import { cn } from "@/lib/utils";
+import { useAppDispatch } from "@/store/hooks";
+import { closeChat, toggleMinimize } from "@/store/slices/floatingChatsSlice";
+import type { FloatingChatProps } from "./FloatingChatWindow";
+
+/** A chat folded into a tab at the bottom of the screen. */
+export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
+  const dispatch = useAppDispatch();
+  const online = usePresence().isUserOnline(chat.user.id);
+  const unread = useMessaging().conversations.find(
+    ({ id }) => id === chat.conversationId,
+  )?.unreadCount;
+
+  return (
+    <div
+      className="fixed bottom-0 z-50 transition-all duration-300 group"
+      style={{ right: `${24 + index * 180}px` }}
+    >
+      <button
+        type="button"
+        onClick={() => dispatch(closeChat(chat.id))}
+        aria-label="დახურვა"
+        className="absolute -top-2 -right-1 z-20 bg-error text-white p-0.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity border border-black shadow-lg"
+      >
+        <X size={10} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => dispatch(toggleMinimize(chat.id))}
+        className="w-[160px] h-10 bg-background border-t-2 border-x border-border border-t-accent flex items-center gap-2 px-2 hover:bg-surface-1-hover transition-all shadow-[0_-4px_10px_rgba(0,0,0,0.5)]"
+      >
+        <UserAvatarItem
+          user={chat.user}
+          size="exsm"
+          showName={false}
+          disableLink
+          className="w-7 h-7 scale-75"
+          isOnline={online}
+        />
+        <span className="flex-1 truncate text-left text-[11px] font-black text-accent uppercase tracking-widest">
+          {chat.user.firstName}
+        </span>
+        {!!unread && (
+          <span className="text-[11px] font-black text-accent">{unread}</span>
+        )}
+        <span
+          className={cn(
+            "w-1 h-1 rounded-full",
+            online ? "bg-success shadow-[0_0_5px_#22c55e]" : "bg-surface-2",
+          )}
+        />
+      </button>
+    </div>
+  );
+};

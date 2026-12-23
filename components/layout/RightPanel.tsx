@@ -9,7 +9,7 @@ import {
   Activity,
 } from "lucide-react";
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
-import { useConversations } from "@/hooks/useConversations";
+import { useMessaging } from "@/context/MessagingContext";
 import { useNotifications } from "@/hooks/useNotifications";
 import { selectCurrentUser } from "@/store/slices/userSlice";
 import { openChat } from "@/store/slices/floatingChatsSlice";
@@ -30,8 +30,7 @@ export const RightPanel = () => {
 
   const dispatch = useAppDispatch();
   const currentUser = useAppSelector(selectCurrentUser);
-  console.log("🚀 ~ RightPanel ~ currentUser:", currentUser);
-  const { conversations, loading } = useConversations();
+  const { conversations } = useMessaging();
   const {
     notifications,
     unreadCount,

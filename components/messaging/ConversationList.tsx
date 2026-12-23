@@ -4,7 +4,7 @@ import { Hash } from "lucide-react";
 
 interface ConversationListProps {
   conversations: Conversation[];
-  activeId: string | null;
+  activeId?: string;
   onSelectConversation: (id: string) => void;
   loading?: boolean;
 }
@@ -37,7 +37,7 @@ export const ConversationList = ({
       <div className="p-4 border-b border-border">
         <div className="flex items-center gap-2 text-text-secondary">
           <Hash className="w-5 h-5" />
-          <span className="text-sm font-medium">Active Channels</span>
+          <span className="text-sm font-medium">საუბრები</span>
         </div>
       </div>
       <div className="overflow-y-auto flex-1">

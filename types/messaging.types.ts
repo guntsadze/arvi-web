@@ -48,15 +48,18 @@ export interface Conversation {
   isPinned?: boolean;
 }
 
-export interface SendMessageDto {
-  conversationId: string;
-  content: string;
-  type?: "TEXT" | "IMAGE" | "VIDEO" | "FILE";
-  mediaUrls?: string[];
+/** A message on screen; the sender sees their own before it is saved. */
+export interface ChatMessage extends Message {
+  clientSideId?: string;
+  isPending?: boolean;
 }
 
 export interface TypingEvent {
   conversationId: string;
   userId: string;
-  isTyping: boolean;
+}
+
+export interface SeenEvent {
+  conversationId: string;
+  readerId: string;
 }

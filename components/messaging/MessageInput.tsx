@@ -1,38 +1,23 @@
-import { useState, FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
 
 interface MessageInputProps {
-  onSend: (content: string) => Promise<void>;
+  /** Resolves to false when the message did not go out. */
+  onSend: (content: string) => Promise<boolean>;
   onTyping: () => void;
-  disabled?: boolean;
 }
 
-export const MessageInput = ({
-  onSend,
-  onTyping,
-  disabled = false,
-}: MessageInputProps) => {
+export const MessageInput = ({ onSend, onTyping }: MessageInputProps) => {
   const [value, setValue] = useState("");
-  const [sending, setSending] = useState(false);
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!value.trim() || sending || disabled) return;
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!value.trim()) return;
 
-    setSending(true);
-    try {
-      await onSend(value);
-      setValue("");
-    } catch (error) {
-      console.error("მესიჯის გაგზავნა ჩავარდა:", error);
-    } finally {
-      setSending(false);
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setValue(e.target.value);
-    onTyping();
+    setValue("");
+    const wasSent = await onSend(value);
+    // Unless the next message is being written already.
+    if (!wasSent) setValue((current) => current || value);
   };
 
   return (
@@ -44,14 +29,17 @@ export const MessageInput = ({
         <input
           type="text"
           value={value}
-          onChange={handleChange}
-          disabled={disabled || sending}
+          onChange={(event) => {
+            setValue(event.target.value);
+            onTyping();
+          }}
           placeholder="დაწერეთ შეტყობინება..."
-          className="flex-1 bg-surface-2 text-white rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-accent disabled:opacity-50"
+          className="min-w-0 flex-1 bg-surface-2 text-white rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-accent"
         />
         <button
           type="submit"
-          disabled={!value.trim() || disabled || sending}
+          disabled={!value.trim()}
+          aria-label="გაგზავნა"
           className="bg-primary text-primary-foreground p-2 rounded-full hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           <Send className="w-5 h-5" />

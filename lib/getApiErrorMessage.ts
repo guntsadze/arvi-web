@@ -15,6 +15,8 @@ export function getApiErrorMessage(error: unknown, fallback: string): string {
     if (typeof dataMessage === "string" && dataMessage.length > 0) {
       return dataMessage;
     }
+    // Without an answer from the server axios only says "Network Error".
+    if ("config" in error) return fallback;
     return error.message || fallback;
   }
   return fallback;

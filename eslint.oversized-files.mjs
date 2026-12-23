@@ -19,7 +19,6 @@ export const oversizedFiles = [
   "components/layout/Sidebar.tsx",
   "components/marketplace/EditListingPanel.tsx",
   "components/marketplace/ListingCard.tsx",
-  "components/messaging/FloatingChatWindow.tsx",
   "components/posts/EditPostModal.tsx",
   "components/profile/ParkVehicleModal.tsx",
   "components/profile/ProfileCarCard.tsx",

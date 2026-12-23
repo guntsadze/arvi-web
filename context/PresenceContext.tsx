@@ -3,19 +3,11 @@
 import React, {
   createContext,
   useContext,
-  useEffect,
   useState,
   useCallback,
   useMemo,
 } from "react";
-import { io } from "socket.io-client";
-import { API_URL } from "@/lib/api-url";
-import { useAppSelector } from "@/store/hooks";
-import {
-  selectCurrentUser,
-  selectIsAuthenticated,
-  selectIsInitialized,
-} from "@/store/slices/userSlice";
+import { useSocket, useSocketEvent } from "@/hooks/useSocket";
 
 interface PresenceContextType {
   onlineUsers: string[];
@@ -32,38 +24,15 @@ export const PresenceProvider = ({
   children: React.ReactNode;
 }) => {
   const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
-  const currentUser = useAppSelector(selectCurrentUser);
-  const isAuthenticated = useAppSelector(selectIsAuthenticated);
-  const isInitialized = useAppSelector(selectIsInitialized);
+  const socket = useSocket("/presence");
 
-  useEffect(() => {
-    // Only open the socket once the session has been verified against the
-    // backend (isInitialized) AND that verification succeeded
-    // (isAuthenticated). This closes the window where a stale/optimistic
-    // currentUser.id could trigger a connect attempt before the real
-    // session is confirmed.
-    if (!isInitialized || !isAuthenticated || !currentUser?.id) {
-      setOnlineUsers([]);
-      return;
-    }
-
-    const socket = io(`${API_URL}/presence`, {
-      withCredentials: true,
-      transports: ["websocket"],
-    });
-
-    socket.on("onlineUsersList", (users: string[]) => setOnlineUsers(users));
-    socket.on("userOnline", (userId: string) => {
-      setOnlineUsers((prev) => Array.from(new Set([...prev, userId])));
-    });
-    socket.on("userOffline", (userId: string) => {
-      setOnlineUsers((prev) => prev.filter((id) => id !== userId));
-    });
-
-    return () => {
-      socket.disconnect();
-    };
-  }, [currentUser?.id, isAuthenticated, isInitialized]);
+  useSocketEvent<string[]>(socket, "onlineUsersList", setOnlineUsers);
+  useSocketEvent<string>(socket, "userOnline", (userId) =>
+    setOnlineUsers((prev) => [...new Set([...prev, userId])]),
+  );
+  useSocketEvent<string>(socket, "userOffline", (userId) =>
+    setOnlineUsers((prev) => prev.filter((id) => id !== userId)),
+  );
 
   const isUserOnline = useCallback(
     (userId: string) => onlineUsers.includes(userId),

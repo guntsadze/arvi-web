@@ -1,5 +1,4 @@
 import { Conversation } from "@/types/messaging.types";
-import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import { UserAvatarItem } from "../ui/UserAvatarItem";
 
@@ -48,7 +47,7 @@ export const ConversationItem = ({
             @{user.username}
           </div>
         </div>
-        {conversation.unreadCount && conversation.unreadCount > 0 && (
+        {!!conversation.unreadCount && (
           <div className="bg-accent text-white text-xs rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0">
             {conversation.unreadCount}
           </div>

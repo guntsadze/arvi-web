@@ -130,7 +130,10 @@ export const useNotifications = () => {
         break;
       case "LISTING":
         if (notification.listingId)
-          router.push(`/marketplace/${notification.listingId}`);
+          router.push(`/listings/${notification.listingId}`);
+        break;
+      case "MESSAGE":
+        router.push("/messages");
         break;
       default:
         console.warn("Unknown notification type:", notification.type);

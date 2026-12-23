@@ -1,86 +1,40 @@
-import { useEffect, useState } from "react";
-import { Conversation } from "@/types/messaging.types";
-import { ChatHeader } from "./ChatHeader";
-import { MessageList } from "./MessageList";
-import { MessageInput } from "./MessageInput";
-import { TypingIndicator } from "./TypingIndicator";
-import { useMessages } from "@/hooks/useMessages";
-import { Socket } from "socket.io-client";
+import { useChat } from "@/hooks/messaging/useChat";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
+import type { Conversation } from "@/types/messaging.types";
+import { ChatHeader } from "./ChatHeader";
+import { MessageInput } from "./MessageInput";
+import { MessageList } from "./MessageList";
+import { TypingIndicator } from "./TypingIndicator";
 
 interface ChatWindowProps {
   conversation: Conversation;
-  socket: Socket | null;
+  onBack: () => void;
 }
 
-export const ChatWindow = ({ conversation, socket }: ChatWindowProps) => {
+/** Give it the conversation id as `key`: each chat starts afresh. */
+export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const currentUser = useAppSelector(selectCurrentUser);
   const partner = conversation.participants[0];
-  const [loading, setLoading] = useState(true);
-
-  const {
-    messages,
-    typingUsers,
-    loadMessages,
-    sendMessage,
-    markAsRead,
-    sendTyping,
-    sendStopTyping,
-  } = useMessages(conversation.id);
-
-  // მესიჯების ჩატვირთვა
-  // (useMessages already owns its own socket subscription for newMessage /
-  // typing events internally, so this component just consumes its state.)
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-
-    Promise.resolve(loadMessages()).finally(() => {
-      if (active) setLoading(false);
-    });
-    markAsRead();
-
-    return () => {
-      active = false;
-    };
-  }, [conversation.id, loadMessages, markAsRead]);
-
-  const handleSend = async (content: string) => {
-    await sendMessage(content);
-    sendStopTyping();
-  };
-
-  const isPartnerTyping = Boolean(
-    partner?.userId && typingUsers[partner.userId],
-  );
-
-  if (!currentUser) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <div className="text-text-secondary">იტვირთება...</div>
-      </div>
-    );
-  }
+  const chat = useChat(conversation.id);
 
   return (
     <div className="flex flex-col h-full">
-      <ChatHeader partner={partner} />
+      <ChatHeader partner={partner} onBack={onBack} />
       <MessageList
-        messages={messages}
-        currentUserId={currentUser.id}
-        loading={loading}
+        messages={chat.messages}
+        currentUserId={currentUser?.id}
+        loading={chat.loading}
+        isTyping={chat.isPartnerTyping}
+        onLoadOlder={chat.loadOlder}
       />
-      {isPartnerTyping && (
-        <TypingIndicator
-          userName={
-            (partner?.userId && typingUsers[partner.userId]) ||
-            partner?.user?.firstName ||
-            "მომხმარებელი"
-          }
-        />
+      {chat.isPartnerTyping && (
+        <TypingIndicator userName={partner?.user.firstName ?? ""} />
       )}
-      <MessageInput onSend={handleSend} onTyping={sendTyping} />
+      {chat.error && (
+        <p className="px-4 py-2 text-sm text-error">{chat.error}</p>
+      )}
+      <MessageInput onSend={chat.send} onTyping={chat.notifyTyping} />
     </div>
   );
 };

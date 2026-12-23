@@ -1,93 +1,65 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { useSocket } from "@/hooks/useSocket";
-import { useConversations } from "@/hooks/useConversations";
-import { messagingService } from "@/services/messaging.service";
-import { ConversationList } from "@/components/messaging/ConversationList";
 import { ChatWindow } from "@/components/messaging/ChatWindow";
+import { ConversationList } from "@/components/messaging/ConversationList";
 import { EmptyState } from "@/components/messaging/EmptyState";
-import { Conversation } from "@/types/messaging.types";
+import { useMessaging } from "@/context/MessagingContext";
+import { cn } from "@/lib/utils";
+import { messagingService } from "@/services/messaging.service";
 
-interface MessagingPageProps {
-  initialActiveId?: string | null;
-}
+/**
+ * The open chat is in the address, so the phone's back button closes it. Next
+ * follows pushState; router.push ignores leaving `?id` when the page was first
+ * opened with one.
+ */
+const showChat = (id?: string) =>
+  window.history.pushState(null, "", id ? `/messages?id=${id}` : "/messages");
 
-export default function MessagingPage({ initialActiveId }: MessagingPageProps) {
-  console.log(initialActiveId);
-  const searchParams = useSearchParams();
+export default function MessagesClient() {
+  const activeId = useSearchParams().get("id") ?? undefined;
+  const { conversations, loading, addConversation } = useMessaging();
+  const active = conversations.find(({ id }) => id === activeId);
 
-  const [activeId, setActiveId] = useState<string | null>(
-    initialActiveId || null,
-  );
-  const [activeConv, setActiveConv] = useState<Conversation | null>(null);
-
-  const { conversations, loading, addOrUpdateConversation } =
-    useConversations();
-  const socket = useSocket(activeId || undefined);
-
-  // 2. თუ პროპსი გარედან შეიცვალა, სთეითიც განახლდეს
-  useEffect(() => {
-    if (initialActiveId) {
-      setActiveId(initialActiveId);
+  // A chat started a moment ago is not in the list yet.
+  const missingId = loading || active ? undefined : activeId;
+  const addMissing = useEffectEvent(async (id: string) => {
+    try {
+      addConversation(await messagingService.getConversation(id));
+    } catch (error) {
+      console.error("ჩატი ვერ ჩაიტვირთა", error);
     }
-  }, [initialActiveId]);
-
-  // 3. URL-დან ID-ის აღება (თუ პროპსი არ გვაქვს, URL-ს მიენიჭოს პრიორიტეტი)
+  });
   useEffect(() => {
-    const idFromQuery = searchParams.get("id");
-    if (idFromQuery) {
-      setActiveId(idFromQuery);
-    }
-  }, [searchParams]);
-
-  // 4. აქტიური ჩატის სინქრონიზაცია და მონაცემების წამოღება (ეს ლოგიკა უკვე გაქვთ)
-  useEffect(() => {
-    if (!activeId) {
-      setActiveConv(null);
-      return;
-    }
-
-    const syncActiveConversation = async () => {
-      // ჯერ ვეძებთ უკვე ჩატვირთულ სიაში
-      const foundInList = conversations.find((c) => c.id === activeId);
-
-      if (foundInList) {
-        setActiveConv(foundInList);
-      } else {
-        // თუ სიაში არ არის, ვიძახებთ სერვისს კონკრეტული ჩატის ჩანაწერების წამოსაღებად
-        try {
-          const data = await messagingService.getConversationById(activeId);
-          if (data) {
-            setActiveConv(data);
-            addOrUpdateConversation(data);
-          }
-        } catch (error) {
-          console.error("ჩატის დეტალები ვერ ჩაიტვირთა", error);
-        }
-      }
-    };
-
-    syncActiveConversation();
-  }, [activeId, conversations, addOrUpdateConversation]);
+    if (missingId) void addMissing(missingId);
+  }, [missingId]);
 
   return (
-    <div className="flex h-screen bg-background">
-      {/* SIDEBAR */}
-      <div className="w-80 border-r border-border bg-surface-1">
+    // Below `lg` the fixed site header takes the top 4rem.
+    <div className="flex h-dvh pt-16 lg:pt-0 bg-background">
+      {/* A phone has room for one of the two. */}
+      <div
+        className={cn(
+          "w-full md:w-80 shrink-0 border-r border-border bg-surface-1",
+          active && "hidden md:block",
+        )}
+      >
         <ConversationList
           conversations={conversations}
           activeId={activeId}
-          onSelectConversation={setActiveId}
+          onSelectConversation={showChat}
           loading={loading}
         />
       </div>
 
-      {/* CHAT WINDOW */}
-      <div className="flex-1">
-        {activeConv ? (
-          <ChatWindow conversation={activeConv} socket={socket} />
+      <div className={cn("min-w-0 flex-1", !active && "hidden md:block")}>
+        {active ? (
+          <ChatWindow
+            key={active.id}
+            conversation={active}
+            onBack={() => showChat()}
+          />
         ) : (
           <EmptyState />
         )}

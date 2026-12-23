@@ -2,7 +2,8 @@
 
 import { Sidebar } from "@/components/layout/Sidebar";
 import { RightPanel } from "@/components/layout/RightPanel";
-import { FloatingChatsContainer } from "@/components/messaging/FloatingChatsContainer";
+import { FloatingChatsContainer } from "@/components/messaging/floating/FloatingChatsContainer";
+import { MessagingProvider } from "@/context/MessagingContext";
 import { useAppSelector } from "@/store/hooks";
 import { selectIsAuthenticated } from "@/store/slices/userSlice";
 
@@ -14,17 +15,19 @@ export default function MainLayout({
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <Sidebar />
+    <MessagingProvider>
+      <div className="flex min-h-screen bg-background">
+        <Sidebar />
 
-      <main className="flex-1 border-x border-border">{children}</main>
+        <main className="flex-1 border-x border-border">{children}</main>
 
-      {isAuthenticated && (
-        <>
-          <RightPanel />
-          <FloatingChatsContainer />
-        </>
-      )}
-    </div>
+        {isAuthenticated && (
+          <>
+            <RightPanel />
+            <FloatingChatsContainer />
+          </>
+        )}
+      </div>
+    </MessagingProvider>
   );
 }

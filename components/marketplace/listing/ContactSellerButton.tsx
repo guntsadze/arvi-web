@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { messagingService } from "@/services/messaging.service";
-import { getErrorMessage } from "@/lib/error-handler";
+import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 
 /** Opens the chat with the seller. */
 export function ContactSellerButton({ sellerId }: { sellerId: string }) {
@@ -18,7 +18,7 @@ export function ContactSellerButton({ sellerId }: { sellerId: string }) {
       const chat = await messagingService.getOrCreateConversation(sellerId);
       router.push(`/messages?id=${chat.id}`);
     } catch (err) {
-      setError(getErrorMessage(err));
+      setError(getApiErrorMessage(err, "ჩატი ვერ გაიხსნა"));
       setOpening(false);
     }
   };
