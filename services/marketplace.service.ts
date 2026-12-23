@@ -34,6 +34,10 @@ class MarketplaceService extends BaseApiService<Marketplace> {
     return apiClient.put(`${this.endpoint}/${id}`, data);
   }
 
+  markAsSold(id: string) {
+    return apiClient.post(`${this.endpoint}/${id}/mark-sold`);
+  }
+
   deleteListing(id: string) {
     return apiClient.delete(`${this.endpoint}/${id}`);
   }

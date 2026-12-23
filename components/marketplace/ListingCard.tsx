@@ -21,6 +21,7 @@ import {
   Info,
 } from "lucide-react";
 import { Card } from "../ui/Card";
+import { SoldBadge } from "./listing/SoldBadge";
 
 interface ListingCardProps {
   activity: any;
@@ -54,6 +55,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
   const isOwner = currentUser?.id === activity.user.id;
 
   const listing = activity.listing;
+  const isSold = listing?.status === "SOLD";
   const car = listing?.car || activity.car;
   const post = activity.post;
   const variant = activity.type.toLowerCase() as ActivityVariant;
@@ -217,7 +219,8 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
             )}
 
             <div className="ml-auto flex items-center gap-2">
-              {listing?.phone && (
+              {isSold && <SoldBadge />}
+              {!isSold && listing?.phone && (
                 <a
                   href={`tel:${listing.phone}`}
                   className="p-2 border border-border text-text-secondary hover:border-accent hover:text-accent transition-all flex items-center gap-2"
@@ -227,7 +230,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                   {listing.phone}
                 </a>
               )}
-              {listing?.allowMessages && (
+              {!isSold && listing?.allowMessages && (
                 <button className="flex items-center gap-2 px-4 py-2 bg-primary text-background text-[11px] font-black uppercase tracking-widest hover:bg-primary-hover transition-colors">
                   <MessageCircle size={14} />
                   Contact

@@ -1,10 +1,5 @@
-import {
-  CircleDollarSign,
-  Edit3,
-  MapPin,
-  ShieldCheck,
-  Trash2,
-} from "lucide-react";
+import { CircleDollarSign, Edit3, MapPin, Trash2 } from "lucide-react";
+import { SoldBadge } from "./SoldBadge";
 import { ContactSellerButton } from "./ContactSellerButton";
 
 interface ListingPriceCardProps {
@@ -13,9 +8,11 @@ interface ListingPriceCardProps {
     price: number;
     currency: string;
     location?: string;
+    status: string;
   };
   isOwner: boolean;
   onEdit: () => void;
+  onSold: () => void;
   onDelete: () => void;
 }
 
@@ -24,8 +21,11 @@ export function ListingPriceCard({
   listing,
   isOwner,
   onEdit,
+  onSold,
   onDelete,
 }: ListingPriceCardProps) {
+  const isSold = listing.status === "SOLD";
+
   return (
     <div className="p-8 rounded-3xl bg-gradient-to-br from-surface-2 to-surface-1 border border-border shadow-xl">
       <div className="flex items-center justify-between mb-2">
@@ -75,12 +75,19 @@ export function ListingPriceCard({
         <div className="flex items-center gap-3 text-text-secondary text-sm">
           <MapPin size={16} /> {listing.location || "ქალაქი არ წერია"}
         </div>
-        <div className="flex items-center gap-3 text-text-secondary text-sm">
-          <ShieldCheck size={16} /> Verified Listing
-        </div>
+        {isSold && <SoldBadge />}
       </div>
 
-      {!isOwner && <ContactSellerButton sellerId={listing.userId} />}
+      {!isSold && !isOwner && <ContactSellerButton sellerId={listing.userId} />}
+      {!isSold && isOwner && (
+        <button
+          type="button"
+          onClick={onSold}
+          className="w-full py-4 bg-primary hover:bg-primary-hover text-primary-foreground font-bold rounded-xl transition-all active:scale-95"
+        >
+          გაყიდულია
+        </button>
+      )}
     </div>
   );
 }

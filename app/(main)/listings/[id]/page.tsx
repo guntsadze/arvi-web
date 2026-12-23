@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { marketplaceService } from "@/services/marketplace.service";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -12,40 +12,32 @@ import { EditListingPanel } from "@/components/marketplace/EditListingPanel";
 import { InspectionReport } from "@/components/marketplace/inspection/InspectionReport";
 import { CarSpecs } from "@/components/marketplace/listing/CarSpecs";
 import { ListingPriceCard } from "@/components/marketplace/listing/ListingPriceCard";
-import { DeleteListingModal } from "@/components/marketplace/listing/DeleteListingModal";
+import { ConfirmListingModal } from "@/components/marketplace/listing/ConfirmListingModal";
+import { useListing } from "@/components/marketplace/listing/useListing";
 import { usePresence } from "@/context/PresenceContext";
 
+const CONFIRM_TEXT = {
+  sold: {
+    heading: "მანქანა გაიყიდა",
+    message: "განცხადება მარკეტიდან მოიხსნება.",
+    confirmLabel: "გაყიდულია",
+  },
+  delete: {
+    heading: "განცხადების წაშლა",
+    message: "განცხადება სამუდამოდ წაიშლება. მანქანა გარაჟში დარჩება.",
+    confirmLabel: "წაშლა",
+    danger: true,
+  },
+};
+
 const ListingDetailPage: React.FC = () => {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const currentUser = useAppSelector(selectCurrentUser);
   const { isUserOnline } = usePresence();
-  const [listing, setListing] = useState<any | null>(null);
-  const [loading, setLoading] = useState(true);
   const [editOpen, setEditOpen] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (id) {
-      marketplaceService
-        .getListingById(id as string)
-        .then(setListing)
-        .catch(console.error)
-        .finally(() => setLoading(false));
-    }
-  }, [id]);
-
-  const handleDelete = async () => {
-    setDeleting(true);
-    try {
-      await marketplaceService.deleteListing(listing.id);
-      router.push("/marketplace");
-    } catch (err) {
-      console.error("Delete failed:", err);
-      setDeleting(false);
-    }
-  };
+  const { listing, loading, merge, asking, ask, confirm, working, error } =
+    useListing(id);
 
   if (loading)
     return (
@@ -93,7 +85,8 @@ const ListingDetailPage: React.FC = () => {
                 listing={listing}
                 isOwner={isOwner}
                 onEdit={() => setEditOpen(true)}
-                onDelete={() => setDeleteOpen(true)}
+                onSold={() => ask("sold")}
+                onDelete={() => ask("delete")}
               />
 
               {/* Seller Card */}
@@ -113,19 +106,20 @@ const ListingDetailPage: React.FC = () => {
         isOpen={editOpen}
         onClose={() => setEditOpen(false)}
         onSave={(updated) => {
-          // server response-ს merge ვუკეთებთ არსებულ listing-ში
-          setListing((prev: any) => ({ ...prev, ...updated }));
+          merge(updated);
           setEditOpen(false);
         }}
         updateFn={(id, data) => marketplaceService.updateListing(id, data)}
       />
 
-      <DeleteListingModal
-        isOpen={deleteOpen}
-        title={listing.title}
-        onConfirm={handleDelete}
-        onCancel={() => setDeleteOpen(false)}
-        loading={deleting}
+      <ConfirmListingModal
+        isOpen={asking !== null}
+        {...CONFIRM_TEXT[asking ?? "sold"]}
+        listingTitle={listing.title}
+        error={error}
+        loading={working}
+        onConfirm={confirm}
+        onCancel={() => ask(null)}
       />
     </div>
   );
