@@ -70,18 +70,18 @@ const MiniListingCard = ({ listing }: { listing: any }) => {
         {/* Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-1">
-            <p className="text-[10px] font-mono font-bold text-text-secondary truncate uppercase tracking-wide group-hover:text-accent transition-colors">
+            <p className="text-[11px] font-mono font-bold text-text-secondary truncate uppercase tracking-wide group-hover:text-accent transition-colors">
               {car?.year} {car?.make} {car?.model}
             </p>
           </div>
           <div className="flex items-center gap-2 mt-0.5">
-            <span className="text-[9px] font-mono font-black text-accent">
+            <span className="text-[11px] font-mono font-black text-accent">
               {listing.price > 0
                 ? `${listing.price.toLocaleString()} ${listing.currency}`
                 : "Call"}
             </span>
             {listing.location && (
-              <span className="flex items-center gap-0.5 text-[8px] font-mono text-text-secondary truncate">
+              <span className="flex items-center gap-0.5 text-[11px] font-mono text-text-secondary truncate">
                 <MapPin size={8} />
                 {listing.location}
               </span>
@@ -119,7 +119,7 @@ const MiniGroupRow = ({
         {group.name}
       </span>
       {isActive && (
-        <div className="ml-auto w-1 h-1 rounded-full bg-accent shadow-[0_0_8px_rgba(245,158,11,1)]" />
+        <div className="ml-auto w-1 h-1 rounded-full bg-highlight shadow-[0_0_8px_rgba(245,158,11,1)]" />
       )}
     </button>
   </Link>
@@ -150,7 +150,7 @@ const BottomPanel = ({
         <button
           onClick={() => setTab("nodes")}
           className={cn(
-            "flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[9px] font-mono font-black uppercase tracking-widest transition-all border-b-2",
+            "flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-mono font-black uppercase tracking-widest transition-all border-b-2",
             tab === "nodes"
               ? "text-accent border-accent bg-accent/5"
               : "text-text-secondary border-transparent hover:text-text-secondary",
@@ -163,7 +163,7 @@ const BottomPanel = ({
         <button
           onClick={() => setTab("market")}
           className={cn(
-            "flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[9px] font-mono font-black uppercase tracking-widest transition-all border-b-2",
+            "flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-mono font-black uppercase tracking-widest transition-all border-b-2",
             tab === "market"
               ? "text-accent border-accent bg-accent/5"
               : "text-text-secondary border-transparent hover:text-text-secondary",
@@ -179,15 +179,15 @@ const BottomPanel = ({
         {tab === "nodes" && (
           <>
             <div className="px-4 py-2 flex items-center justify-between sticky top-0 bg-surface-1 z-10 border-b border-border/40">
-              <span className="text-[8px] font-mono text-text-secondary uppercase tracking-[0.3em]">
+              <span className="text-[11px] font-mono text-text-secondary uppercase tracking-[0.3em]">
                 აქტიური ჯგუფები
               </span>
 
               <Link
                 href="/groups"
-                className="group/link flex items-center gap-1 text-[9px] font-mono font-bold text-text-secondary hover:text-accent transition-colors uppercase tracking-tighter"
+                className="group/link flex items-center gap-1 text-[11px] font-mono font-bold text-text-secondary hover:text-accent transition-colors uppercase tracking-tighter"
               >
-                <div className="w-3 h-3 border border-border flex items-center justify-center group-hover/link:border-accent group-hover/link:bg-accent group-hover/link:text-background transition-all">
+                <div className="w-3 h-3 border border-border flex items-center justify-center group-hover/link:border-accent group-hover/link:bg-accent group-hover/link:text-text-primary transition-all">
                   <ChevronRight size={10} />
                 </div>
               </Link>
@@ -211,7 +211,7 @@ const BottomPanel = ({
               </div>
             ) : (
               <div className="p-4 m-3 border border-dashed border-border text-center">
-                <p className="text-[9px] text-text-secondary ">
+                <p className="text-[11px] text-text-secondary ">
                   ინფორმაცია არ არის
                 </p>
               </div>
@@ -222,20 +222,20 @@ const BottomPanel = ({
         {tab === "market" && (
           <>
             <div className="px-4 py-2 flex items-center justify-between sticky top-0 bg-surface-1 z-10 border-b border-border/40">
-              <span className="text-[8px] font-mono text-text-secondary uppercase tracking-[0.3em]">
+              <span className="text-[11px] font-mono text-text-secondary uppercase tracking-[0.3em]">
                 ბოლოს დამატებული
               </span>
               {/* <Link
                 href="/marketplace"
-                className="text-[8px] font-mono text-accent hover:text-accent transition-colors"
+                className="text-[11px] font-mono text-accent hover:text-accent transition-colors"
               >
                 View All →
               </Link> */}
               <Link
                 href="/marketplace"
-                className="group/link flex items-center gap-1 text-[9px] font-mono font-bold text-text-secondary hover:text-accent transition-colors uppercase tracking-tighter"
+                className="group/link flex items-center gap-1 text-[11px] font-mono font-bold text-text-secondary hover:text-accent transition-colors uppercase tracking-tighter"
               >
-                <div className="w-3 h-3 border border-border flex items-center justify-center group-hover/link:border-accent group-hover/link:bg-accent group-hover/link:text-background transition-all">
+                <div className="w-3 h-3 border border-border flex items-center justify-center group-hover/link:border-accent group-hover/link:bg-accent group-hover/link:text-text-primary transition-all">
                   <ChevronRight size={10} />
                 </div>
               </Link>
@@ -261,7 +261,7 @@ const BottomPanel = ({
               </div>
             ) : (
               <div className="p-4 m-3 border border-dashed border-border text-center">
-                <p className="text-[9px] font-mono text-text-secondary uppercase">
+                <p className="text-[11px] font-mono text-text-secondary uppercase">
                   // No_Active_Listings
                 </p>
               </div>
@@ -384,13 +384,13 @@ export function Sidebar() {
                   className={cn(
                     "p-2 rounded-md transition-all duration-200 relative",
                     isActive
-                      ? "bg-accent text-background shadow-lg"
+                      ? "bg-accent text-text-primary shadow-lg"
                       : "text-text-secondary hover:text-accent hover:bg-surface-1-hover/50",
                   )}
                 >
                   <Icon size={16} strokeWidth={2.5} />
                   {isActive && (
-                    <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent shadow-[0_0_6px_rgba(245,158,11,1)]" />
+                    <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-highlight shadow-[0_0_6px_rgba(245,158,11,1)]" />
                   )}
                 </Link>
               );
@@ -426,9 +426,9 @@ export function Sidebar() {
                   setCarouselIndex(0);
                 }}
                 className={cn(
-                  "px-1.5 py-0.5 text-[8px] font-bold  transition-all border border-transparent",
+                  "px-1.5 py-0.5 text-[11px] font-bold  transition-all border border-transparent",
                   showUsers
-                    ? "bg-accent text-background shadow-[2px_2px_0px_0px_#78350f]"
+                    ? "bg-accent text-text-primary shadow-[2px_2px_0px_0px_#78350f]"
                     : "bg-surface-2 text-text-secondary hover:text-accent border-border",
                 )}
               >
@@ -440,9 +440,9 @@ export function Sidebar() {
                   setCarouselIndex(0);
                 }}
                 className={cn(
-                  "px-1.5 py-0.5 text-[8px] font-bold  transition-all border border-transparent",
+                  "px-1.5 py-0.5 text-[11px] font-bold  transition-all border border-transparent",
                   !showUsers
-                    ? "bg-accent text-background shadow-[2px_2px_0px_0px_#78350f]"
+                    ? "bg-accent text-text-primary shadow-[2px_2px_0px_0px_#78350f]"
                     : "bg-surface-2 text-text-secondary hover:text-accent border-border",
                 )}
               >
@@ -455,9 +455,9 @@ export function Sidebar() {
 
             <Link
               href={showUsers ? "/user" : "/cars"}
-              className="group/link flex items-center gap-1 text-[9px] font-mono font-bold text-text-secondary hover:text-accent transition-colors uppercase tracking-tighter"
+              className="group/link flex items-center gap-1 text-[11px] font-mono font-bold text-text-secondary hover:text-accent transition-colors uppercase tracking-tighter"
             >
-              <div className="w-3 h-3 border border-border flex items-center justify-center group-hover/link:border-accent group-hover/link:bg-accent group-hover/link:text-background transition-all">
+              <div className="w-3 h-3 border border-border flex items-center justify-center group-hover/link:border-accent group-hover/link:bg-accent group-hover/link:text-text-primary transition-all">
                 <ChevronRight size={10} />
               </div>
             </Link>
@@ -503,7 +503,7 @@ export function Sidebar() {
 
       {/* ── FOOTER ── */}
       <div className="p-2 border-border bg-surface-1 shrink-0">
-        <span className="text-[9px] text-text-secondary font-mono uppercase">
+        <span className="text-[11px] text-text-secondary font-mono uppercase">
           ARVI powered by guntsadze © 2026
         </span>
       </div>
@@ -531,13 +531,13 @@ export function Sidebar() {
             className={cn(
               "relative p-2.5 rounded-sm border-2 transition-all",
               activeDropdown === "notifications"
-                ? "bg-accent text-background border-accent"
+                ? "bg-accent text-text-primary border-accent"
                 : "bg-surface-1 border-border text-text-secondary shadow-[2px_2px_0_0_rgba(0,0,0,0.5)]",
             )}
           >
             <Bell size={18} strokeWidth={2.5} />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-error text-white text-[9px] font-black rounded-full flex items-center justify-center border-2 border-surface-1">
+              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-0.5 bg-error text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-surface-1">
                 {unreadCount}
               </span>
             )}

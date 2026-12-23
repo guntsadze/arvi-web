@@ -28,7 +28,7 @@ export const GroupHeader = ({
               </h1>
               <ShieldCheck size={20} className="text-accent opacity-50" />
             </div>
-            <p className="font-mono text-[10px] text-text-secondary uppercase tracking-widest">
+            <p className="font-mono text-[11px] text-text-secondary uppercase tracking-widest">
               Uptime: {new Date(group.createdAt).toLocaleDateString()} // Nodes:{" "}
               {group._count?.members ?? group.membersCount}
             </p>

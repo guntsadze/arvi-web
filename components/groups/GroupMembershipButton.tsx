@@ -20,7 +20,7 @@ export const GroupMembershipButton = ({
     <button
       onClick={toggleMembership}
       disabled={isLoading}
-      className={`px-6 py-2 font-mono text-[10px] uppercase tracking-widest transition-all border flex items-center gap-2 group/btn ${
+      className={`px-6 py-2 font-mono text-[11px] uppercase tracking-widest transition-all border flex items-center gap-2 group/btn ${
         isMember
           ? "bg-success/10/10 border-success/30 text-success hover:bg-error/10/20 hover:border-error/50 hover:text-error"
           : "bg-accent/10 border-accent/30 text-accent hover:bg-primary-hover/20"

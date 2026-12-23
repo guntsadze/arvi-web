@@ -97,7 +97,7 @@ export default function ProfileContentWrapper({
 
         {/* ── DEMOTED SECONDARY TABS ── */}
         <div className="border border-border bg-surface-1">
-          <div className="flex border-b border-border font-mono text-[10px] tracking-widest">
+          <div className="flex border-b border-border font-mono text-[11px] tracking-widest">
             <TabButton
               icon={<Activity size={12} />}
               label="სიახლეები"
@@ -189,14 +189,14 @@ function TabButton({
       }`}
     >
       {isActive && (
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent shadow-[0_0_10px_rgba(249,115,22,0.5)]" />
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-highlight shadow-[0_0_10px_rgba(249,115,22,0.5)]" />
       )}
       <span className={isActive ? "text-accent" : "text-text-secondary"}>
         {icon}
       </span>
       <span className="hidden sm:inline">{label}</span>
       {count !== undefined && (
-        <span className="text-[9px] opacity-50">[{count}]</span>
+        <span className="text-[11px] opacity-80">[{count}]</span>
       )}
     </button>
   );

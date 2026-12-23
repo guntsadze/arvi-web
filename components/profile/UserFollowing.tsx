@@ -27,7 +27,7 @@ export function UserFollowing({ userId }: Props) {
       {/* Header */}
       {/* <div className="flex items-center justify-between pb-4 border-b border-border">
         <div className="flex items-center gap-3">
-          <div className="w-1 h-6 bg-accent" />
+          <div className="w-1 h-6 bg-highlight" />
           <h2 className="text-sm font-bold text-accent uppercase tracking-[0.2em]">
             Following
           </h2>

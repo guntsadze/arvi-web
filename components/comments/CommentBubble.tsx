@@ -33,17 +33,17 @@ export function CommentBubble({
             <p className="font-bold text-text-primary tracking-wide text-xs">
               {comment.user?.firstName} {comment.user?.lastName}
             </p>
-            <span className="text-[10px] text-text-primary font-mono">
+            <span className="text-[11px] text-text-primary font-mono">
               @{comment.user?.username}
             </span>
           </div>
-          <span className="text-[10px] text-text-muted font-mono">
+          <span className="text-[11px] text-text-muted font-mono">
             {comment.user.headline}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-text-muted whitespace-nowrap">
+          <span className="text-[11px] text-text-muted whitespace-nowrap">
             {timeAgo}
           </span>
           <ActivityMenu

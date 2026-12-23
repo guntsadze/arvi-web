@@ -130,7 +130,7 @@ export function EditPostModal({
           className="relative w-full max-w-2xl bg-surface-1 border border-border shadow-2xl"
         >
           <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-surface-2">
-            <h2 className="text-[10px] font-mono uppercase tracking-widest text-text-secondary">
+            <h2 className="text-[11px] font-mono uppercase tracking-widest text-text-secondary">
               Update Protocol:{" "}
               {/* <span className="text-accent">POST_{post.id.slice(-6)}</span> */}
             </h2>
@@ -146,7 +146,7 @@ export function EditPostModal({
             <div className="flex items-center justify-center py-20">
               <div className="flex flex-col items-center gap-3">
                 <Loader2 className="animate-spin text-accent" size={24} />
-                <span className="text-[9px] font-mono text-text-secondary uppercase tracking-widest">
+                <span className="text-[11px] font-mono text-text-secondary uppercase tracking-widest">
                   Fetching post data...
                 </span>
               </div>
@@ -159,7 +159,7 @@ export function EditPostModal({
               />
 
               <div className="space-y-3">
-                <label className="text-[9px] font-mono text-text-secondary uppercase flex justify-between">
+                <label className="text-[11px] font-mono text-text-secondary uppercase flex justify-between">
                   Media Assets <span>{items.length} / 10</span>
                 </label>
 
@@ -185,7 +185,7 @@ export function EditPostModal({
                     className="w-full aspect-square flex flex-col items-center justify-center gap-2 border border-dashed border-border hover:border-border hover:bg-surface-1-hover/50 text-text-primary transition-all"
                   >
                     <ImageIcon size={20} />
-                    <span className="text-[8px] uppercase">
+                    <span className="text-[11px] uppercase">
                       Add Media
                     </span>
                   </button>
@@ -193,7 +193,7 @@ export function EditPostModal({
               </div>
 
               <div className="flex items-center justify-between pt-6 border-t border-border">
-                <div className="flex items-center gap-2 text-text-primary text-[9px] font-mono uppercase">
+                <div className="flex items-center gap-2 text-text-primary text-[11px] font-mono uppercase">
                   <AlertCircle size={14} />{" "}
                   <span>Buffer modification active</span>
                 </div>
@@ -201,14 +201,14 @@ export function EditPostModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="text-[10px] font-mono uppercase text-text-secondary hover:text-text-secondary"
+                    className="text-[11px] font-mono uppercase text-text-secondary hover:text-text-secondary"
                   >
                     Abort
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting || isUploading}
-                    className="flex items-center gap-2 px-6 py-2 bg-accent text-background text-[10px] font-bold uppercase hover:bg-primary-hover disabled:opacity-50 transition-all"
+                    className="flex items-center gap-2 px-6 py-2 bg-primary text-background text-[11px] font-bold uppercase hover:bg-primary-hover disabled:opacity-50 transition-all"
                   >
                     {isSubmitting || isUploading ? (
                       <Loader2 className="animate-spin" size={14} />

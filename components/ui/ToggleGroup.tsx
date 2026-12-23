@@ -59,7 +59,7 @@ export function ToggleGroup<
               className={cn(
                 "h-9 rounded-md border px-4 text-sm font-medium transition-colors",
                 isActive
-                  ? "border-accent bg-accent text-background"
+                  ? "border-accent bg-accent text-text-primary"
                   : "border-border bg-surface-1 text-text-secondary hover:border-accent/50 hover:text-text-primary",
               )}
             >

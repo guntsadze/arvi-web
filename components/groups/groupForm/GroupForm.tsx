@@ -102,7 +102,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
             />
 
             <div className="mt-4 opacity-50">
-              <p className="font-mono text-[8px] text-text-primary uppercase tracking-[0.2em]">
+              <p className="font-mono text-[11px] text-text-primary uppercase tracking-[0.2em]">
                 System_Status: Awaiting_Deployment...
               </p>
             </div>

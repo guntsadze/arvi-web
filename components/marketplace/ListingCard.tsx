@@ -97,7 +97,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                   <span className="text-2xl text-accent font-mono font-bold leading-none block">
                     {listing.price.toLocaleString()}
                   </span>
-                  <span className="text-[10px] text-accent font-mono font-bold uppercase tracking-[0.2em]">
+                  <span className="text-[11px] text-accent font-mono font-bold uppercase tracking-[0.2em]">
                     {listing.currency}
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                     size={12}
                     className="group-hover/info:text-accent transition-colors"
                   />
-                  <span className="text-[10px] uppercase font-bold tracking-tighter">
+                  <span className="text-[11px] uppercase font-bold tracking-tighter">
                     VIN Code
                   </span>
                 </div>
@@ -127,7 +127,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
               <div className="bg-surface-1/40 border border-border p-2">
                 <div className="flex items-center gap-2 text-text-secondary mb-1">
                   <Hash size={12} />
-                  <span className="text-[10px] uppercase font-bold tracking-tighter">
+                  <span className="text-[11px] uppercase font-bold tracking-tighter">
                     Plate
                   </span>
                 </div>
@@ -140,7 +140,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
               <div className="bg-surface-1/40 border border-border p-2">
                 <div className="flex items-center gap-2 text-text-secondary mb-1">
                   <Gauge size={12} />
-                  <span className="text-[10px] uppercase font-bold tracking-tighter">
+                  <span className="text-[11px] uppercase font-bold tracking-tighter">
                     Mileage
                   </span>
                 </div>
@@ -166,14 +166,14 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
             {/* Mods */}
             {car?.modifications?.length > 0 && (
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-accent/70 uppercase text-[10px] font-black tracking-widest">
+                <div className="flex items-center gap-2 text-accent/70 uppercase text-[11px] font-black tracking-widest">
                   <Settings size={12} /> Modifications
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {car.modifications.map((mod: any, i: number) => (
                     <span
                       key={i}
-                      className="px-2 py-0.5 bg-surface-2 border border-border text-text-secondary text-[10px] font-mono"
+                      className="px-2 py-0.5 bg-surface-2 border border-border text-text-secondary text-[11px] font-mono"
                     >
                       + {mod.name}
                     </span>
@@ -184,14 +184,14 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
             {/* Service Records */}
             {car?.maintenanceRecords?.length > 0 && (
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-info/70 uppercase text-[10px] font-black tracking-widest">
+                <div className="flex items-center gap-2 text-info/70 uppercase text-[11px] font-black tracking-widest">
                   <Wrench size={12} /> Service History
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {car.maintenanceRecords.map((record: any, i: number) => (
                     <span
                       key={i}
-                      className="px-2 py-0.5 bg-info/10 border border-info/30 text-info text-[10px] font-mono flex items-center gap-1"
+                      className="px-2 py-0.5 bg-info/10 border border-info/30 text-info text-[11px] font-mono flex items-center gap-1"
                     >
                       <CheckCircle2 size={8} /> {record.type.replace("_", " ")}
                     </span>
@@ -205,13 +205,13 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
           <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/80">
             {listing?.condition && (
               <div
-                className={`px-2 py-0.5 border text-[9px] font-black uppercase tracking-tighter ${CONDITION_COLOR[listing.condition]}`}
+                className={`px-2 py-0.5 border text-[11px] font-black uppercase tracking-tighter ${CONDITION_COLOR[listing.condition]}`}
               >
                 {CONDITION_LABEL[listing.condition]}
               </div>
             )}
             {listing?.location && (
-              <div className="flex items-center gap-1 text-text-secondary text-[10px] font-mono">
+              <div className="flex items-center gap-1 text-text-secondary text-[11px] font-mono">
                 <MapPin size={10} /> {listing.location}
               </div>
             )}
@@ -228,7 +228,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                 </a>
               )}
               {listing?.allowMessages && (
-                <button className="flex items-center gap-2 px-4 py-2 bg-accent text-background text-[10px] font-black uppercase tracking-widest hover:bg-primary-hover transition-colors">
+                <button className="flex items-center gap-2 px-4 py-2 bg-primary text-background text-[11px] font-black uppercase tracking-widest hover:bg-primary-hover transition-colors">
                   <MessageCircle size={14} />
                   Contact
                 </button>

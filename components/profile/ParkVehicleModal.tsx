@@ -127,7 +127,7 @@ export function ParkVehicleModal({
                           {title}
                         </p>
                         {currentGarage && (
-                          <p className="truncate text-[10px] uppercase tracking-widest text-text-muted">
+                          <p className="truncate text-[11px] uppercase tracking-widest text-text-muted">
                             ამჟამად: {currentGarage}
                           </p>
                         )}

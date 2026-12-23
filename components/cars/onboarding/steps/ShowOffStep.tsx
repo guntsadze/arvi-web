@@ -134,7 +134,7 @@ export function ShowOffStep({ control, register, setValue }: ShowOffStepProps) {
               {item.status === "error" && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-error/80 px-2 text-center text-white">
                   <AlertCircle size={18} />
-                  <span className="text-[10px] font-medium">ატვირთვა ვერ მოხერხდა</span>
+                  <span className="text-[11px] font-medium">ატვირთვა ვერ მოხერხდა</span>
                 </div>
               )}
 
@@ -149,7 +149,7 @@ export function ShowOffStep({ control, register, setValue }: ShowOffStepProps) {
                 <X size={13} />
               </button>
               {index === 0 && item.status === "done" && (
-                <span className="absolute bottom-1.5 left-1.5 rounded-full bg-primary/90 px-2 py-0.5 text-[10px] font-bold text-primary-foreground uppercase">
+                <span className="absolute bottom-1.5 left-1.5 rounded-full bg-primary/90 px-2 py-0.5 text-[11px] font-bold text-primary-foreground uppercase">
                   ყდა
                 </span>
               )}

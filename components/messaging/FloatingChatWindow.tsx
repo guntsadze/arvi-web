@@ -137,7 +137,7 @@ export const FloatingChatWindow = ({
           />
 
           <div className="flex flex-col flex-1 truncate">
-            <span className="text-[9px] font-black text-accent uppercase tracking-widest truncate">
+            <span className="text-[11px] font-black text-accent uppercase tracking-widest truncate">
               {chat.user.firstName}
             </span>
           </div>
@@ -163,7 +163,7 @@ export const FloatingChatWindow = ({
       style={{ right: `${24 + index * 340}px` }}
     >
       {/* Top Accent Bar */}
-      <div className="h-1 w-full bg-accent shadow-[0_0_10px_rgba(217,119,6,0.5)]" />
+      <div className="h-1 w-full bg-highlight shadow-[0_0_10px_rgba(217,119,6,0.5)]" />
 
       {/* Header - Industrial Style */}
       <div className="p-3 bg-background border-b border-border flex items-center justify-between">
@@ -177,7 +177,7 @@ export const FloatingChatWindow = ({
             />
           </div>
           <div>
-            <h3 className="text-[10px] font-black text-accent uppercase tracking-widest leading-none">
+            <h3 className="text-[11px] font-black text-accent uppercase tracking-widest leading-none">
               {chat.user.firstName} {chat.user.lastName}
             </h3>
           </div>
@@ -224,7 +224,7 @@ export const FloatingChatWindow = ({
               key={msg.id}
               className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}
             >
-              <span className="text-[7px] font-mono text-text-primary mb-1 uppercase tracking-tighter">
+              <span className="text-[11px] font-mono text-text-primary mb-1 uppercase tracking-tighter">
                 {isMine ? "შენ" : chat.user.firstName} -{" "}
                 {isPending
                   ? "..."
@@ -245,13 +245,13 @@ export const FloatingChatWindow = ({
               >
                 {msg.content}
                 {isMine && (
-                  <div className="absolute top-0 right-0 w-1 h-1 bg-accent" />
+                  <div className="absolute top-0 right-0 w-1 h-1 bg-highlight" />
                 )}
               </div>
 
               {/* 👁️ SEEN INDICATOR (მხოლოდ ჩემს მესიჯებზე) */}
               {isMine && !isPending && isSeen && isLastMyMessage && (
-                <span className="text-[6px] font-mono text-accent/60 mt-1 uppercase tracking-widest">
+                <span className="text-[11px] font-mono text-accent/60 mt-1 uppercase tracking-widest">
                   წაიკითხა
                 </span>
               )}
@@ -259,7 +259,7 @@ export const FloatingChatWindow = ({
           );
         })}
         {Object.values(typingUsers).length > 0 && (
-          <div className="text-[8px] font-mono text-accent/50 animate-pulse uppercase">
+          <div className="text-[11px] font-mono text-accent/50 animate-pulse uppercase">
             // {Object.values(typingUsers).join(", ")} Typing...
           </div>
         )}
@@ -295,7 +295,7 @@ export const FloatingChatWindow = ({
         className="p-3 bg-background border-t border-border"
       >
         <div className="flex items-center gap-2 border border-border bg-black p-1 transition-all focus-within:border-accent/50">
-          <div className="pl-1 text-accent font-mono text-[8px]">&gt;_</div>
+          <div className="pl-1 text-accent font-mono text-[11px]">&gt;_</div>
           <button
             type="button"
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
@@ -329,7 +329,7 @@ export const FloatingChatWindow = ({
 
       {/* Bottom status bar */}
       <div className="px-3 py-1 bg-background border-t border-border flex justify-between items-center">
-        <div className="text-[6px] font-mono text-text-muted tracking-widest uppercase">
+        <div className="text-[11px] font-mono text-text-muted tracking-widest uppercase">
           Encrypted Channel // Node_{chat.conversationId.substring(0, 4)}
         </div>
         <div className="flex gap-1">

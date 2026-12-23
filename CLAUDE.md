@@ -18,6 +18,9 @@ Talk to the user in Georgian. Be critical, don't just agree.
   first and must be live before this repo is pushed to `master`.
 - Search for an existing component, hook or helper before writing one.
 - Text the user sees is Georgian.
+- **Text must be readable:** contrast 4.5:1 or more, never smaller than 11px.
+  `text-accent` is light, `bg-accent` is dark. Green (`bg-primary` with
+  `text-primary-foreground`) is for main buttons, `bg-highlight` for small marks.
 
 ## Commands
 

@@ -25,7 +25,7 @@ export const HistorySection: React.FC<HistorySectionProps> = ({ car }) => (
     </div>
 
     <div className="mt-8 pt-6 border-t border-border">
-      <div className="flex justify-between items-center text-[10px] font-mono text-text-secondary uppercase">
+      <div className="flex justify-between items-center text-[11px] font-mono text-text-secondary uppercase">
         <span>დარეგისტრირდა: {formatDate(car.createdAt)}</span>
         <span>განახლდა: {formatDate(car.updatedAt)}</span>
       </div>

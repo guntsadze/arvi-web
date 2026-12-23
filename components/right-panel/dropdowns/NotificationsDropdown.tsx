@@ -55,7 +55,7 @@ export const NotificationsDropdown = ({
       <div className="p-3 border-b-2 border-border bg-surface-1/80 backdrop-blur-md flex justify-between items-center">
         <div className="flex items-center gap-2">
           <Bell size={14} className="text-accent" />
-          <h3 className="font-black uppercase text-[10px] tracking-tighter text-text-primary">
+          <h3 className="font-black uppercase text-[11px] tracking-tighter text-text-primary">
             Incoming Signals ({unreadCount})
           </h3>
         </div>
@@ -65,7 +65,7 @@ export const NotificationsDropdown = ({
               e.stopPropagation();
               onReadAll();
             }}
-            className="text-[9px] text-accent uppercase font-black hover:text-accent flex items-center gap-1 transition-colors"
+            className="text-[11px] text-accent uppercase font-black hover:text-accent flex items-center gap-1 transition-colors"
           >
             <CheckCheck size={12} /> Mark All
           </button>
@@ -76,7 +76,7 @@ export const NotificationsDropdown = ({
       <div className="bg-surface-1 overflow-y-auto scrollbar-hide">
         {notifications.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-[10px] font-mono text-text-primary uppercase italic">
+            <p className="text-[11px] font-mono text-text-primary uppercase italic">
               No signals detected
             </p>
           </div>
@@ -116,19 +116,19 @@ export const NotificationsDropdown = ({
                     {notif.title}
                   </p>
                   {!notif.isRead && (
-                    <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.5)] flex-shrink-0 ml-2" />
+                    <div className="w-1.5 h-1.5 bg-highlight rounded-full animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.5)] flex-shrink-0 ml-2" />
                   )}
                 </div>
 
                 {notif.message && (
-                  <p className="text-[10px] text-text-secondary line-clamp-1 italic mb-1 font-mono">
+                  <p className="text-[11px] text-text-secondary line-clamp-1 italic mb-1 font-mono">
                     "{notif.message}"
                   </p>
                 )}
 
                 <div className="flex items-center gap-2 mt-1">
                   <Clock size={10} className="text-text-primary" />
-                  <span className="text-[9px] font-mono text-text-primary">
+                  <span className="text-[11px] font-mono text-text-primary">
                     {formatTime(notif.createdAt)}
                   </span>
                 </div>

@@ -74,7 +74,7 @@ export function MediaSlider({
     const CountBadge = () => (
       <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-2 py-1 border border-white/10 rounded-sm pointer-events-none">
         <Layers size={12} className="text-accent" />
-        <span className="text-[10px] font-mono font-bold text-white tracking-wider">
+        <span className="text-[11px] font-mono font-bold text-white tracking-wider">
           {count} ITEMS
         </span>
       </div>
@@ -185,7 +185,7 @@ export function MediaSlider({
 
           <div className="absolute inset-0 bg-surface-1/90 flex flex-col items-center justify-center text-white border-l border-border">
             <span className="text-lg font-bold">+{count - 3}</span>
-            <span className="text-[9px] uppercase tracking-tighter opacity-60">
+            <span className="text-[11px] uppercase tracking-tighter opacity-80">
               More
             </span>
           </div>
@@ -212,7 +212,7 @@ export function MediaSlider({
           >
             <button
               onClickCapture={() => setIsMaximized(false)}
-              className="absolute top-6 right-6 z-[110] text-white/30 hover:text-white transition-colors p-2"
+              className="absolute top-6 right-6 z-[110] text-white/60 hover:text-white transition-colors p-2"
             >
               <X size={32} strokeWidth={1.5} />
             </button>
@@ -249,13 +249,13 @@ export function MediaSlider({
                 <>
                   <button
                     onClick={(e) => prev(e)}
-                    className="absolute left-4 p-4 text-white/20 hover:text-accent transition-all"
+                    className="absolute left-4 p-4 text-white/60 hover:text-accent transition-all"
                   >
                     <ChevronLeft size={48} strokeWidth={1} />
                   </button>
                   <button
                     onClick={(e) => next(e)}
-                    className="absolute right-4 p-4 text-white/20 hover:text-accent transition-all"
+                    className="absolute right-4 p-4 text-white/60 hover:text-accent transition-all"
                   >
                     <ChevronRight size={48} strokeWidth={1} />
                   </button>

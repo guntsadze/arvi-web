@@ -200,7 +200,7 @@ export function CommentForm({
             {items.map((item) => (
               <div
                 key={item.localId}
-                className="text-[10px] bg-surface-2 text-text-secondary px-2 py-1 rounded flex items-center gap-1"
+                className="text-[11px] bg-surface-2 text-text-secondary px-2 py-1 rounded flex items-center gap-1"
               >
                 {item.status === "uploading" ? `${item.progress}%` : item.kind === "video" ? "VID" : "IMG"}
               </div>
@@ -284,7 +284,7 @@ const MediaButton = ({ type, icon: Icon, count, colorClass }: any) => (
     <Icon size={16} />
     {count > 0 && (
       <span
-        className={`absolute -top-0.5 -right-0.5 w-3.5 h-3.5 text-[8px] text-white flex items-center justify-center font-bold rounded-full border border-surface-1 ${type === "image" ? "bg-accent" : "bg-info"}`}
+        className={`absolute -top-0.5 -right-0.5 w-3.5 h-3.5 text-[11px] text-background flex items-center justify-center font-bold rounded-full border border-surface-1 ${type === "image" ? "bg-highlight" : "bg-info"}`}
       >
         {count}
       </span>

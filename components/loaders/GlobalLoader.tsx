@@ -42,7 +42,7 @@ export const GlobalLoader = () => {
         <div className="flex flex-col items-center gap-2">
           <div className="flex items-center gap-2">
             <Terminal size={14} className="text-text-secondary" />
-            <span className="text-[10px] font-mono font-black text-text-secondary uppercase tracking-[0.5em] animate-pulse">
+            <span className="text-[11px] font-mono font-black text-text-secondary uppercase tracking-[0.5em] animate-pulse">
               მონაცემები იტვირთება
             </span>
           </div>

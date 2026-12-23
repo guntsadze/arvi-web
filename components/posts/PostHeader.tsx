@@ -39,11 +39,11 @@ export function PostHeader({
             <p className="font-bold text-text-primary uppercase tracking-wide text-xs group-hover/user:text-accent transition-colors">
               {user?.firstName} {user?.lastName}
             </p>
-            <span className="text-[10px] text-text-primary font-mono">
+            <span className="text-[11px] text-text-primary font-mono">
               Username: {user?.username}
             </span>
           </div>
-          <p className="text-[10px] font-mono text-text-secondary uppercase tracking-widest flex items-center gap-2">
+          <p className="text-[11px] font-mono text-text-secondary uppercase tracking-widest flex items-center gap-2">
             {formatDistanceToNow(new Date(createdAt), {
               addSuffix: true,
               locale: ka,

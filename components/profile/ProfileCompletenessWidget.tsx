@@ -187,14 +187,14 @@ export function ProfileCompletenessWidget({
               className="group flex items-center justify-between gap-3 text-xs text-text-secondary transition-colors hover:text-primary"
             >
               <span className="truncate">• {item.label}</span>
-              <span className="shrink-0 font-mono text-[10px] text-primary opacity-80 group-hover:opacity-100">
+              <span className="shrink-0 font-mono text-[11px] text-primary">
                 +{item.points}%
               </span>
             </Link>
           </li>
         ))}
         {isCompact && hiddenCount > 0 && (
-          <li className="text-[10px] text-text-muted">+{hiddenCount} სხვა</li>
+          <li className="text-[11px] text-text-muted">+{hiddenCount} სხვა</li>
         )}
       </ul>
     </div>

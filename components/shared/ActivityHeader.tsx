@@ -130,7 +130,7 @@ export function ActivityHeader({
             <p className="font-bold text-text-primary uppercase tracking-wide text-xs group-hover/user:text-accent transition-colors">
               {user?.firstName} {user?.lastName}
             </p>
-            <span className="text-[10px] text-text-primary font-mono">
+            <span className="text-[11px] text-text-primary font-mono">
               @{user?.username}
             </span>
           </div>
@@ -138,10 +138,10 @@ export function ActivityHeader({
           {/* Activity badge */}
           <div className={`flex items-center gap-1 mt-0.5 ${config.color}`}>
             {config.icon}
-            <span className="text-[10px] font-mono uppercase tracking-widest">
+            <span className="text-[11px] font-mono uppercase tracking-widest">
               {config.label}
             </span>
-            <span className="text-[10px] text-text-primary font-mono ml-1">
+            <span className="text-[11px] text-text-primary font-mono ml-1">
               ·{" "}
               {formatDistanceToNow(new Date(createdAt), {
                 addSuffix: true,

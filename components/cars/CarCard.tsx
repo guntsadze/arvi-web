@@ -66,14 +66,14 @@ export const CarCard = ({ car, onClick }: CarCardProps) => {
             className="object-cover"
           />
         ) : (
-          <Car className="w-24 h-24 text-text-muted group-hover:text-accent transition-colors duration-500" />
+          <Car className="w-24 h-24 text-stone-500 group-hover:text-stone-800 transition-colors duration-500" />
         )}
       </div>
 
       <div className="p-6 flex-1 flex flex-col">
         {/* სათაური */}
         <div className="mb-4 border-b-2 border-border pb-2">
-          <h3 className="text-xs font-bold text-text-secondary uppercase tracking-[0.2em]">
+          <h3 className="text-xs font-bold text-stone-600 uppercase tracking-[0.2em]">
             {car.model}
           </h3>
           <p className="text-3xl font-black text-stone-900 uppercase leading-none truncate">
@@ -82,7 +82,7 @@ export const CarCard = ({ car, onClick }: CarCardProps) => {
         </div>
 
         {/* ტექნიკური მონაცემების ბლოკი */}
-        <div className="grid grid-cols-1 gap-2 font-mono text-[11px] text-text-muted">
+        <div className="grid grid-cols-1 gap-2 font-mono text-[11px] text-stone-600">
           <SpecRow icon={<Calendar size={12} />} label="YEAR">
             {car.year}
           </SpecRow>
@@ -105,12 +105,12 @@ export const CarCard = ({ car, onClick }: CarCardProps) => {
           {/* Mileage Section */}
           {car.mileage && (
             <div className="mt-4 bg-surface-1 text-[#f2f0e9] p-2 flex justify-between items-center">
-              <span className="text-[9px] uppercase tracking-widest opacity-70">
+              <span className="text-[11px] uppercase tracking-widest opacity-70">
                 Odometer Reading:
               </span>
               <span className="font-bold text-sm italic">
                 {car.mileage.toLocaleString()}{" "}
-                <small className="text-[10px]">KM</small>
+                <small className="text-[11px]">KM</small>
               </span>
             </div>
           )}
@@ -119,7 +119,7 @@ export const CarCard = ({ car, onClick }: CarCardProps) => {
 
       {/* ID & Footer */}
       <div className="bg-stone-300/50 p-2 text-center border-t border-stone-300 flex justify-between px-4 items-center">
-        <span className="font-mono text-[9px] text-text-secondary uppercase tracking-widest">
+        <span className="font-mono text-[11px] text-stone-600 uppercase tracking-widest">
           SN: {car.id.toString().slice(-8).toUpperCase()}
         </span>
         <div className="flex gap-1">

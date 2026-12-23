@@ -225,14 +225,14 @@ export function HeritageStep({ control, register, setValue, errors }: HeritageSt
       <div
         className={cn(
           "transition-opacity duration-300",
-          !make && "pointer-events-none opacity-40",
+          !make && "pointer-events-none opacity-70",
         )}
       >
         <label className="mb-3 block text-xs font-bold tracking-[0.15em] text-text-secondary uppercase">
           მოდელი
         </label>
         {!make ? (
-          <p className="text-sm text-text-muted">ჯერ აირჩიე მარკა ზემოთ</p>
+          <p className="text-sm text-text-secondary">ჯერ აირჩიე მარკა ზემოთ</p>
         ) : (
           <>
             <div className="relative mb-3">
@@ -288,7 +288,7 @@ export function HeritageStep({ control, register, setValue, errors }: HeritageSt
             min={1900}
             max={currentYear + 1}
             placeholder={`${currentYear}`}
-            className="w-full bg-transparent font-mono text-2xl font-bold tracking-wider text-text-primary placeholder:text-text-muted/50 focus:outline-none"
+            className="w-full bg-transparent font-mono text-2xl font-bold tracking-wider text-text-primary placeholder:text-text-muted focus:outline-none"
             {...yearField}
           />
           <span className="shrink-0 text-xs text-text-muted">

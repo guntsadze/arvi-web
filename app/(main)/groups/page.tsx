@@ -52,7 +52,7 @@ export default function GroupsPage() {
           <div className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
           <div className="flex flex-col items-center gap-1">
             <Network className="text-accent" size={20} />
-            <span className="text-[8px] font-mono text-text-secondary uppercase tracking-[0.4em]">
+            <span className="text-[11px] font-mono text-text-secondary uppercase tracking-[0.4em]">
               Network Nodes
             </span>
           </div>
@@ -109,7 +109,7 @@ export default function GroupsPage() {
         {loading && (
           <div className="flex flex-col items-center justify-center py-24 gap-4">
             <Loader2 className="animate-spin text-accent" size={32} />
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-text-primary animate-pulse">
+            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-text-primary animate-pulse">
               ...
             </span>
           </div>
@@ -124,7 +124,7 @@ export default function GroupsPage() {
             <p className="text-text-secondary font-mono text-sm uppercase tracking-[0.2em]">
               ინფორმაცია არ არის
             </p>
-            <p className="text-text-secondary text-[10px] mt-4 font-mono uppercase">
+            <p className="text-text-secondary text-[11px] mt-4 font-mono uppercase">
               Sector {searchQuery ? `"${searchQuery}"` : "0-0"} is currently
               desolate.
             </p>
@@ -135,7 +135,7 @@ export default function GroupsPage() {
         {!loading && groups.length > 0 && (
           <div className="mt-20 flex flex-col items-center opacity-30">
             <div className="w-1 h-12 bg-gradient-to-b from-accent to-transparent" />
-            <span className="text-[10px] font-mono text-text-secondary mt-2 tracking-[0.5em]">
+            <span className="text-[11px] font-mono text-text-secondary mt-2 tracking-[0.5em]">
               EOF
             </span>
           </div>

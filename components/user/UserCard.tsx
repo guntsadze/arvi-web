@@ -80,14 +80,14 @@ export default function UserCard({ user }: { user: User }) {
           )}
 
           <div className="absolute top-2 right-2 px-1.5 py-0.5 bg-black/60 border border-border backdrop-blur-sm">
-            <span className="text-[9px] text-accent font-mono tracking-widest">
+            <span className="text-[11px] text-accent font-mono tracking-widest">
               #{user.id.slice(-4).toUpperCase()}
             </span>
           </div>
         </div>
 
         <div className="px-5 pt-0 flex-1 flex flex-col">
-          <div className="relative -mt-10 mb-3 w-fit">
+          <div className="relative -mt-10 mb-3 w-fit [&_p]:text-stone-700">
             <UserAvatarItem
               key={user?.avatar}
               user={user}
@@ -106,16 +106,16 @@ export default function UserCard({ user }: { user: User }) {
                 {user.firstName} {user.lastName}
               </h3>
               <span
-                className={`text-[9px] px-1.5 py-0.5 border rounded-sm font-bold uppercase tracking-wider ${
+                className={`text-[11px] px-1.5 py-0.5 border rounded-sm font-bold uppercase tracking-wider ${
                   user.role === "ADMIN"
                     ? "bg-error/20 text-error border-error"
-                    : "bg-stone-400/20 text-text-muted border-stone-400"
+                    : "bg-stone-400/20 text-stone-700 border-stone-400"
                 }`}
               >
                 {user.role}
               </span>
             </div>
-            <p className="text-text-muted font-mono text-xs mb-3">
+            <p className="text-stone-700 font-mono text-xs mb-3">
               @{user.username || user.id.slice(-8)}
             </p>
 
@@ -124,7 +124,7 @@ export default function UserCard({ user }: { user: User }) {
                 <span className="text-xs font-black text-stone-800">
                   {followersCount}
                 </span>
-                <span className="text-[9px] text-text-muted uppercase tracking-wide">
+                <span className="text-[11px] text-stone-700 uppercase tracking-wide">
                   Followers
                 </span>
               </div>
@@ -133,7 +133,7 @@ export default function UserCard({ user }: { user: User }) {
                 <span className="text-xs font-black text-stone-800">
                   {user.postsCount}
                 </span>
-                <span className="text-[9px] text-text-muted uppercase tracking-wide">
+                <span className="text-[11px] text-stone-700 uppercase tracking-wide">
                   Posts
                 </span>
               </div>
@@ -144,7 +144,7 @@ export default function UserCard({ user }: { user: User }) {
                     <span className="text-xs font-black text-stone-800 truncate flex items-center gap-1">
                       <MapPin size={10} /> {user.location}
                     </span>
-                    <span className="text-[9px] text-text-muted uppercase tracking-wide">
+                    <span className="text-[11px] text-stone-700 uppercase tracking-wide">
                       Loc
                     </span>
                   </div>
@@ -157,9 +157,9 @@ export default function UserCard({ user }: { user: User }) {
             <button
               onClick={handleFollowClick}
               disabled={isLoading}
-              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 font-black uppercase tracking-widest text-[10px] transition-all ${
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 font-black uppercase tracking-widest text-[11px] transition-all ${
                 isFollowing
-                  ? "bg-accent text-background shadow-[3px_3px_0px_0px_#000]"
+                  ? "bg-accent text-text-primary shadow-[3px_3px_0px_0px_#000]"
                   : "bg-surface-2 text-text-primary shadow-[3px_3px_0px_0px_#b45309]"
               } disabled:opacity-60`}
             >
@@ -178,7 +178,7 @@ export default function UserCard({ user }: { user: User }) {
           </div>
 
           {error && (
-            <p className="text-error text-[10px] mt-1 text-center">{error}</p>
+            <p className="text-error text-[11px] mt-1 text-center">{error}</p>
           )}
         </div>
       </Card>

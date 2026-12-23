@@ -108,7 +108,7 @@ export const EditListingPanel = ({
             {/* HEADER */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-black/20 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-accent animate-pulse" />
+                <div className="w-2 h-2 bg-highlight animate-pulse" />
                 <span className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-accent">
                   Edit_Listing
                 </span>
@@ -132,7 +132,7 @@ export const EditListingPanel = ({
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "flex-1 flex items-center justify-center gap-2 py-3 text-[9px] font-mono uppercase tracking-widest transition-all",
+                    "flex-1 flex items-center justify-center gap-2 py-3 text-[11px] font-mono uppercase tracking-widest transition-all",
                     activeTab === tab.id
                       ? "text-accent border-b-2 border-accent bg-accent/5"
                       : "text-text-primary hover:text-text-secondary border-b-2 border-transparent",
@@ -326,7 +326,7 @@ export const EditListingPanel = ({
                   "w-full flex items-center justify-center gap-2 py-3 font-mono font-black text-[11px] uppercase tracking-[0.15em] transition-all",
                   saved
                     ? "bg-success text-black"
-                    : "bg-accent hover:bg-primary-hover text-black active:scale-[0.98]",
+                    : "bg-primary hover:bg-primary-hover text-black active:scale-[0.98]",
                   saving && "opacity-70 cursor-not-allowed",
                 )}
               >
@@ -355,7 +355,7 @@ export const EditListingPanel = ({
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
   <div className="flex items-center gap-2">
     <div className="h-px flex-1 bg-surface-2" />
-    <span className="text-[8px] font-mono uppercase tracking-[0.25em] text-text-primary px-2">
+    <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-text-primary px-2">
       {children}
     </span>
     <div className="h-px flex-1 bg-surface-2" />
@@ -370,7 +370,7 @@ const Field = ({
   children: React.ReactNode;
 }) => (
   <div className="space-y-1.5">
-    <label className="block text-[9px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+    <label className="block text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary">
       {label}
     </label>
     {children}
@@ -425,7 +425,7 @@ const Toggle = ({
     <div
       className={cn(
         "relative w-8 h-4 transition-colors",
-        checked ? "bg-accent" : "bg-surface-2",
+        checked ? "bg-primary" : "bg-surface-2",
       )}
     >
       <div

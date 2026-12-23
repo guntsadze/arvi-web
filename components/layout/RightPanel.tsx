@@ -73,9 +73,9 @@ export const RightPanel = () => {
       <div className="bg-surface-1 p-4 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2 overflow-hidden">
           <div
-            className={`w-1 h-3 shrink-0 ${activeView === "messages" ? "bg-accent animate-pulse" : "bg-surface-2"}`}
+            className={`w-1 h-3 shrink-0 ${activeView === "messages" ? "bg-highlight animate-pulse" : "bg-surface-2"}`}
           />
-          {/* <span className="font-mono text-[9px] text-text-secondary uppercase tracking-widest truncate">
+          {/* <span className="font-mono text-[11px] text-text-secondary uppercase tracking-widest truncate">
             {activeView === "messages"
               ? "Frequencies_Active"
               : `${activeView}_Module`}
@@ -135,7 +135,7 @@ export const RightPanel = () => {
         {/* {activeView !== "messages" && (
           <button
             onClick={() => setActiveView("messages")}
-            className="w-full bg-accent/10 hover:bg-accent/20 text-[8px] font-mono text-accent py-1.5 border-b border-border flex items-center justify-center gap-2 uppercase tracking-widest transition-all"
+            className="w-full bg-accent/10 hover:bg-accent/20 text-[11px] font-mono text-accent py-1.5 border-b border-border flex items-center justify-center gap-2 uppercase tracking-widest transition-all"
           >
             <X size={10} /> Exit_Current_Module
           </button>
@@ -183,11 +183,11 @@ export const RightPanel = () => {
       {/* <div className="bg-surface-1 border-t-4 border-border p-3 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2">
           <Activity size={10} className="text-accent animate-pulse" />
-          <span className="font-mono text-[7px] text-text-secondary uppercase tracking-widest">
+          <span className="font-mono text-[11px] text-text-secondary uppercase tracking-widest">
             System_Ready
           </span>
         </div>
-        <span className="font-mono text-[7px] text-text-secondary uppercase tracking-tighter italic">
+        <span className="font-mono text-[11px] text-text-secondary uppercase tracking-tighter italic">
           Sector_041_Comms
         </span>
       </div> */}
@@ -200,13 +200,13 @@ const HeaderButton = ({ children, active, onClick, badge }: any) => (
     onClick={onClick}
     className={`p-2 rounded-sm transition-all relative border-2 ${
       active
-        ? "bg-accent text-background border-accent shadow-[0_0_15px_rgba(245,158,11,0.2)]"
+        ? "bg-accent text-text-primary border-accent shadow-[0_0_15px_rgba(245,158,11,0.2)]"
         : "bg-surface-1 border-border text-text-secondary hover:text-accent hover:border-border"
     }`}
   >
     {children}
     {badge > 0 && (
-      <div className="absolute -top-1.5 -right-1.5 bg-error text-white text-[8px] font-black rounded-full w-4 h-4 flex items-center justify-center border-2 border-surface-1">
+      <div className="absolute -top-1.5 -right-1.5 bg-error text-white text-[11px] font-black rounded-full min-w-4 h-4 px-0.5 flex items-center justify-center border-2 border-surface-1">
         {badge}
       </div>
     )}

@@ -138,7 +138,7 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
           onClick={() =>
             setLightbox({ src: profile.cover || null, type: "cover" })
           }
-          className="absolute top-4 right-4 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-3 py-1.5 text-[10px] uppercase tracking-widest text-white backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-primary-hover"
+          className="absolute top-4 right-4 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-3 py-1.5 text-[11px] uppercase tracking-widest text-white backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-primary-hover"
         >
           <Camera size={14} />
           ქოვერის განახლება
@@ -245,12 +245,12 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
                 {...register("bio")}
               />
               <div className="flex items-center justify-between px-1">
-                <span className="text-[10px] text-text-muted">
+                <span className="text-[11px] text-text-muted">
                   მოკლე აღწერა შენს შესახებ
                 </span>
                 <span
                   className={cn(
-                    "text-[10px] font-mono",
+                    "text-[11px] font-mono",
                     bioLength > 150 ? "text-error" : "text-text-muted",
                   )}
                 >

@@ -58,7 +58,7 @@ export function FollowCard({ activity, refresh }: FollowCardProps) {
                 <div className="w-6 h-px bg-surface-2" />
                 <div className="w-1.5 h-1.5 rotate-45 border-t border-r border-border" />
               </div>
-              <span className="text-[9px] font-mono text-text-primary uppercase tracking-widest">
+              <span className="text-[11px] font-mono text-text-primary uppercase tracking-widest">
                 follows
               </span>
             </div>
@@ -72,7 +72,7 @@ export function FollowCard({ activity, refresh }: FollowCardProps) {
         <div className="px-4 py-3 flex items-center justify-center gap-6">
           <div className="flex items-center gap-1.5 text-text-secondary">
             <Users size={12} />
-            <span className="text-[10px] font-mono">
+            <span className="text-[11px] font-mono">
               {following.followersCount ?? 0} followers
             </span>
           </div>

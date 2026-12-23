@@ -44,7 +44,7 @@ const DetailItem: React.FC<{
     <div className="group p-4 rounded-xl bg-surface-1/20 border border-border/50 hover:border-border transition-all">
       <div className="flex items-center gap-2 mb-1">
         {icon && <span className="text-text-secondary">{icon}</span>}
-        <p className="text-text-secondary text-[10px] font-mono uppercase tracking-widest">
+        <p className="text-text-secondary text-[11px] font-mono uppercase tracking-widest">
           {label}
         </p>
       </div>
@@ -92,7 +92,7 @@ const DeleteConfirmModal = ({
                 <AlertTriangle size={16} className="text-error" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[9px] font-mono uppercase tracking-[0.2em] text-error">
+                <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-error">
                   Confirm_Delete
                 </p>
                 <p className="text-[11px] font-mono text-text-secondary mt-0.5 truncate">
@@ -117,14 +117,14 @@ const DeleteConfirmModal = ({
             <div className="flex gap-3">
               <button
                 onClick={onCancel}
-                className="flex-1 py-2.5 border border-border text-text-secondary font-mono text-[10px] uppercase tracking-wider hover:border-border hover:text-text-primary transition-all"
+                className="flex-1 py-2.5 border border-border text-text-secondary font-mono text-[11px] uppercase tracking-wider hover:border-border hover:text-text-primary transition-all"
               >
                 Cancel
               </button>
               <button
                 onClick={onConfirm}
                 disabled={loading}
-                className="flex-1 py-2.5 bg-error/10/40 border border-error/50 hover:bg-error text-error hover:text-white font-mono text-[10px] uppercase tracking-wider transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                className="flex-1 py-2.5 bg-error/10/40 border border-error/50 hover:bg-error text-error hover:text-white font-mono text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {loading ? (
                   <Loader2 size={12} className="animate-spin" />
@@ -263,7 +263,7 @@ const ListingDetailPage: React.FC = () => {
                     <span className="text-accent text-2xl font-bold">
                       {inspection.exteriorVisualRating}/10
                     </span>
-                    <span className="text-[10px] text-text-secondary uppercase mt-1">
+                    <span className="text-[11px] text-text-secondary uppercase mt-1">
                       Exterior
                     </span>
                   </div>
@@ -271,7 +271,7 @@ const ListingDetailPage: React.FC = () => {
                     <span className="text-info text-2xl font-bold">
                       {inspection.chassisStructuralRating}/10
                     </span>
-                    <span className="text-[10px] text-text-secondary uppercase mt-1">
+                    <span className="text-[11px] text-text-secondary uppercase mt-1">
                       Structural
                     </span>
                   </div>
@@ -279,7 +279,7 @@ const ListingDetailPage: React.FC = () => {
                     <span className="text-success text-2xl font-bold">
                       {inspection.drivetrainPerformanceRating}/10
                     </span>
-                    <span className="text-[10px] text-text-secondary uppercase mt-1">
+                    <span className="text-[11px] text-text-secondary uppercase mt-1">
                       Drivetrain
                     </span>
                   </div>
@@ -287,7 +287,7 @@ const ListingDetailPage: React.FC = () => {
                     <span className="text-purple-500 text-2xl font-bold">
                       {inspection.cabinComfortTechRating}/10
                     </span>
-                    <span className="text-[10px] text-text-secondary uppercase mt-1">
+                    <span className="text-[11px] text-text-secondary uppercase mt-1">
                       Interior
                     </span>
                   </div>
@@ -337,7 +337,7 @@ const ListingDetailPage: React.FC = () => {
                           size={10}
                           className="group-hover:rotate-12 transition-transform"
                         />
-                        <span className="text-[8px] font-mono uppercase tracking-wider">
+                        <span className="text-[11px] font-mono uppercase tracking-wider">
                           Edit
                         </span>
                       </button>
@@ -347,7 +347,7 @@ const ListingDetailPage: React.FC = () => {
                         className="flex items-center gap-1 px-2.5 py-1.5 border border-border text-text-primary hover:border-error/60 hover:text-error transition-all"
                       >
                         <Trash2 size={10} />
-                        <span className="text-[8px] font-mono uppercase tracking-wider">
+                        <span className="text-[11px] font-mono uppercase tracking-wider">
                           Del
                         </span>
                       </button>
@@ -371,7 +371,7 @@ const ListingDetailPage: React.FC = () => {
                   </div>
                 </div>
 
-                <button className="w-full py-4 bg-accent hover:bg-primary-hover text-black font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-accent/20">
+                <button className="w-full py-4 bg-primary hover:bg-primary-hover text-black font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-accent/20">
                   Contact Seller
                 </button>
               </div>

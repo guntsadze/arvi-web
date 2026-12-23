@@ -91,7 +91,7 @@ export function CarAddedCard({ activity, refresh }: CarCardProps) {
 
             {/* isProject badge */}
             {car.isProject && (
-              <span className="shrink-0 px-2 py-0.5 border border-accent/50 bg-accent/10 text-accent text-[9px] font-mono uppercase tracking-widest">
+              <span className="shrink-0 px-2 py-0.5 border border-accent/50 bg-accent/10 text-accent text-[11px] font-mono uppercase tracking-widest">
                 Project Car
               </span>
             )}
@@ -103,7 +103,7 @@ export function CarAddedCard({ activity, refresh }: CarCardProps) {
               {specs.map((spec, i) => (
                 <span
                   key={i}
-                  className={`flex items-center gap-1 px-2 py-0.5 border text-[10px] font-mono uppercase tracking-wider ${
+                  className={`flex items-center gap-1 px-2 py-0.5 border text-[11px] font-mono uppercase tracking-wider ${
                     spec.highlight
                       ? "bg-accent/20 border-accent/50 text-accent"
                       : "bg-surface-2 border-border text-text-secondary"

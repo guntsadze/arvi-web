@@ -26,7 +26,7 @@ export const GroupCard = ({ group }: { group: Group }) => {
     <Card className="group relative p-5 shadow-2xl transition-all duration-500 overflow-hidden">
       {/* Visual Accents */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-border to-transparent opacity-30" />
-      <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full bg-accent transition-all duration-500" />
+      <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full bg-highlight transition-all duration-500" />
 
       <Link href={`/groups/${group.slug}`} className="block space-y-5">
         {/* Header Area */}
@@ -37,7 +37,7 @@ export const GroupCard = ({ group }: { group: Group }) => {
           </div>
 
           <div className="text-right space-y-1">
-            <div className="flex items-center justify-end gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-text-secondary">
+            <div className="flex items-center justify-end gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary">
               {group.privacy === "PUBLIC" ? (
                 <Globe size={10} className="text-success" />
               ) : (
@@ -45,7 +45,7 @@ export const GroupCard = ({ group }: { group: Group }) => {
               )}
               {group.privacy}
             </div>
-            <div className="text-[8px] font-mono text-text-secondary uppercase tracking-widest">
+            <div className="text-[11px] font-mono text-text-secondary uppercase tracking-widest">
               Sector_ID: {group.id.slice(-6)}
             </div>
           </div>
@@ -65,7 +65,7 @@ export const GroupCard = ({ group }: { group: Group }) => {
         {/* Technical Stats */}
         <div className="grid grid-cols-2 gap-4 py-3 border-y border-border/50">
           <div className="flex flex-col">
-            <span className="text-[8px] font-mono text-text-muted uppercase">
+            <span className="text-[11px] font-mono text-text-muted uppercase">
               Active_Members
             </span>
             <span className="text-text-secondary font-mono text-xs">
@@ -73,7 +73,7 @@ export const GroupCard = ({ group }: { group: Group }) => {
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[8px] font-mono text-text-muted uppercase">
+            <span className="text-[11px] font-mono text-text-muted uppercase">
               Data_Entries
             </span>
             <span className="text-text-secondary font-mono text-xs">
@@ -93,7 +93,7 @@ export const GroupCard = ({ group }: { group: Group }) => {
 
       {/* Aesthetic terminal bit */}
       <div className="absolute bottom-1 right-2 opacity-10 pointer-events-none">
-        <span className="font-mono text-[6px] text-text-secondary uppercase">
+        <span className="font-mono text-[11px] text-text-secondary uppercase">
           v1.0.4_comm
         </span>
       </div>

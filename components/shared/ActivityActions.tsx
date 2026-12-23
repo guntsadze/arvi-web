@@ -44,7 +44,7 @@ export function ActivityActions({
         >
           <ThumbsUp size={14} className={isLiked ? "fill-current" : ""} />
           <span className="text-xs font-mono">{likesCount}</span>
-          <span className="text-[10px] font-mono uppercase tracking-wider">
+          <span className="text-[11px] font-mono uppercase tracking-wider">
             Likes
           </span>
         </button>

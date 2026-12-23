@@ -57,13 +57,13 @@ export function ReplyItem({
                   editForm.setValue("content", reply.content);
                   setEditingId(reply.id);
                 }}
-                className="text-[8px] text-text-secondary hover:text-info uppercase font-bold"
+                className="text-[11px] text-text-secondary hover:text-info uppercase font-bold"
               >
                 რედაქტირება
               </button>
               <button
                 onClick={() => onDelete(reply.id, true, parentId)}
-                className="text-[8px] text-text-secondary hover:text-error uppercase font-bold"
+                className="text-[11px] text-text-secondary hover:text-error uppercase font-bold"
               >
                 წაშლა
               </button>

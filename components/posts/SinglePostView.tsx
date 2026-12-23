@@ -52,7 +52,7 @@ export const SinglePostView = ({ postId }: SinglePostViewProps) => {
         <p className="text-text-secondary font-mono text-xs uppercase">{error}</p>
         <button
           onClick={() => window.history.back()}
-          className="mt-4 text-[10px] text-accent underline font-black uppercase"
+          className="mt-4 text-[11px] text-accent underline font-black uppercase"
         >
           Feed - ზე დაბრუნება
         </button>

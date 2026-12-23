@@ -293,7 +293,7 @@ export function GarageDoorTile({
                   ) : (
                     <motion.p
                       variants={carItemVariants}
-                      className="text-[9px] uppercase tracking-widest text-text-secondary/60 italic"
+                      className="text-[11px] uppercase tracking-widest text-text-secondary/60 italic"
                     >
                       გარაჟი ცარიელია
                     </motion.p>
@@ -309,7 +309,7 @@ export function GarageDoorTile({
                           e.stopPropagation();
                           onAddCar?.();
                         }}
-                        className="flex items-center gap-1.5 rounded border border-dashed border-border px-2.5 py-1.5 text-[9px] uppercase tracking-widest text-text-secondary transition-colors hover:border-accent/60 hover:text-accent"
+                        className="flex items-center gap-1.5 rounded border border-dashed border-border px-2.5 py-1.5 text-[11px] uppercase tracking-widest text-text-secondary transition-colors hover:border-accent/60 hover:text-accent"
                       >
                         <Plus size={11} />
                         ახალი მანქანა
@@ -319,7 +319,7 @@ export function GarageDoorTile({
                           e.stopPropagation();
                           onParkVehicle?.();
                         }}
-                        className="flex items-center gap-1.5 rounded border border-dashed border-border px-2.5 py-1.5 text-[9px] uppercase tracking-widest text-text-secondary transition-colors hover:border-accent/60 hover:text-accent"
+                        className="flex items-center gap-1.5 rounded border border-dashed border-border px-2.5 py-1.5 text-[11px] uppercase tracking-widest text-text-secondary transition-colors hover:border-accent/60 hover:text-accent"
                       >
                         <ArrowDownToLine size={11} />
                         შემოყვანა
@@ -381,14 +381,14 @@ export function GarageDoorTile({
         >
           <div className="flex items-center gap-1.5 text-white/85">
             <DoorTypeIcon size={13} />
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em]">
               {DOOR_TYPE_LABEL[garage.doorType]}
             </span>
           </div>
           <h3 className="text-sm font-black uppercase tracking-tight text-white drop-shadow md:text-base">
             {garage.name}
           </h3>
-          <span className="font-mono text-[10px] text-white/70">
+          <span className="font-mono text-[11px] text-white/70">
             {garage.carCount} მანქანა
           </span>
         </motion.div>
@@ -507,8 +507,8 @@ function GarageCarThumb({
         <CarIcon size={12} className="text-text-secondary" />
       </div>
       <div className="min-w-0">
-        <p className="truncate text-[9px] font-bold text-text-primary">{title}</p>
-        <p className="font-mono text-[8px] text-text-secondary">{car.year}</p>
+        <p className="truncate text-[11px] font-bold text-text-primary">{title}</p>
+        <p className="font-mono text-[11px] text-text-secondary">{car.year}</p>
       </div>
 
       {isOwner && onEdit && (

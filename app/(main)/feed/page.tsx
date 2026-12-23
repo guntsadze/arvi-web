@@ -44,7 +44,7 @@ export default function FeedPage() {
           <div className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
           <div className="flex flex-col items-center gap-1">
             <Activity className="text-accent" size={20} />
-            <span className="text-[8px] font-mono text-text-primary uppercase tracking-[0.4em]">
+            <span className="text-[11px] font-mono text-text-primary uppercase tracking-[0.4em]">
               Live Feed
             </span>
           </div>

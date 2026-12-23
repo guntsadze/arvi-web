@@ -21,7 +21,7 @@ export const SpecBox: React.FC<SpecBoxProps> = ({
         <div className="mb-2 opacity-70 group-hover:opacity-100 transition-opacity text-accent/80 group-hover:text-accent">
           {icon}
         </div>
-        <span className="text-[10px] text-text-secondary font-mono uppercase tracking-widest mb-1 block">
+        <span className="text-[11px] text-text-secondary font-mono uppercase tracking-widest mb-1 block">
           {label}
         </span>
       </div>
@@ -30,7 +30,7 @@ export const SpecBox: React.FC<SpecBoxProps> = ({
           {value}
         </span>
         {sub && (
-          <span className="text-[9px] text-text-primary font-mono mt-1 group-hover:text-text-secondary transition-colors block">
+          <span className="text-[11px] text-text-primary font-mono mt-1 group-hover:text-text-secondary transition-colors block">
             {sub}
           </span>
         )}

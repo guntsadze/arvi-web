@@ -13,7 +13,7 @@ export const ChatSidebar = ({
   onSelect: (c: Conversation) => void;
 }) => {
   return (
-    <div className="w-full md:w-80 border-r h-full overflow-y-auto bg-white">
+    <div className="w-full md:w-80 border-r h-full overflow-y-auto bg-card">
       <div className="p-4 font-bold text-xl border-b">შეტყობინებები</div>
       {conversations?.map((conv) => {
         const otherUser = conv.participants[0]?.user;
@@ -30,7 +30,7 @@ export const ChatSidebar = ({
             <div className="relative">
               <UserAvatarItem key={otherUser?.id} user={otherUser} />
               {(conv.unreadCount ?? 0) > 0 && (
-                <span className="absolute -top-1 -right-1 bg-error text-white text-[10px] rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-error text-white text-[11px] rounded-full w-5 h-5 flex items-center justify-center">
                   {conv.unreadCount}
                 </span>
               )}
@@ -40,7 +40,7 @@ export const ChatSidebar = ({
                 <h4 className="font-semibold truncate">
                   {otherUser?.firstName} {otherUser?.lastName}
                 </h4>
-                <span className="text-[10px] text-text-muted">
+                <span className="text-[11px] text-text-muted">
                   {conv.lastMessageAt &&
                     formatDistanceToNow(new Date(conv.lastMessageAt), {
                       locale: ka,

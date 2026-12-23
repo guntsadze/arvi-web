@@ -105,7 +105,7 @@ export const MultiStepInspectionForm: React.FC<
               {/* Progress Bar */}
               <div className="w-full bg-surface-2 rounded-full h-2.5 mb-8">
                 <div
-                  className="bg-accent h-2.5 rounded-full transition-all duration-300 ease-out"
+                  className="bg-highlight h-2.5 rounded-full transition-all duration-300 ease-out"
                   style={{ width: `${progressPercentage}%` }}
                 ></div>
                 <p className="text-right text-text-secondary text-sm mt-1">
@@ -130,14 +130,14 @@ export const MultiStepInspectionForm: React.FC<
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="px-6 py-2 bg-accent text-white rounded hover:bg-primary-hover transition duration-200 ml-auto"
+                    className="px-6 py-2 bg-primary text-primary-foreground rounded hover:bg-primary-hover transition duration-200 ml-auto"
                   >
                     Next
                   </button>
                 ) : (
                   <button
                     type="submit"
-                    className="px-6 py-2 bg-success text-white rounded hover:bg-success transition duration-200 ml-auto"
+                    className="px-6 py-2 bg-success text-black rounded hover:bg-success transition duration-200 ml-auto"
                   >
                     Submit Inspection
                   </button>

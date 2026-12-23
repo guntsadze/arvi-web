@@ -47,7 +47,7 @@ export function StepIndicator({
             />
             <span
               className={cn(
-                "truncate text-[10px] font-medium tracking-wider uppercase",
+                "truncate text-[11px] font-medium tracking-wider uppercase",
                 isActive || isDone ? "text-primary" : "text-text-muted",
               )}
             >

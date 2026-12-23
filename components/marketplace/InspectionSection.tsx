@@ -29,7 +29,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
     {/* --- EXTERIOR & CHASSIS --- */}
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div className="space-y-6">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
+        <h4 className="text-[11px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
           // Body & Paint
         </h4>
         <Select
@@ -45,7 +45,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
       </div>
 
       <div className="space-y-6">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
+        <h4 className="text-[11px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
           // Wheels & Tires
         </h4>
         <div className="grid grid-cols-2 gap-4">
@@ -68,14 +68,14 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
             {...register("inspection.tireUniformity")}
             className="w-4 h-4 accent-accent bg-background border-border rounded-none"
           />
-          <label className="text-[10px] uppercase tracking-widest text-text-secondary font-mono">
+          <label className="text-[11px] uppercase tracking-widest text-text-secondary font-mono">
             Uniform Tire Set
           </label>
         </div>
       </div>
 
       <div className="space-y-6">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
+        <h4 className="text-[11px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
           // Structural Integrity
         </h4>
         <Input
@@ -90,7 +90,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
               {...register("inspection.hasRust")}
               className="accent-accent"
             />
-            <span className="text-[9px] uppercase text-text-secondary font-mono">
+            <span className="text-[11px] uppercase text-text-secondary font-mono">
               Visible Rust
             </span>
           </div>
@@ -100,7 +100,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
               {...register("inspection.panelSymmetry")}
               className="accent-accent"
             />
-            <span className="text-[9px] uppercase text-text-secondary font-mono">
+            <span className="text-[11px] uppercase text-text-secondary font-mono">
               Symmetric Panels
             </span>
           </div>
@@ -111,7 +111,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
     {/* --- MECHANICAL & INTERIOR --- */}
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-border/30">
       <div className="space-y-6">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
+        <h4 className="text-[11px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
           // Engine & Fluids
         </h4>
         <Select
@@ -127,7 +127,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
       </div>
 
       <div className="space-y-6">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
+        <h4 className="text-[11px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
           // Cabin & Systems
         </h4>
         <Select
@@ -142,7 +142,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
               {...register("inspection.acFunctional")}
               className="accent-accent"
             />
-            <span className="text-[9px] uppercase text-text-secondary font-mono">
+            <span className="text-[11px] uppercase text-text-secondary font-mono">
               A/C Cold
             </span>
           </div>
@@ -152,7 +152,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
               {...register("inspection.isSmokedIn")}
               className="accent-accent"
             />
-            <span className="text-[9px] uppercase text-text-secondary font-mono">
+            <span className="text-[11px] uppercase text-text-secondary font-mono">
               Smoker Car
             </span>
           </div>
@@ -160,7 +160,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
       </div>
 
       <div className="space-y-6">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
+        <h4 className="text-[11px] font-black uppercase tracking-[0.3em] text-accent/70 mb-4 font-mono italic">
           // Safety & Electronics
         </h4>
         <Input
@@ -174,7 +174,7 @@ export const InspectionSection: React.FC<InspectionSectionProps> = ({
             {...register("inspection.airbagsIntact")}
             className="w-4 h-4 accent-accent bg-background border-border rounded-none"
           />
-          <label className="text-[10px] uppercase tracking-widest text-text-secondary font-mono">
+          <label className="text-[11px] uppercase tracking-widest text-text-secondary font-mono">
             Safety Systems Intact
           </label>
         </div>

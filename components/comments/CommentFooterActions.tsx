@@ -38,10 +38,10 @@ export function CommentFooterActions({
           <div
             className={cn(
               "w-1 h-1 rounded-full",
-              comment.isLiked ? "bg-accent animate-pulse" : "bg-text-muted",
+              comment.isLiked ? "bg-highlight animate-pulse" : "bg-text-muted",
             )}
           />
-          <span className="text-[9px] font-mono text-text-secondary">
+          <span className="text-[11px] font-mono text-text-secondary">
             {comment.likesCount}
           </span>
         </div>

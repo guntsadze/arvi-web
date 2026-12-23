@@ -52,7 +52,7 @@ export const MessageInput = ({
         <button
           type="submit"
           disabled={!value.trim() || disabled || sending}
-          className="bg-accent text-white p-2 rounded-full hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="bg-primary text-primary-foreground p-2 rounded-full hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           <Send className="w-5 h-5" />
         </button>

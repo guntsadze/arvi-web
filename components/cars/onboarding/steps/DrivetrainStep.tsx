@@ -213,7 +213,7 @@ export function DrivetrainStep({ control, register, setValue }: DrivetrainStepPr
             <input
               type="number"
               placeholder="286"
-              className="w-full bg-transparent font-mono text-lg text-text-primary placeholder:text-text-muted/50 focus:outline-none"
+              className="w-full bg-transparent font-mono text-lg text-text-primary placeholder:text-text-muted focus:outline-none"
               {...register("horsepower")}
             />
             <span className="shrink-0 text-xs text-text-muted">ცხ.ძ.</span>
@@ -222,7 +222,7 @@ export function DrivetrainStep({ control, register, setValue }: DrivetrainStepPr
             <input
               type="number"
               placeholder="320"
-              className="w-full bg-transparent font-mono text-lg text-text-primary placeholder:text-text-muted/50 focus:outline-none"
+              className="w-full bg-transparent font-mono text-lg text-text-primary placeholder:text-text-muted focus:outline-none"
               {...register("torque")}
             />
             <span className="shrink-0 text-xs text-text-muted">Nm</span>

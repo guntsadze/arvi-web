@@ -15,7 +15,7 @@ export const ProfileDropdown = ({ user, onLogout }: ProfileDropdownProps) => {
         <h4 className="font-black text-sm text-text-primary uppercase leading-none mb-1">
           {user.firstName} {user.lastName}
         </h4>
-        <p className="text-[10px] text-accent font-mono tracking-tighter">
+        <p className="text-[11px] text-accent font-mono tracking-tighter">
           {user.username ? `@${user.username}` : "პროფილი დაუსახელებელია"}
         </p>
       </div>

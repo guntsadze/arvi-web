@@ -32,7 +32,7 @@ export const RatingSlider: React.FC<RatingSliderProps> = ({
 
   return (
     <div className="space-y-2 p-4 border border-border bg-surface-1/20">
-      <label className="block text-[10px] uppercase tracking-widest text-text-secondary font-mono">
+      <label className="block text-[11px] uppercase tracking-widest text-text-secondary font-mono">
         {label}
       </label>
       <input

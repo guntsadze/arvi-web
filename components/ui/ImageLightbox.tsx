@@ -126,11 +126,11 @@ export const ImageLightbox = ({
               {/* <div className="flex flex-col">
                 <div className="flex items-center gap-2">
                   <Cpu size={12} className="text-accent" />
-                  <span className="text-[10px] text-accent font-black tracking-[0.3em] uppercase">
+                  <span className="text-[11px] text-accent font-black tracking-[0.3em] uppercase">
                     Visual_Buffer_v2.0
                   </span>
                 </div>
-                <span className="text-[8px] text-text-secondary mt-1 uppercase tracking-tighter">
+                <span className="text-[11px] text-text-secondary mt-1 uppercase tracking-tighter">
                   ID: {id?.slice(0, 12)}... // Status: ESTABLISHED
                 </span>
               </div> */}
@@ -140,7 +140,7 @@ export const ImageLightbox = ({
               {src && (
                 <button
                   onClick={() => window.open(src, "_blank")}
-                  className="hidden md:flex items-center gap-2 px-3 py-1.5 border border-border text-text-secondary hover:text-accent hover:border-accent/50 transition-all text-[9px] uppercase tracking-widest"
+                  className="hidden md:flex items-center gap-2 px-3 py-1.5 border border-border text-text-secondary hover:text-accent hover:border-accent/50 transition-all text-[11px] uppercase tracking-widest"
                 >
                   <Download size={12} />
                   სურათის ჩამოტვირთვა
@@ -185,7 +185,7 @@ export const ImageLightbox = ({
                     className="object-contain"
                   />
 
-                  {/* <div className="absolute -bottom-6 left-0 right-0 flex justify-between px-2 text-[8px] text-text-secondary uppercase">
+                  {/* <div className="absolute -bottom-6 left-0 right-0 flex justify-between px-2 text-[11px] text-text-secondary uppercase">
                     <span>Type: {type || "unknown"}</span>
                     <span>Source: Encrypted_Node</span>
                   </div> */}
@@ -193,7 +193,7 @@ export const ImageLightbox = ({
               ) : (
                 <div className="w-64 h-64 border-2 border-dashed border-border flex flex-col items-center justify-center gap-4 text-text-secondary">
                   <Maximize2 size={40} className="animate-pulse" />
-                  <span className="text-[10px] tracking-widest">
+                  <span className="text-[11px] tracking-widest">
                     ინფორმაცია არ არის
                   </span>
                 </div>
@@ -263,21 +263,21 @@ export const ImageLightbox = ({
                     >
                       <div className="flex-1 flex items-center gap-3">
                         <div className="w-2 h-2 bg-error animate-ping" />
-                        <span className="text-[10px] text-error font-bold uppercase tracking-widest">
+                        <span className="text-[11px] text-error font-bold uppercase tracking-widest">
                           ყურადღება: ფოტოსურათი წაიშლება!
                         </span>
                       </div>
                       <div className="flex gap-2 w-full md:w-auto">
                         <button
                           onClick={() => setConfirmDelete(false)}
-                          className="flex-1 md:flex-none px-6 py-2 border border-border text-text-secondary hover:text-text-secondary transition-all text-[10px] uppercase"
+                          className="flex-1 md:flex-none px-6 py-2 border border-border text-text-secondary hover:text-text-secondary transition-all text-[11px] uppercase"
                         >
                           გაუქმება
                         </button>
                         <button
                           onClick={handleDelete}
                           disabled={deleting}
-                          className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-error text-white hover:bg-error transition-all text-[10px] font-bold uppercase"
+                          className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-error text-white hover:bg-error transition-all text-[11px] font-bold uppercase"
                         >
                           {deleting ? (
                             <Loader2 size={12} className="animate-spin" />

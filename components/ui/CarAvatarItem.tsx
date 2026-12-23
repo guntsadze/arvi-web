@@ -60,7 +60,7 @@ export const CarAvatarItem = ({
       </div>
 
       {showLabel && (
-        <p className="text-[8px] font-mono text-text-secondary text-center mt-1.5 truncate w-full group-hover:text-accent transition-colors uppercase tracking-tighter">
+        <p className="text-[11px] font-mono text-text-secondary text-center mt-1.5 truncate w-full group-hover:text-accent transition-colors uppercase tracking-tighter">
           {car.make}
         </p>
       )}

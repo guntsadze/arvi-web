@@ -48,8 +48,8 @@ export function GroupPostCard({ post, refresh, myRole }: GroupPostCardProps) {
       >
         {actions.isPinned && (
           <div className="absolute -top-3 left-4 z-20 bg-accent px-2 py-0.5 flex items-center gap-1">
-            <Pin size={10} className="text-background fill-background" />
-            <span className="font-mono text-[8px] text-background font-bold uppercase tracking-widest">
+            <Pin size={10} className="text-text-primary fill-text-primary" />
+            <span className="font-mono text-[11px] text-text-primary font-bold uppercase tracking-widest">
               Pinned_Entry
             </span>
           </div>

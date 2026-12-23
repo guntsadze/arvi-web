@@ -85,8 +85,8 @@ export function UnifiedPostForm({
       <Icon size={16} />
       {count > 0 && (
         <span
-          className={`absolute -top-1 -right-1 w-4 h-4 text-[8px] text-white flex items-center justify-center font-bold rounded-sm border border-surface-1 ${
-            type === "image" ? "bg-accent" : "bg-info"
+          className={`absolute -top-1 -right-1 w-4 h-4 text-[11px] text-background flex items-center justify-center font-bold rounded-sm border border-surface-1 ${
+            type === "image" ? "bg-highlight" : "bg-info"
           }`}
         >
           {count}
@@ -118,7 +118,7 @@ export function UnifiedPostForm({
                 </div>
               )}
               {item.status === "error" && (
-                <div className="absolute inset-0 flex items-center justify-center bg-error/80 text-white text-[9px] font-medium text-center px-1">
+                <div className="absolute inset-0 flex items-center justify-center bg-error/80 text-white text-[11px] font-medium text-center px-1">
                   ვერ აიტვირთა
                 </div>
               )}
@@ -206,7 +206,7 @@ export function UnifiedPostForm({
           <button
             type="submit"
             disabled={isSubmitting || isUploading || !content?.trim()}
-            className="ml-2 h-9 px-5 bg-accent hover:bg-primary-hover disabled:bg-surface-1 disabled:text-text-secondary text-background font-black text-[10px] tracking-widest uppercase transition-all flex items-center gap-2"
+            className="ml-2 h-9 px-5 bg-primary hover:bg-primary-hover disabled:bg-surface-1 disabled:text-text-secondary text-background font-black text-[11px] tracking-widest uppercase transition-all flex items-center gap-2"
             style={{ clipPath: "polygon(10% 0, 100% 0, 100% 100%, 0 100%)" }}
           >
             {isSubmitting || isUploading ? (

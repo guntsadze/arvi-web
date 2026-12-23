@@ -64,7 +64,7 @@ export const GroupCoverItem = ({
             <div className="transform scale-125">
               <ImageUploader id={group.id} type="cover" context="group" />
             </div>
-            <span className="font-mono text-[10px] text-accent uppercase tracking-[0.2em] bg-black/80 px-3 py-1.5 border border-accent/30 shadow-2xl">
+            <span className="font-mono text-[11px] text-accent uppercase tracking-[0.2em] bg-black/80 px-3 py-1.5 border border-accent/30 shadow-2xl">
               Update_Cover_Protocol
             </span>
           </div>
@@ -75,7 +75,7 @@ export const GroupCoverItem = ({
       <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-border opacity-50" />
       <div className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-border opacity-50" />
       <div className="absolute bottom-4 right-4 flex items-center gap-2 opacity-30">
-        <span className="font-mono text-[8px] text-text-secondary uppercase">
+        <span className="font-mono text-[11px] text-text-secondary uppercase">
           Sector_Background_Buffer
         </span>
         <Activity size={10} className="text-text-secondary" />

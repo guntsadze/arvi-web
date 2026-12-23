@@ -39,7 +39,7 @@ export default function FollowerCard({ follower }: Props) {
         </div>
 
         {/* Followers count */}
-        <p className="text-[10px] font-mono text-text-secondary mb-3">
+        <p className="text-[11px] font-mono text-text-secondary mb-3">
           {follower.followersCount.toLocaleString()}{" "}
           {follower.followersCount === 1 ? "follower" : "followers"}
         </p>

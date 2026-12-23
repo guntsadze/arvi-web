@@ -58,7 +58,7 @@ export function SpecsStep({ control, register, setValue }: SpecsStepProps) {
               inputMode="numeric"
               min={0}
               placeholder="000000"
-              className="w-full bg-transparent font-mono text-2xl font-bold tracking-[0.2em] text-primary placeholder:text-text-muted/40 focus:outline-none [font-variant-numeric:tabular-nums]"
+              className="w-full bg-transparent font-mono text-2xl font-bold tracking-[0.2em] text-primary placeholder:text-text-muted focus:outline-none [font-variant-numeric:tabular-nums]"
               {...register("mileage")}
             />
             <span className="shrink-0 font-mono text-xs text-text-muted">კმ</span>

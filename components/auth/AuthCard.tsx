@@ -144,7 +144,7 @@ export function AuthCard({ initialError }: AuthCardProps) {
             <button
               type="button"
               onClick={handlePhoneStepOpen}
-              className="w-full rounded-md bg-accent px-4 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+              className="w-full rounded-md bg-primary px-4 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
             >
               ტელეფონით გაგრძელება
             </button>
@@ -176,7 +176,7 @@ export function AuthCard({ initialError }: AuthCardProps) {
               <button
                 type="submit"
                 disabled={isSendingCode}
-                className="w-full rounded-md bg-accent px-4 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-md bg-primary px-4 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSendingCode ? "იგზავნება..." : "კოდის გაგზავნა"}
               </button>
@@ -216,7 +216,7 @@ export function AuthCard({ initialError }: AuthCardProps) {
               type="button"
               onClick={handleVerify}
               disabled={isVerifying || otpCode.length !== 6}
-              className="w-full rounded-md bg-accent px-4 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-md bg-primary px-4 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isVerifying ? "მოწმდება..." : "დადასტურება"}
             </button>

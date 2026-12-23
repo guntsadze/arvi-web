@@ -95,8 +95,8 @@ function DrawerContent({
       </div>
 
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-[10px] font-mono font-black text-accent uppercase tracking-[0.3em] flex items-center gap-2">
-          <div className="w-1.5 h-1.5 bg-accent animate-pulse" />
+        <h3 className="text-[11px] font-mono font-black text-accent uppercase tracking-[0.3em] flex items-center gap-2">
+          <div className="w-1.5 h-1.5 bg-highlight animate-pulse" />
           პროფილის დეტალები
         </h3>
         <button
@@ -131,7 +131,7 @@ function DrawerContent({
 
         {/* სექცია: ქსელური სტატისტიკა */}
         <div className="space-y-3">
-          <p className="text-[9px] text-text-secondary uppercase tracking-widest border-b border-border/50 pb-1">
+          <p className="text-[11px] text-text-secondary uppercase tracking-widest border-b border-border/50 pb-1">
             აქტივობა
           </p>
           <DataLine
@@ -145,7 +145,7 @@ function DrawerContent({
 
         {/* სექცია: სისტემური სტატუსი */}
         <div className="space-y-3">
-          <p className="text-[9px] text-text-secondary uppercase tracking-widest border-b border-border/50 pb-1">
+          <p className="text-[11px] text-text-secondary uppercase tracking-widest border-b border-border/50 pb-1">
             რეესტრი
           </p>
           <div className="flex justify-between items-center py-1">
@@ -167,7 +167,7 @@ function DrawerContent({
 
         {/* ბიოგრაფია */}
         <div className="pt-4 mt-2 border-t border-accent/10">
-          <span className="text-accent/50 uppercase block mb-2 text-[9px] tracking-[0.2em]">
+          <span className="text-accent/50 uppercase block mb-2 text-[11px] tracking-[0.2em]">
             ბიო:
           </span>
           <div className="bg-black/20 p-3 border-l-2 border-accent/30">

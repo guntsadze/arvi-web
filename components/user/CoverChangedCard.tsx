@@ -58,7 +58,7 @@ export function CoverChangedCard({ activity, refresh }: CoverChangedCardProps) {
             </>
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <span className="text-text-muted text-[10px] font-mono uppercase tracking-widest">
+              <span className="text-text-muted text-[11px] font-mono uppercase tracking-widest">
                 No cover image
               </span>
             </div>
@@ -73,7 +73,7 @@ export function CoverChangedCard({ activity, refresh }: CoverChangedCardProps) {
 
         {/* Info */}
         <div className="p-4 bg-surface-1">
-          <p className="text-text-secondary text-[10px] font-mono uppercase tracking-widest text-center">
+          <p className="text-text-secondary text-[11px] font-mono uppercase tracking-widest text-center">
             Cover photo updated
           </p>
         </div>

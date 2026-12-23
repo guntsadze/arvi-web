@@ -20,7 +20,7 @@ export const MessagesDropdown = ({
     </div>
     <div className="max-h-[300px] overflow-y-auto custom-scrollbar">
       {conversations.length === 0 ? (
-        <div className="p-6 text-center text-text-primary text-[10px] font-mono italic">
+        <div className="p-6 text-center text-text-primary text-[11px] font-mono italic">
           NO ACTIVE FREQUENCIES
         </div>
       ) : (
@@ -42,7 +42,7 @@ export const MessagesDropdown = ({
                 <h4 className="text-[11px] font-bold text-text-primary truncate uppercase">
                   {other?.username}
                 </h4>
-                <p className="text-[10px] text-text-secondary truncate italic font-mono">
+                <p className="text-[11px] text-text-secondary truncate italic font-mono">
                   {conv.messages?.[0]?.content || "No messages..."}
                 </p>
               </div>
@@ -53,7 +53,7 @@ export const MessagesDropdown = ({
     </div>
     <a
       href="/messages"
-      className="p-3 text-center text-[10px] font-black text-accent bg-surface-1/50 hover:bg-surface-1-hover transition-all uppercase"
+      className="p-3 text-center text-[11px] font-black text-accent bg-surface-1/50 hover:bg-surface-1-hover transition-all uppercase"
     >
       Open Comms Center
     </a>

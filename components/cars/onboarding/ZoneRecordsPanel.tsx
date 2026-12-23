@@ -204,7 +204,7 @@ function RecordSection({
         </h3>
         <button
           onClick={() => setShowForm((v) => !v)}
-          className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover"
+          className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-primary transition-colors hover:text-primary-hover"
         >
           <Plus size={12} />
           დამატება
@@ -272,7 +272,7 @@ function RecordSection({
                     {title}
                   </p>
                   {item.cost != null && (
-                    <p className="text-[10px] text-text-muted">
+                    <p className="text-[11px] text-text-muted">
                       {item.cost} ₾
                     </p>
                   )}

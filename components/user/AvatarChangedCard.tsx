@@ -66,7 +66,7 @@ export function AvatarChangedCard({
 
         {/* Info */}
         <div className="p-4 bg-surface-1">
-          <p className="text-text-secondary text-[10px] font-mono uppercase tracking-widest text-center">
+          <p className="text-text-secondary text-[11px] font-mono uppercase tracking-widest text-center">
             Profile photo updated
           </p>
         </div>

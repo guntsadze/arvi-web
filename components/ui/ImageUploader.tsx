@@ -75,7 +75,7 @@ export default function ImageUploader({ id, type, context }: Props) {
       >
         <button
           disabled={loading}
-          className="group relative flex items-center gap-2 px-3 py-1.5 bg-black/50 hover:bg-primary-hover backdrop-blur-md border border-white/10 text-white text-[10px] font-mono uppercase tracking-widest transition-all disabled:opacity-50"
+          className="group relative flex items-center gap-2 px-3 py-1.5 bg-black/50 hover:bg-primary-hover backdrop-blur-md border border-white/10 text-white text-[11px] font-mono uppercase tracking-widest transition-all disabled:opacity-50"
         >
           {loading ? (
             <Loader2 size={12} className="animate-spin text-accent" />
