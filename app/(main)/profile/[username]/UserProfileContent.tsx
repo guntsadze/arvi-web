@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GaragesAlley } from "@/components/profile/GaragesAlley";
+import { GarageShowroom } from "@/components/profile/garage/GarageShowroom";
 import { ProfileTabs } from "@/components/profile/ProfileTabs";
 import { ParkVehicleModal } from "@/components/profile/ParkVehicleModal";
 import { SellCarModal } from "@/components/marketplace/sell/SellCarModal";
@@ -18,13 +18,7 @@ interface Props {
   isOwner: boolean;
 }
 
-/**
- * The Virtual Garage Hub layout — GaragesAlley is the hero (~80% of the
- * page), Posts/Followers/Following are demoted to a compact secondary tab
- * strip below it. The old 4-col bio/stats sidebar moved into
- * ProfileDetailsDrawer (reached via ProfileMiniHeader's info button, above
- * this component) rather than living here.
- */
+/** A profile page: the garages first, then posts and followers in tabs. */
 export default function ProfileContentWrapper({
   user,
   userId,
@@ -40,28 +34,25 @@ export default function ProfileContentWrapper({
   const [editingCar, setEditingCar] = useState<Car | null>(null);
   const [sellingCar, setSellingCar] = useState<Car | null>(null);
 
-  const { carsByGarage, refresh: refreshCars } = useGaragedCars(userId);
+  const {
+    carsByGarage,
+    loadFailed,
+    refresh: refreshCars,
+  } = useGaragedCars(userId);
 
   const handleGarageCreated = (garage: GarageSummary) => {
     setGarages((prev) => [...prev, garage]);
   };
 
-  // ParkVehicleModal needs to see every one of the user's cars regardless of
-  // which garage they're currently in, so it can offer "move this one over"
-  // — carsByGarage is already fetched for the alley, just flattened here
-  // instead of triggering a second fetch.
-  const allCars = Object.values(carsByGarage).flat();
+  const allCars = Object.values(carsByGarage ?? {}).flat();
   const parkingIntoGarageName = garages.find(
     (g) => g.id === parkingIntoGarage,
   )?.name;
 
-  // carCount from the initial profile payload can go stale the moment a car
-  // is added client-side (no full profile re-fetch happens) — once
-  // carsByGarage has loaded for a garage, its actual length is the source
-  // of truth instead.
+  // The profile's own count goes stale when a car is added or moved here.
   const displayGarages = garages.map((g) => ({
     ...g,
-    carCount: carsByGarage[g.id]?.length ?? g.carCount,
+    carCount: carsByGarage ? (carsByGarage[g.id]?.length ?? 0) : g.carCount,
   }));
 
   return (
@@ -80,15 +71,16 @@ export default function ProfileContentWrapper({
       />
 
       <div className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 py-10 md:px-10">
-        {/* ── GARAGES ALLEY — the hero ── */}
-        <GaragesAlley
+        <GarageShowroom
           garages={displayGarages}
           carsByGarage={carsByGarage}
+          loadFailed={loadFailed}
+          onRetry={refreshCars}
           isOwner={isOwner}
-          onAddCar={(garageId) => setAddingCarToGarage(garageId)}
-          onParkVehicle={(garageId) => setParkingIntoGarage(garageId)}
-          onEditCar={(car) => setEditingCar(car)}
-          onSellCar={(car) => setSellingCar(car)}
+          onAddCar={setAddingCarToGarage}
+          onParkVehicle={setParkingIntoGarage}
+          onEditCar={setEditingCar}
+          onSellCar={setSellingCar}
           onGarageCreated={handleGarageCreated}
         />
 

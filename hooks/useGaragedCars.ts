@@ -16,40 +16,38 @@ function extractCars(response: unknown): Car[] {
 }
 
 /**
- * Fetches a user's cars once (no per-garage endpoint exists yet — see the
- * Virtual Garage Hub RFC) and buckets them by `garageId` client-side.
- * `ensureDefaultGarage` on the backend guarantees every car has a non-null
- * `garageId` by the time a profile is loaded (it sweeps any pre-Garage-model
- * cars into the default garage at read time), so no "ungrouped" bucket is
- * needed here — a car with a missing/stale garageId is simply skipped
- * rather than guessed at.
+ * All of a user's cars, grouped by garage. The API puts every car in a garage
+ * before a profile loads, so a car without one is skipped.
  */
 export function useGaragedCars(userId: string) {
-  const [carsByGarage, setCarsByGarage] = useState<Record<string, Car[]>>({});
-  const [loading, setLoading] = useState(true);
+  // Null until the first load, so "still loading" never looks like "empty".
+  const [carsByGarage, setCarsByGarage] = useState<Record<
+    string,
+    Car[]
+  > | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const refresh = useCallback(async () => {
-    setLoading(true);
+    setLoadFailed(false);
     try {
       const response: unknown = await carsService.getUserGarage(userId, {
         page: 1,
         limit: 100,
       });
-      const cars = extractCars(response);
       const grouped: Record<string, Car[]> = {};
-      for (const car of cars) {
+      for (const car of extractCars(response)) {
         if (!car.garageId) continue;
         (grouped[car.garageId] ??= []).push(car);
       }
       setCarsByGarage(grouped);
-    } finally {
-      setLoading(false);
+    } catch {
+      setLoadFailed(true);
     }
   }, [userId]);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
-  return { carsByGarage, loading, refresh };
+  return { carsByGarage, loadFailed, refresh };
 }

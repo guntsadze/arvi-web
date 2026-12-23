@@ -1,15 +1,8 @@
 import { apiClient } from "@/lib/api";
-import type { GarageDoorType, GarageMaterial, GarageSummary } from "@/types/user";
-
-export interface CreateGarageInput {
-  name?: string;
-  doorType?: GarageDoorType;
-  material?: GarageMaterial;
-  color?: string;
-}
+import type { GarageSummary } from "@/types/user";
 
 export const garageService = {
-  create(dto: CreateGarageInput) {
+  create(dto: { name: string }) {
     return apiClient.post<GarageSummary>("/garages", dto);
   },
 };
