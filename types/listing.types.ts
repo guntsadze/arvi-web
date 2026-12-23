@@ -10,9 +10,27 @@ export interface ListingSummary {
   price: number;
   currency: string;
   location: string;
-  year?: number | null;
-  car?: { photos?: MediaDto[] } | null;
+  car?: {
+    year: number;
+    mileage?: number | null;
+    coverPhoto?: MediaDto | null;
+    photos?: MediaDto[];
+  } | null;
 }
+
+/** The marketplace search form. An empty string means "any". */
+export type ListingFilters = Record<
+  | "query"
+  | "make"
+  | "model"
+  | "yearFrom"
+  | "yearTo"
+  | "minPrice"
+  | "maxPrice"
+  | "currency"
+  | "sortBy",
+  string
+>;
 
 /** What POST /marketplace takes to put a car up for sale. */
 export interface SellCarInput {

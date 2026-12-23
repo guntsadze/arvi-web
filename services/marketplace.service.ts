@@ -1,7 +1,7 @@
 import { apiClient } from "@/lib/api";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { Marketplace, MarketplaceInput } from "@/types/groups.types";
-import type { SellCarInput } from "@/types/listing.types";
+import type { ListingFilters, SellCarInput } from "@/types/listing.types";
 
 class MarketplaceService extends BaseApiService<Marketplace> {
   protected endpoint = "/marketplace";
@@ -14,16 +14,14 @@ class MarketplaceService extends BaseApiService<Marketplace> {
     return apiClient.get(`${this.endpoint}/featured`);
   }
 
-  searchListings(page: number, filters: any, limit: number = 10) {
-    const queryParams = new URLSearchParams({
-      page: page.toString(),
-      limit: limit.toString(),
-      ...Object.fromEntries(
-        Object.entries(filters).filter(([_, v]) => v != null && v !== ""),
-      ),
-    }).toString();
-
-    return apiClient.get(`${this.endpoint}/search?${queryParams}`);
+  searchListings(page: number, filters: Partial<ListingFilters>, limit = 10) {
+    const chosen = Object.entries(filters).filter(([, value]) => value.trim());
+    const query = new URLSearchParams([
+      ["page", String(page)],
+      ["limit", String(limit)],
+      ...chosen,
+    ]);
+    return apiClient.get(`${this.endpoint}/search?${query}`);
   }
 
   getListingById(id: string) {

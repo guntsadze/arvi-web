@@ -57,9 +57,13 @@ class PostsService extends BaseApiService<Posts> {
     });
   }
 
-  addGroupComment(groupPostId: string, content: string, parentId?: string) {
+  addGroupComment(
+    groupPostId: string,
+    data: { content: string; mediaIds: string[] },
+    parentId?: string,
+  ) {
     return apiClient.post(`${this.endpoint}/group/${groupPostId}/comments`, {
-      content,
+      ...data,
       parentId,
     });
   }

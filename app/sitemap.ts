@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? usersJson
         : (usersJson.data ?? []);
       userRoutes = users.map((user: any) => ({
-        url: `https://arvi.ge/user/${user.username}`,
+        url: `https://arvi.ge/profile/${user.username}`,
         lastModified: new Date(user.updatedAt ?? user.createdAt),
         changeFrequency: "weekly" as const,
         priority: 0.7,
@@ -80,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let marketRoutes: MetadataRoute.Sitemap = [];
   try {
     const marketRes = await fetch(
-      "https://api.arvi.ge/marketplace/featured?limit=500",
+      "https://api.arvi.ge/marketplace/search?limit=500",
       {
         next: { revalidate: 3600 },
       },
@@ -91,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? marketJson
         : (marketJson.data ?? []);
       marketRoutes = listings.map((listing: any) => ({
-        url: `https://arvi.ge/marketplace/${listing.id}`,
+        url: `https://arvi.ge/listings/${listing.id}`,
         lastModified: new Date(listing.updatedAt ?? listing.createdAt),
         changeFrequency: "weekly" as const,
         priority: 0.7,

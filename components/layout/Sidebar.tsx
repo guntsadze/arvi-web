@@ -287,9 +287,9 @@ export function Sidebar() {
 
   const currentUser = useAppSelector(selectCurrentUser);
   const links = [
-    { href: "/marketplace", icon: ShoppingBag, label: "Marketplace" },
-    { href: "/events", icon: Calendar, label: "Events" },
-    { href: "/groups", icon: Users, label: "Groups" },
+    { href: "/marketplace", icon: ShoppingBag, label: "მარკეტი" },
+    { href: "/events", icon: Calendar, label: "ივენთები" },
+    { href: "/groups", icon: Users, label: "ჯგუფები" },
   ];
 
   const { users } = useUsers();

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { format } from "date-fns";
 import { X, Plus, Trash2, Loader2, Wrench, ClipboardList } from "lucide-react";
 import {
   modificationsService,
@@ -103,6 +104,9 @@ export function ZoneRecordsPanel({
   );
 }
 
+/** Today as a date input wants it, in the visitor's own time zone. */
+const today = () => format(new Date(), "yyyy-MM-dd");
+
 function RecordSection({
   carId,
   section,
@@ -119,6 +123,7 @@ function RecordSection({
   const [type, setType] = useState(section.typeOptions[0]?.value ?? "");
   const [name, setName] = useState("");
   const [cost, setCost] = useState("");
+  const [serviceDate, setServiceDate] = useState(today);
 
   useEffect(() => {
     let cancelled = false;
@@ -165,6 +170,7 @@ function RecordSection({
           type,
           title: name.trim(),
           cost: cost ? Number(cost) : undefined,
+          serviceDate: serviceDate || undefined,
         });
         setItems((prev) => [created, ...prev]);
       }
@@ -241,6 +247,16 @@ function RecordSection({
             placeholder="ღირებულება (₾)"
             className="h-9 w-full rounded-md border border-border bg-surface-2 px-2 text-xs text-text-primary placeholder:text-text-muted"
           />
+          {section.kind === "maintenance" && (
+            <input
+              value={serviceDate}
+              onChange={(e) => setServiceDate(e.target.value)}
+              type="date"
+              max={today()}
+              aria-label="თარიღი"
+              className="h-9 w-full rounded-md border border-border bg-surface-2 px-2 text-xs text-text-primary"
+            />
+          )}
           <button
             onClick={handleAdd}
             disabled={adding || !name.trim()}

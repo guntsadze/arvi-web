@@ -4,7 +4,6 @@
  */
 export const oversizedFiles = [
   "app/\\(main\\)/cars/\\[id\\]/page.tsx",
-  "app/\\(main\\)/marketplace/page.tsx",
   "app/\\(main\\)/settings/\\[username\\]/SettingsPage.tsx",
   "components/auth/AuthCard.tsx",
   "components/cars/onboarding/CarBlueprint.tsx",

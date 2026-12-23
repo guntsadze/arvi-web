@@ -20,6 +20,7 @@ import {
   Fingerprint,
   Info,
 } from "lucide-react";
+import Link from "next/link";
 import { Card } from "../ui/Card";
 import { SoldBadge } from "./listing/SoldBadge";
 
@@ -117,7 +118,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                     className="group-hover/info:text-accent transition-colors"
                   />
                   <span className="text-[11px] uppercase font-bold tracking-tighter">
-                    VIN Code
+                    VIN კოდი
                   </span>
                 </div>
                 <p className="text-xs text-text-secondary font-mono truncate uppercase">
@@ -130,7 +131,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                 <div className="flex items-center gap-2 text-text-secondary mb-1">
                   <Hash size={12} />
                   <span className="text-[11px] uppercase font-bold tracking-tighter">
-                    Plate
+                    ნომერი
                   </span>
                 </div>
                 <div className="inline-block px-1.5 py-0.5 border border-border rounded-sm text-[11px] font-bold text-text-primary bg-white/5">
@@ -143,11 +144,11 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                 <div className="flex items-center gap-2 text-text-secondary mb-1">
                   <Gauge size={12} />
                   <span className="text-[11px] uppercase font-bold tracking-tighter">
-                    Mileage
+                    გარბენი
                   </span>
                 </div>
                 <p className="text-xs text-text-secondary font-mono font-bold">
-                  {listing.car.mileage.toLocaleString()} KM
+                  {listing.car.mileage.toLocaleString()} კმ
                 </p>
               </div>
             )}
@@ -169,7 +170,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
             {car?.modifications?.length > 0 && (
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-accent/70 uppercase text-[11px] font-black tracking-widest">
-                  <Settings size={12} /> Modifications
+                  <Settings size={12} /> მოდიფიკაციები
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {car.modifications.map((mod: any, i: number) => (
@@ -187,7 +188,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
             {car?.maintenanceRecords?.length > 0 && (
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-info/70 uppercase text-[11px] font-black tracking-widest">
-                  <Wrench size={12} /> Service History
+                  <Wrench size={12} /> სერვისის ისტორია
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {car.maintenanceRecords.map((record: any, i: number) => (
@@ -231,10 +232,12 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                 </a>
               )}
               {!isSold && listing?.allowMessages && (
-                <button className="flex items-center gap-2 px-4 py-2 bg-primary text-background text-[11px] font-black uppercase tracking-widest hover:bg-primary-hover transition-colors">
+                <Link
+                  href={`/listings/${listing.id}`}
+                  className="flex items-center gap-2 px-4 py-2 bg-primary text-background text-[11px] font-black uppercase tracking-widest hover:bg-primary-hover transition-colors">
                   <MessageCircle size={14} />
-                  Contact
-                </button>
+                  მიწერა
+                </Link>
               )}
             </div>
           </div>

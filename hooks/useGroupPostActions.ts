@@ -68,14 +68,14 @@ export function useGroupPostActions(post: any, refresh: () => void) {
   };
 
   const handleAddComment = async (
-    data: { content: string },
+    data: { content: string; mediaIds: string[] },
     parentId?: string,
   ) => {
-    if (!data.content.trim()) return;
+    if (!data.content.trim() && data.mediaIds.length === 0) return;
     try {
       const newComment = await postsService.addGroupComment(
         post.id,
-        data.content,
+        data,
         parentId,
       );
       if (parentId) {
