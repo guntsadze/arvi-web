@@ -45,6 +45,14 @@ class AuthService {
       code,
     });
   }
+
+  /** `code` is the one requestOtp sent to the new number. */
+  async changePhone(phone: string, code: string): Promise<{ phone: string }> {
+    return apiClient.patch<{ phone: string }>("/auth/me/phone", {
+      phone,
+      code,
+    });
+  }
 }
 
 export const authService = new AuthService();

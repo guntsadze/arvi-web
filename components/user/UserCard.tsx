@@ -14,7 +14,6 @@ import { Card } from "../ui/Card";
 type User = {
   id: string;
   username: string | null;
-  email: string;
   firstName: string;
   lastName: string;
   avatar?: string | null;
@@ -117,7 +116,7 @@ export default function UserCard({ user }: { user: User }) {
               </span>
             </div>
             <p className="text-text-muted font-mono text-xs mb-3">
-              @{user.username || user.email.split("@")[0]}
+              @{user.username || user.id.slice(-8)}
             </p>
 
             <div className="flex items-center gap-4 py-2 border-t border-b border-stone-300 border-dashed">

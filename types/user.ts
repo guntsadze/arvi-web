@@ -36,7 +36,8 @@ export interface GarageSummary {
 export type User = {
   id: string;
   username: string | null;
-  email: string;
+  // Contacts are present only on the caller's own profile.
+  email?: string | null;
   phone?: string | null;
   firstName: string;
   lastName: string;

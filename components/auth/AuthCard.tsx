@@ -1,21 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 
 import { authService } from "@/services/auth/auth.services";
-import { phoneSchema } from "@/lib/validations/auth";
+import { useOtpRequest } from "@/hooks/useOtpRequest";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import { GoogleButton } from "./GoogleButton";
-import { PhoneNumberField, COUNTRY_PREFIX } from "./PhoneNumberField";
+import { PhoneNumberField } from "./PhoneNumberField";
 import { OtpCodeField } from "./OtpCodeField";
 
 type Step = "method" | "phone" | "otp";
-
-/** Mirrors the backend's per-number resend cooldown (otp.service.ts RESEND_COOLDOWN_SECONDS). */
-const RESEND_COOLDOWN_SECONDS = 60;
 
 interface AuthCardProps {
   initialError?: string;
@@ -25,30 +22,23 @@ export function AuthCard({ initialError }: AuthCardProps) {
   const router = useRouter();
 
   const [step, setStep] = useState<Step>("method");
-  const [phoneDigits, setPhoneDigits] = useState("");
+  const {
+    phoneDigits,
+    setPhoneDigits,
+    fullPhone,
+    phoneError,
+    requestError,
+    clearRequestError,
+    isSendingCode,
+    cooldownSeconds,
+    requestCode,
+  } = useOtpRequest(initialError);
   const [otpCode, setOtpCode] = useState("");
 
-  const [phoneError, setPhoneError] = useState<string | undefined>();
   const [otpError, setOtpError] = useState<string | undefined>();
-  const [formError, setFormError] = useState<string | undefined>(
-    initialError,
-  );
 
-  const [isSendingCode, setIsSendingCode] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
-  const [cooldownSeconds, setCooldownSeconds] = useState(0);
-
-  const fullPhone = `${COUNTRY_PREFIX}${phoneDigits}`;
-
-  useEffect(() => {
-    if (cooldownSeconds <= 0) return;
-    const timer = setTimeout(
-      () => setCooldownSeconds((seconds) => seconds - 1),
-      1000,
-    );
-    return () => clearTimeout(timer);
-  }, [cooldownSeconds]);
 
   const handleGoogleClick = () => {
     setIsRedirecting(true);
@@ -56,36 +46,12 @@ export function AuthCard({ initialError }: AuthCardProps) {
   };
 
   const handlePhoneStepOpen = () => {
-    setFormError(undefined);
+    clearRequestError();
     setStep("phone");
   };
 
-  const requestOtp = async (): Promise<boolean> => {
-    const result = phoneSchema.safeParse({ phone: fullPhone });
-    if (!result.success) {
-      setPhoneError(
-        result.error.issues[0]?.message ?? "ტელეფონის ნომერი არასწორია",
-      );
-      return false;
-    }
-
-    setPhoneError(undefined);
-    setFormError(undefined);
-    setIsSendingCode(true);
-    try {
-      await authService.requestOtp(fullPhone);
-      setCooldownSeconds(RESEND_COOLDOWN_SECONDS);
-      return true;
-    } catch (error) {
-      setFormError(getApiErrorMessage(error, "კოდის გაგზავნა ვერ მოხერხდა"));
-      return false;
-    } finally {
-      setIsSendingCode(false);
-    }
-  };
-
   const handleSendCode = async () => {
-    const sent = await requestOtp();
+    const sent = await requestCode();
     if (sent) {
       setOtpCode("");
       setOtpError(undefined);
@@ -96,13 +62,13 @@ export function AuthCard({ initialError }: AuthCardProps) {
   const handleResend = async () => {
     if (cooldownSeconds > 0 || isSendingCode) return;
     setOtpError(undefined);
-    const sent = await requestOtp();
+    const sent = await requestCode();
     if (sent) setOtpCode("");
   };
 
   const handleBackToPhone = () => {
     setOtpError(undefined);
-    setFormError(undefined);
+    clearRequestError();
     setStep("phone");
   };
 
@@ -155,9 +121,9 @@ export function AuthCard({ initialError }: AuthCardProps) {
         </p>
       </div>
 
-      {formError && (
+      {requestError && (
         <div className="mb-4 rounded-md border border-error/40 bg-error/10 px-3 py-2.5 text-sm text-error">
-          {formError}
+          {requestError}
         </div>
       )}
 
