@@ -90,13 +90,6 @@ export const GroupCard = ({ group }: { group: Group }) => {
           initialIsMember={initialIsMemberStatus}
         />
       </div>
-
-      {/* Aesthetic terminal bit */}
-      <div className="absolute bottom-1 right-2 opacity-10 pointer-events-none">
-        <span className="font-mono text-[11px] text-text-secondary uppercase">
-          v1.0.4_comm
-        </span>
-      </div>
     </Card>
   );
 };

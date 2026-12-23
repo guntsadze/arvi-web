@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Camera } from "lucide-react";
+import { Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ImageUploader from "./ImageUploader";
 import Image from "next/image";
@@ -74,12 +74,6 @@ export const GroupCoverItem = ({
       {/* 5. Decorative Industrial Corners */}
       <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-border opacity-50" />
       <div className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-border opacity-50" />
-      <div className="absolute bottom-4 right-4 flex items-center gap-2 opacity-30">
-        <span className="font-mono text-[11px] text-text-secondary uppercase">
-          Sector_Background_Buffer
-        </span>
-        <Activity size={10} className="text-text-secondary" />
-      </div>
     </div>
   );
 };

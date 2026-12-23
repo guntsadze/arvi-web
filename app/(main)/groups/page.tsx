@@ -130,16 +130,6 @@ export default function GroupsPage() {
             </p>
           </div>
         )}
-
-        {/* FOOTER DECORATION (Optional) */}
-        {!loading && groups.length > 0 && (
-          <div className="mt-20 flex flex-col items-center opacity-30">
-            <div className="w-1 h-12 bg-gradient-to-b from-accent to-transparent" />
-            <span className="text-[11px] font-mono text-text-secondary mt-2 tracking-[0.5em]">
-              EOF
-            </span>
-          </div>
-        )}
       </div>
     </div>
   );
