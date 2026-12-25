@@ -128,7 +128,7 @@ export function GlobalSearchBar() {
 
       {/* Dropdown - ყოველთვის ჩანს, როცა isOpen = true */}
       {isOpen && (
-        <div className="absolute top-full mt-2 w-full bg-surface-1 border-2 border-border shadow-2xl z-50 max-h-[500px] overflow-y-auto custom-scrollbar rounded-md">
+        <div className="absolute right-0 top-full mt-2 w-72 bg-surface-1 border-2 border-border shadow-2xl z-50 max-h-[500px] overflow-y-auto custom-scrollbar rounded-md">
           {/* თუ არის შედეგები */}
           {hasResults && (
             <>
@@ -146,7 +146,7 @@ export function GlobalSearchBar() {
                       onClick={() => setIsOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
                     >
-                      <div className="w-10 h-10 rounded-full bg-surface-2 flex items-center justify-center text-accent font-bold overflow-hidden">
+                      <div className="relative w-10 h-10 shrink-0 rounded-full bg-surface-2 flex items-center justify-center text-accent font-bold overflow-hidden">
                         {user.avatar ? (
                           <Image
                             src={user.avatar?.url}
