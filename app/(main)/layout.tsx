@@ -19,7 +19,7 @@ export default function MainLayout({
       <div className="flex min-h-screen bg-background">
         <Sidebar />
 
-        <main className="flex-1 border-x border-border">{children}</main>
+        <main className="min-w-0 flex-1 border-x border-border">{children}</main>
 
         {isAuthenticated && (
           <>

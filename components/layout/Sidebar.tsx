@@ -413,14 +413,12 @@ export function Sidebar() {
 
       {/* ── MIDDLE: Featured carousel ── */}
       <div className="px-4 py-4 border-y border-border bg-surface-1 shrink-0">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <TrendingUp size={14} className="text-accent" />
-          </div>
+        <div className="flex items-center gap-3 mb-3">
+          <TrendingUp size={14} className="shrink-0 text-accent" />
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-1 items-center justify-between gap-2">
             {/* Toggles */}
-            <div className="flex gap-1">
+            <div className="flex gap-1.5">
               <button
                 onClick={() => {
                   setShowUsers(true);
@@ -468,17 +466,20 @@ export function Sidebar() {
         <div className="relative overflow-hidden">
           <div
             className="flex transition-transform duration-300 ease-out gap-2"
-            style={{ transform: `translateX(-${carouselIndex * 68}px)` }}
+            style={{ transform: `translateX(-${carouselIndex * 72}px)` }}
           >
             {showUsers
               ? filteredUsers.map((user) => (
                   <UserAvatarItem
                     key={user.id}
+                    className="w-16"
                     user={user}
                     isOnline={isUserOnline(user.id)}
                   />
                 ))
-              : cars.map((car) => <CarAvatarItem key={car.id} car={car} />)}
+              : cars.map((car) => (
+                  <CarAvatarItem key={car.id} car={car} className="w-16" />
+                ))}
           </div>
         </div>
 
@@ -615,7 +616,7 @@ export function Sidebar() {
       {/* Mobile Drawer (Sidebar) */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 w-72 bg-surface-1 z-[70] lg:hidden flex flex-col transition-transform duration-300 ease-in-out shadow-2xl",
+          "fixed inset-y-0 left-0 w-84 max-w-[90vw] bg-surface-1 z-[70] lg:hidden flex flex-col transition-transform duration-300 ease-in-out shadow-2xl",
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -633,7 +634,7 @@ export function Sidebar() {
       </aside>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-72 bg-surface-1 sticky top-0 h-screen">
+      <aside className="hidden lg:flex flex-col w-84 shrink-0 bg-surface-1 sticky top-0 h-screen">
         <SidebarContent />
       </aside>
     </>

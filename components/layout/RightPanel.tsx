@@ -54,7 +54,7 @@ export const RightPanel = () => {
   // if (loading) return <GlobalLoader />;
 
   return (
-    <aside className="hidden xl:flex flex-col w-80 h-screen sticky top-0 bg-surface-1">
+    <aside className="hidden xl:flex flex-col w-84 shrink-0 h-screen sticky top-0 bg-surface-1">
       {/* HEADER */}
       <div className="bg-surface-1 p-4 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2 overflow-hidden">
