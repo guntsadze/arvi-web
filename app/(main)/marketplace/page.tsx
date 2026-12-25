@@ -3,7 +3,6 @@
 import { Suspense, useState } from "react";
 import { Loader2, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { ListingFilterBar } from "@/components/marketplace/search/ListingFilterBar";
 import { ListingGrid } from "@/components/marketplace/search/ListingGrid";
 import { NO_FILTERS } from "@/components/marketplace/search/listingFilters";
@@ -31,7 +30,7 @@ export default function MarketplacePage() {
   return (
     <div className="min-h-screen bg-background text-text-primary">
       <div className="mx-auto max-w-7xl px-4 py-10">
-        <PageHeader title="მარკეტი" />
+        <h1 className="sr-only">მარკეტი</h1>
         <ListingFilterBar filters={filters} onChange={setFilters} />
 
         {/* The grid reads the address, which a prebuilt page doesn't have yet. */}

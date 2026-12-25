@@ -6,7 +6,6 @@ import { EventFilterBar } from "@/components/events/EventFilterBar";
 import { EventForm } from "@/components/events/EventForm";
 import { EventSchedule } from "@/components/events/EventSchedule";
 import { Button } from "@/components/ui/Button";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { SidePanel } from "@/components/ui/SidePanel";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { requireLogin } from "@/lib/requireLogin";
@@ -32,7 +31,7 @@ export default function EventsPage() {
   return (
     <div className="min-h-screen bg-background text-text-primary">
       <div className="mx-auto max-w-5xl px-4 py-10">
-        <PageHeader title="ივენთები" />
+        <h1 className="sr-only">ივენთები</h1>
         <div className="mb-8 flex flex-wrap gap-2">
           <EventFilterBar filters={filters} onChange={setFilters} />
           <Button

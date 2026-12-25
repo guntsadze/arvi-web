@@ -37,7 +37,7 @@ export default function MessagesClient() {
 
   return (
     // Below `lg` the fixed site header takes the top 4rem.
-    <div className="flex h-dvh pt-16 lg:pt-0 bg-background">
+    <div className="flex h-[calc(100dvh-4rem)] lg:h-dvh bg-background">
       {/* A phone has room for one of the two. */}
       <div
         className={cn(

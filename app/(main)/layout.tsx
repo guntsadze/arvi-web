@@ -19,7 +19,10 @@ export default function MainLayout({
       <div className="flex min-h-screen bg-background">
         <Sidebar />
 
-        <main className="min-w-0 flex-1 border-x border-border">{children}</main>
+        {/* The top bar of small screens lies over the page. */}
+        <main className="min-w-0 flex-1 border-x border-border pt-16 lg:pt-0">
+          {children}
+        </main>
 
         {isAuthenticated && (
           <>

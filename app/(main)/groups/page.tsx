@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Search, Network, Terminal, Loader2 } from "lucide-react";
+import { Plus, Search, Terminal, Loader2 } from "lucide-react";
 import { groupsService } from "@/services/groups.service";
 import { GroupCard } from "@/components/groups/GroupCard";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
@@ -35,17 +35,7 @@ export default function GroupsPage() {
       <div className="fixed top-0 left-0 w-full h-1 bg-accent/20 shadow-[0_0_20px_rgba(245,158,11,0.3)] animate-scan opacity-20 pointer-events-none z-50" />
 
       <div className="relative z-10 max-w-6xl mx-auto py-10 px-4">
-        {/* HEADER DECORATION */}
-        <div className="flex items-center justify-center gap-4 mb-12">
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-          <div className="flex flex-col items-center gap-1">
-            <Network className="text-accent" size={20} />
-            <span className="text-[11px] font-mono text-text-secondary uppercase tracking-[0.4em]">
-              Network Nodes
-            </span>
-          </div>
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
-        </div>
+        <h1 className="sr-only">ჯგუფები</h1>
 
         {/* SEARCH & CREATE BAR (Styled like PostForm) */}
         <div className="mb-16 bg-surface-2 border border-border p-6 shadow-2xl relative overflow-hidden group">

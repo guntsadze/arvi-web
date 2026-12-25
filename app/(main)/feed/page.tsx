@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
-import { Loader2, Activity } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { postsService } from "@/services/posts/posts.service";
 import { UnifiedPostForm } from "@/components/shared/forms/UnifiedPostForm";
 import { activityService } from "@/services/activity.service";
@@ -39,17 +39,7 @@ export default function FeedPage() {
       <div className="fixed top-0 left-0 w-full h-1 bg-accent/20 shadow-[0_0_20px_rgba(245,158,11,0.3)] animate-scan opacity-20 pointer-events-none z-50" />
 
       <div className="relative z-10 max-w-3xl mx-auto py-10 px-4 flex flex-col gap-2">
-        {/* Header Decoration */}
-        <div className="flex items-center justify-center gap-4">
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
-          <div className="flex flex-col items-center gap-1">
-            <Activity className="text-accent" size={20} />
-            <span className="text-[11px] font-mono text-text-primary uppercase tracking-[0.4em]">
-              Live Feed
-            </span>
-          </div>
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
-        </div>
+        <h1 className="sr-only">სიახლეები</h1>
 
         <ProfileCompletenessWidget />
 

@@ -20,13 +20,7 @@ export default function CarCollectionPage() {
 
   return (
     <div className="min-h-screen bg-background text-text-primary font-sans pb-20">
-      <div className="sticky top-0 z-30 border-b-4 border-border bg-background/95 backdrop-blur-sm shadow-2xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <p className="text-text-secondary font-mono text-xs tracking-[0.3em] uppercase border-t border-border mt-1 pt-1">
-            სულ {cars?.length || 0} რეგისტრირებული ავტომობილი
-          </p>
-        </div>
-      </div>
+      <h1 className="sr-only">ავტომობილები</h1>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {isInitialLoading ? (
