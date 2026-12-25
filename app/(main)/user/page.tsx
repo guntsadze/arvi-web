@@ -25,7 +25,7 @@ export default function Page() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-background bg-[radial-gradient(#292524_1px,transparent_1px)] [background-size:20px_20px] py-12 px-4">
+      <div className="min-h-screen bg-background py-12 px-4">
         <div className="max-w-7xl mx-auto text-center text-error font-mono py-20">
           ERROR: {error}
         </div>
@@ -34,7 +34,7 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen bg-background bg-[radial-gradient(#292524_1px,transparent_1px)] [background-size:20px_20px] py-12 px-4">
+    <div className="min-h-screen bg-background py-12 px-4">
       {/* <div className="max-w-7xl mx-auto mb-10 border-b-4 border-double border-border pb-4">
         <h1 className="text-3xl md:text-5xl font-black text-text-primary uppercase tracking-tighter flex items-center gap-4">
           <Hash className="text-accent" size={40} />

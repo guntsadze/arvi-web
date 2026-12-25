@@ -193,9 +193,6 @@ export const ProfileCarCard = ({
             )}
           </div>
 
-          {/* Carbon texture */}
-          <div className="absolute inset-0 pointer-events-none opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
-
           {/* License plate: the API sends it to the car's owner only */}
           {car.licensePlate && (
             <div className="absolute bottom-3 left-3 z-20">

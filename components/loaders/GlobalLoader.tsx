@@ -7,9 +7,6 @@ import { Zap, Terminal } from "lucide-react";
 export const GlobalLoader = () => {
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background">
-      {/* ფონის Carbon Texture ეფექტი */}
-      <div className="absolute inset-0 pointer-events-none opacity-5 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
-
       <div className="relative flex flex-col items-center">
         {/* ცენტრალური ანიმაციური წრე */}
         <div className="relative w-24 h-24 mb-8">

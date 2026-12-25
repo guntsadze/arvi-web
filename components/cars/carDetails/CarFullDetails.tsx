@@ -40,7 +40,7 @@ export const CarFullDetails: React.FC<CarFullDetailsProps> = ({
     <div className="fixed inset-0 z-[9999]">
       {/* Background */}
       <div
-        className="absolute inset-0 bg-background bg-[radial-gradient(#292524_1px,transparent_1px)] [background-size:16px_16px] backdrop-blur-sm"
+        className="absolute inset-0 bg-background backdrop-blur-sm"
         onClick={onClose}
       />
 

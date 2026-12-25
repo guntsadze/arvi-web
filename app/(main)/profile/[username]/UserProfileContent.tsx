@@ -57,19 +57,6 @@ export default function ProfileContentWrapper({
 
   return (
     <div className="min-h-screen bg-background relative selection:bg-accent/30">
-      {/* GLOBAL BACKGROUND GRID */}
-      <div className="fixed inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
-      <div
-        className="fixed inset-0 opacity-10 pointer-events-none"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, #44403c 1px, transparent 1px),
-            linear-gradient(to bottom, #44403c 1px, transparent 1px)
-          `,
-          backgroundSize: "40px 40px",
-        }}
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 py-10 md:px-10">
         <GarageShowroom
           garages={displayGarages}

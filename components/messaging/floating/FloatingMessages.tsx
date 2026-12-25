@@ -5,12 +5,6 @@ import { selectCurrentUser } from "@/store/slices/userSlice";
 import type { ChatMessage } from "@/types/messaging.types";
 import { formatTime } from "../MessageItem";
 
-const GRID_BACKGROUND = {
-  backgroundImage:
-    "linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px)",
-  backgroundSize: "20px 20px",
-};
-
 interface FloatingMessagesProps {
   messages: ChatMessage[];
   partnerName: string;
@@ -33,7 +27,6 @@ export const FloatingMessages = ({
     <div
       ref={listRef}
       className="flex-1 overflow-y-auto scrollbar-hide p-4 space-y-4 bg-background custom-scrollbar"
-      style={GRID_BACKGROUND}
     >
       {onLoadOlder && (
         <button

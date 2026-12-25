@@ -63,7 +63,7 @@ export default function UserCard({ user }: { user: User }) {
         className="relative bg-[#dcd8c8] rounded-sm overflow-hidden flex flex-col h-full transition-transform hover:-translate-y-1 duration-200 cursor-pointer"
       >
         <div className="relative h-24 bg-surface-2 border-b-2 border-border">
-          {user.cover ? (
+          {user.cover && (
             <Image
               src={user.cover}
               alt="cover"
@@ -71,8 +71,6 @@ export default function UserCard({ user }: { user: User }) {
               sizes="100vw"
               className="object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-500"
             />
-          ) : (
-            <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')]" />
           )}
 
           <div className="dark absolute top-2 right-2 px-1.5 py-0.5 bg-black/60 border border-border backdrop-blur-sm">

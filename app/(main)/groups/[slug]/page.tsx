@@ -45,13 +45,6 @@ export default function GroupPage({
   return (
     <div className="min-h-screen bg-background relative">
       {/* BACKGROUND DECORATIONS */}
-      <div
-        className="fixed inset-0 opacity-10 pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(to right, #44403c 1px, transparent 1px), linear-gradient(to bottom, #44403c 1px, transparent 1px)`,
-          backgroundSize: "40px 40px",
-        }}
-      />
       <div className="fixed top-0 left-0 w-full h-1 bg-accent/20 shadow-[0_0_20px_rgba(245,158,11,0.3)] animate-scan opacity-20 pointer-events-none z-50" />
 
       <GroupHeader group={group} isOwner={currentUser?.id === group.ownerId} />
