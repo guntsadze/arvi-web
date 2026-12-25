@@ -6,7 +6,7 @@ interface DetailItemProps {
   icon?: ReactNode;
 }
 
-/** One labelled fact about a car. Nothing is drawn for a value nobody filled in. */
+/** One fact about a car, as "label: value" in a <dl>. Nothing is drawn for a value nobody filled in. */
 export function DetailItem({ label, value, icon }: DetailItemProps) {
   if (value === null || value === undefined || value === "" || value === 0)
     return null;
@@ -14,14 +14,10 @@ export function DetailItem({ label, value, icon }: DetailItemProps) {
   const text = typeof value === "boolean" ? (value ? "კი" : "არა") : value;
 
   return (
-    <div className="group p-4 rounded-xl bg-surface-1/20 border border-border/50 hover:border-border transition-all">
-      <div className="flex items-center gap-2 mb-1">
-        {icon && <span className="text-text-secondary">{icon}</span>}
-        <p className="text-text-secondary text-[11px] font-mono uppercase tracking-widest">
-          {label}
-        </p>
-      </div>
-      <p className="text-text-primary text-sm font-medium">{text}</p>
+    <div className="flex items-baseline gap-1.5 text-sm">
+      {icon && <span className="self-center text-text-secondary">{icon}</span>}
+      <dt className="text-text-secondary">{label}:</dt>
+      <dd className="font-medium break-words text-text-primary">{text}</dd>
     </div>
   );
 }

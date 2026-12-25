@@ -17,7 +17,7 @@ interface CarSpecsProps {
 export function CarSpecs({ car, description }: CarSpecsProps) {
   return (
     <SectionWrapper title="მონაცემები">
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <dl className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-8">
         <DetailItem label="მარკა" value={car?.make} icon={<Tag size={14} />} />
         <DetailItem
           label="მოდელი"
@@ -52,7 +52,7 @@ export function CarSpecs({ car, description }: CarSpecsProps) {
           label="წამყვანი"
           value={labelOf(DRIVE_TYPES, car?.driveType)}
         />
-      </div>
+      </dl>
 
       {description && (
         <div className="mt-8 p-6 rounded-xl bg-surface-1/40 border border-border">

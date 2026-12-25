@@ -30,7 +30,7 @@ export function InspectionReport({ inspection }: { inspection: Inspection }) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+      <dl className="mt-6 flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-8">
         {DETAILS.map((field) => (
           <DetailItem
             key={field.name}
@@ -38,7 +38,7 @@ export function InspectionReport({ inspection }: { inspection: Inspection }) {
             value={displayValue(field, inspection[field.name])}
           />
         ))}
-      </div>
+      </dl>
     </SectionWrapper>
   );
 }
