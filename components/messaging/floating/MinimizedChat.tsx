@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { X } from "lucide-react";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { useMessaging } from "@/context/MessagingContext";
@@ -17,8 +18,13 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
 
   return (
     <div
-      className="fixed bottom-0 z-50 transition-all duration-300 group"
-      style={{ right: `${24 + index * 180}px` }}
+      className="fixed bottom-0 right-(--phone-right) z-50 sm:right-(--right) transition-all duration-300 group"
+      style={
+        {
+          "--right": `${24 + index * 180}px`,
+          "--phone-right": `${8 + index * 122}px`,
+        } as CSSProperties
+      }
     >
       <button
         type="button"
@@ -32,7 +38,7 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
       <button
         type="button"
         onClick={() => dispatch(toggleMinimize(chat.id))}
-        className="w-[160px] h-10 bg-background border-t-2 border-x border-border border-t-accent flex items-center gap-2 px-2 hover:bg-surface-1-hover transition-all shadow-[0_-4px_10px_rgba(0,0,0,0.5)]"
+        className="w-[114px] sm:w-[160px] h-10 bg-background border-t-2 border-x border-border border-t-accent flex items-center gap-2 px-2 hover:bg-surface-1-hover transition-all shadow-[0_-4px_10px_rgba(0,0,0,0.5)]"
       >
         <UserAvatarItem
           user={chat.user}

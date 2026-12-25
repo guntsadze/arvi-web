@@ -10,7 +10,8 @@ export default function ListingPage() {
   const goToMarket = () => router.push("/marketplace");
 
   return (
-    <div className="fixed inset-0 z-[60] overflow-y-auto bg-background">
+    // Over the side menus, but under an open chat, which comes later at z-50.
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-background">
       <div className="mx-auto max-w-6xl px-4 py-10">
         <ListingView id={id} onRemoved={goToMarket} onBack={goToMarket} />
       </div>

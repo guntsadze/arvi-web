@@ -8,11 +8,11 @@ import {
   X,
   Activity,
 } from "lucide-react";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import { useAppSelector } from "@/store/hooks";
 import { useMessaging } from "@/context/MessagingContext";
 import { useNotifications } from "@/hooks/useNotifications";
 import { selectCurrentUser } from "@/store/slices/userSlice";
-import { openChat } from "@/store/slices/floatingChatsSlice";
+import { useOpenChat } from "@/hooks/messaging/useOpenChat";
 import { authService } from "@/services/auth/auth.services";
 
 // კომპონენტები
@@ -28,9 +28,9 @@ export const RightPanel = () => {
     "notifications" | "messages" | "profile"
   >("messages");
 
-  const dispatch = useAppDispatch();
   const currentUser = useAppSelector(selectCurrentUser);
   const { conversations } = useMessaging();
+  const { openConversation } = useOpenChat();
   const {
     notifications,
     unreadCount,
@@ -50,19 +50,6 @@ export const RightPanel = () => {
         ?.user || null,
     [currentUser],
   );
-
-  const handleOpenChat = (conv: any) => {
-    const other = getOtherParticipant(conv);
-    if (!other) return;
-    dispatch(
-      openChat({
-        id: conv.id,
-        conversationId: conv.id,
-        user: other,
-        isMinimized: false,
-      }),
-    );
-  };
 
   // if (loading) return <GlobalLoader />;
 
@@ -144,7 +131,7 @@ export const RightPanel = () => {
           {activeView === "messages" && (
             <ActiveFrequencies
               conversations={conversations}
-              onOpenChat={handleOpenChat}
+              onOpenChat={openConversation}
               getOtherParticipant={getOtherParticipant}
             />
           )}
@@ -164,7 +151,7 @@ export const RightPanel = () => {
           {/* {activeView === "messages" && (
             <MessagesDropdown
               conversations={conversations}
-              onOpenChat={handleOpenChat}
+              onOpenChat={openConversation}
               getOtherParticipant={getOtherParticipant}
             />
           )} */}

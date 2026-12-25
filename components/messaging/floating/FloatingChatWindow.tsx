@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { Minus, X } from "lucide-react";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { usePresence } from "@/context/PresenceContext";
@@ -23,8 +24,9 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
 
   return (
     <div
-      className="fixed bottom-0 z-50 w-[320px] h-[450px] bg-background flex flex-col transition-all duration-300 border-x border-t border-border shadow-[0_0_50px_rgba(0,0,0,0.8)]"
-      style={{ right: `${24 + index * 340}px` }}
+      // A phone has room for one, so there the last one covers the others.
+      className="fixed bottom-0 right-0 z-50 w-full h-[450px] max-h-dvh sm:right-(--right) sm:w-[320px] bg-background flex flex-col transition-all duration-300 border-x border-t border-border shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+      style={{ "--right": `${24 + index * 340}px` } as CSSProperties}
     >
       <div className="h-1 w-full bg-highlight shadow-[0_0_10px_rgba(217,119,6,0.5)]" />
 

@@ -3,6 +3,7 @@
 import { notificationsService } from "@/services/notifications.service";
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useOpenChat } from "./messaging/useOpenChat";
 import { useSocket } from "./useSocket";
 import { useAppSelector } from "@/store/hooks";
 import {
@@ -12,6 +13,7 @@ import {
 
 export const useNotifications = () => {
   const router = useRouter();
+  const { openChatWith } = useOpenChat();
   const currentUser = useAppSelector(selectCurrentUser);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
@@ -133,7 +135,8 @@ export const useNotifications = () => {
           router.push(`/listings/${notification.listingId}`);
         break;
       case "MESSAGE":
-        router.push("/messages");
+        if (notification.sender?.id) await openChatWith(notification.sender.id);
+        else router.push("/messages");
         break;
       default:
         console.warn("Unknown notification type:", notification.type);
