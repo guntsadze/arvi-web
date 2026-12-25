@@ -103,7 +103,7 @@ export const ImageLightbox = ({
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="dark fixed inset-0 z-[200] flex flex-col font-mono overflow-hidden">
+        <div className="dark fixed inset-0 z-[230] flex flex-col font-mono overflow-hidden">
           {/* ── BACKDROP ── */}
           <motion.div
             initial={{ opacity: 0 }}

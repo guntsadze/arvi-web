@@ -1,10 +1,15 @@
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { PhotoGallery } from "@/components/ui/gallery/PhotoGallery";
-import type { ListingDetails } from "@/types/listing.types";
+import type { Car } from "@/types/car.types";
+
+interface CarPhotosProps {
+  car?: Car | null;
+  /** What the photos show, for the viewer's title and screen readers. */
+  alt: string;
+}
 
 /** The car's photos, the cover first. Without any, the outline of its body. */
-export function ListingPhotos({ listing }: { listing: ListingDetails }) {
-  const { car, title } = listing;
+export function CarPhotos({ car, alt }: CarPhotosProps) {
   const isCover = (photo: { id: string }) => photo.id === car?.coverPhotoId;
   const photos = (car?.photos ?? []).toSorted(
     (a, b) => Number(isCover(b)) - Number(isCover(a)),
@@ -17,5 +22,5 @@ export function ListingPhotos({ listing }: { listing: ListingDetails }) {
       </div>
     );
   }
-  return <PhotoGallery photos={photos} alt={title} />;
+  return <PhotoGallery photos={photos} alt={alt} />;
 }

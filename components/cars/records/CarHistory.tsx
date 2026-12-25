@@ -23,10 +23,11 @@ export function CarHistory({ carId, carMileage, ownerId }: CarHistoryProps) {
   if (!isInitialized) return null;
 
   return (
+    // The place it is shown in, not the window, decides the columns.
     <div
       key={viewer?.id ?? "guest"}
       // Takes no space when a buyer finds no records at all.
-      className="mt-10 grid empty:hidden items-start gap-8 lg:grid-cols-2"
+      className="mt-10 grid empty:hidden items-start gap-8 @2xl:grid-cols-2"
     >
       {[MAINTENANCE, MODIFICATIONS].map((kind) => (
         <RecordsSection

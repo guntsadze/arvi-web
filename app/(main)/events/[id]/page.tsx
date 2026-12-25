@@ -34,7 +34,7 @@ export default function EventPage() {
 
   return (
     <div className="min-h-screen bg-background text-text-primary">
-      <div className="mx-auto max-w-5xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4 py-10">
         <PageHeader title={event?.title ?? "ივენთი"} onBack={goToSchedule} />
         {error && <p className="py-20 text-center text-error">{error}</p>}
         {!event && !error && (

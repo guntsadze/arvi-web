@@ -16,6 +16,8 @@ import type {
 
 export interface RecordKind {
   title: string;
+  /** One of them, for the button that adds it. */
+  single: string;
   types: readonly { value: string; label: string }[];
   load: (carId: string) => Promise<CarRecord[]>;
   /** Changes the record with this id, or adds a new one without it. */
@@ -46,6 +48,7 @@ const fromMaintenance = (item: MaintenanceRecord): CarRecord => ({
 
 export const MODIFICATIONS: RecordKind = {
   title: "მოდიფიკაციები",
+  single: "მოდიფიკაცია",
   types: MODIFICATIONS_TYPES,
   load: async (carId) =>
     (await modificationsService.getForCar(carId)).map(fromModification),
@@ -72,6 +75,7 @@ export const MODIFICATIONS: RecordKind = {
 
 export const MAINTENANCE: RecordKind = {
   title: "სერვისის ისტორია",
+  single: "სერვისი",
   types: MAINTENANCE_TYPES,
   load: async (carId) =>
     (await maintenanceService.getForCar(carId)).map(fromMaintenance),

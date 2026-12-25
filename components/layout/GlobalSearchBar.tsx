@@ -16,8 +16,14 @@ import {
 import { SearchResults, searchService } from "@/services/search.service";
 import Image from "next/image";
 import { getProfileHref } from "@/lib/utils";
+import { FoundCar } from "./FoundCar";
 
-export function GlobalSearchBar() {
+interface GlobalSearchBarProps {
+  /** A result was opened. */
+  onLeave: () => void;
+}
+
+export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResults | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -71,6 +77,11 @@ export function GlobalSearchBar() {
 
     return () => clearTimeout(timer);
   }, [query]);
+
+  const leave = () => {
+    setIsOpen(false);
+    onLeave();
+  };
 
   // Clear search
   const handleClear = () => {
@@ -188,27 +199,7 @@ export function GlobalSearchBar() {
                     <span>მანქანები</span>
                   </div>
                   {results.cars.map((car) => (
-                    <Link
-                      key={car.id}
-                      href={`/cars/${car.id}`}
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
-                    >
-                      <Car className="text-accent" size={20} />
-                      <div className="flex-1">
-                        <div className="text-text-primary font-medium">
-                          {car.make} {car.model}
-                        </div>
-                        {car.nickname && (
-                          <div className="text-text-secondary text-sm">
-                            "{car.nickname}"
-                          </div>
-                        )}
-                        <div className="text-text-secondary text-xs">
-                          by @{car.user.username}
-                        </div>
-                      </div>
-                    </Link>
+                    <FoundCar key={car.id} car={car} onOpen={leave} />
                   ))}
                 </div>
               )}
@@ -319,8 +310,8 @@ export function GlobalSearchBar() {
                   {results.listings.map((listing) => (
                     <Link
                       key={listing.id}
-                      href={`/listings/${listing.id}`}
-                      onClick={() => setIsOpen(false)}
+                      href={`/marketplace?listing=${listing.id}`}
+                      onClick={leave}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
                     >
                       <ShoppingBag className="text-accent" size={20} />

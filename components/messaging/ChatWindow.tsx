@@ -1,4 +1,5 @@
 import { useChat } from "@/hooks/messaging/useChat";
+import { shortNameOf } from "@/lib/personName";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
 import type { Conversation } from "@/types/messaging.types";
@@ -28,8 +29,8 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         isTyping={chat.isPartnerTyping}
         onLoadOlder={chat.loadOlder}
       />
-      {chat.isPartnerTyping && (
-        <TypingIndicator userName={partner?.user.firstName ?? ""} />
+      {chat.isPartnerTyping && partner && (
+        <TypingIndicator userName={shortNameOf(partner.user)} />
       )}
       {chat.error && (
         <p className="px-4 py-2 text-sm text-error">{chat.error}</p>

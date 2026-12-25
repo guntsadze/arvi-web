@@ -17,7 +17,7 @@ export const GroupHeader = ({
   return (
     <div className="relative border-b border-border bg-surface-1/50 backdrop-blur-md overflow-hidden">
       <GroupCoverItem group={group} isOwner={isOwner} />
-      <div className="max-w-6xl mx-auto px-4 relative">
+      <div className="max-w-3xl mx-auto px-4 relative">
         <div className="flex flex-col md:flex-row items-end gap-6 -mt-16 pb-8">
           <GroupAvatarItem group={group} size="lg" isOwner={isOwner} />
 

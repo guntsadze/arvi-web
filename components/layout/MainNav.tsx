@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calendar, ShoppingBag, Users } from "lucide-react";
+import { Calendar, ShoppingBag, Users, Warehouse } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/marketplace", icon: ShoppingBag, label: "მარკეტი" },
   { href: "/events", icon: Calendar, label: "ივენთები" },
   { href: "/groups", icon: Users, label: "ჯგუფები" },
+  { href: "/garage", icon: Warehouse, label: "ჩემი გარაჟი" },
 ];
 
 /** The site's main sections, on top of the middle column. */
@@ -16,7 +17,7 @@ export function MainNav() {
   return (
     <nav
       aria-label="მთავარი"
-      className="z-40 flex h-12 items-stretch justify-center gap-2 bg-background lg:sticky lg:top-0"
+      className="z-40 flex h-12 items-stretch justify-center gap-2 bg-surface-1 lg:sticky lg:top-0"
     >
       {LINKS.map(({ href, icon: Icon, label }) => {
         const isActive = pathname.startsWith(href);

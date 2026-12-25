@@ -1,36 +1,20 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
+import { NotificationsDropdown } from "@/components/right-panel/dropdowns/NotificationsDropdown";
+import { MessagesPanel } from "@/components/right-panel/messages/MessagesPanel";
 import {
-  Bell,
-  MessageCircle,
-  User as UserIcon,
-  X,
-  Activity,
-} from "lucide-react";
-import { useAppSelector } from "@/store/hooks";
-import { useMessaging } from "@/context/MessagingContext";
+  RightPanelHeader,
+  type RightPanelView,
+} from "@/components/right-panel/RightPanelHeader";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
-import { useOpenChat } from "@/hooks/messaging/useOpenChat";
-import { authService } from "@/services/auth/auth.services";
 
-// კომპონენტები
-import { NotificationsDropdown } from "../right-panel/dropdowns/NotificationsDropdown";
-import { MessagesDropdown } from "../right-panel/dropdowns/MessagesDropdown";
-import { ProfileDropdown } from "../right-panel/dropdowns/ProfileDropdown";
-import { ActiveFrequencies } from "../right-panel/ActiveFrequencies";
-import { UserAvatarItem } from "../ui/UserAvatarItem";
-import { GlobalLoader } from "../loaders/GlobalLoader";
-
+/** The signed-in viewer's column: the profile menu, messages and notifications. */
 export const RightPanel = () => {
-  const [activeView, setActiveView] = useState<
-    "notifications" | "messages" | "profile"
-  >("messages");
-
+  const [view, setView] = useState<RightPanelView>("messages");
   const currentUser = useAppSelector(selectCurrentUser);
-  const { conversations } = useMessaging();
-  const { openConversation } = useOpenChat();
   const {
     notifications,
     unreadCount,
@@ -39,162 +23,32 @@ export const RightPanel = () => {
     handleNotificationClick,
   } = useNotifications();
 
-  const handleViewChange = (view: typeof activeView) => {
-    if (activeView === view && view !== "messages") setActiveView("messages");
-    else setActiveView(view);
-  };
-
-  const getOtherParticipant = useCallback(
-    (conv: any) =>
-      conv.participants?.find((p: any) => p.user.id !== currentUser?.id)
-        ?.user || null,
-    [currentUser],
-  );
-
-  // if (loading) return <GlobalLoader />;
-
   return (
     <aside className="hidden xl:flex flex-col w-84 shrink-0 h-screen sticky top-0 bg-surface-1">
-      {/* HEADER */}
-      <div className="bg-surface-1 p-4 flex justify-between items-center shrink-0">
-        <div className="flex items-center gap-2 overflow-hidden">
-          <div
-            className={`w-1 h-3 shrink-0 ${activeView === "messages" ? "bg-highlight animate-pulse" : "bg-surface-2"}`}
-          />
-          {/* <span className="font-mono text-[11px] text-text-secondary uppercase tracking-widest truncate">
-            {activeView === "messages"
-              ? "Frequencies_Active"
-              : `${activeView}_Module`}
-          </span> */}
-        </div>
+      {currentUser && (
+        <RightPanelHeader
+          user={currentUser}
+          view={view}
+          unreadNotifications={unreadCount}
+          onChange={setView}
+        />
+      )}
 
-        <div className="flex gap-2">
-          <HeaderButton
-            active={activeView === "notifications"}
-            onClick={() => handleViewChange("notifications")}
-            badge={unreadCount}
-          >
-            <Bell size={18} strokeWidth={2.5} />
-          </HeaderButton>
-
-          <HeaderButton
-            active={activeView === "messages"}
-            onClick={() => handleViewChange("messages")}
-          >
-            <MessageCircle size={18} strokeWidth={2.5} />
-          </HeaderButton>
-
-          <button
-            onClick={() => handleViewChange("profile")}
-            className={`w-9 h-9 rounded-sm overflow-hidden border-2 transition-all ${
-              activeView === "profile"
-                ? "border-accent scale-105"
-                : "border-border grayscale"
-            }`}
-          >
-            {/* {currentUser?.avatar?.url ? (
-              <img
-                src={currentUser.avatar.url}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-surface-2 flex items-center justify-center text-text-secondary">
-                <UserIcon size={16} />
-              </div>
-            )} */}
-            <UserAvatarItem
-              key={currentUser?.id}
-              user={currentUser}
-              size="sm"
-              showName={false}
-              disableLink={true}
+      {/* Without min-h-0 the list would grow instead of scrolling. */}
+      <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
+        {view === "messages" && <MessagesPanel />}
+        {view === "notifications" && (
+          <div className="flex h-full flex-col">
+            <NotificationsDropdown
+              notifications={notifications}
+              unreadCount={unreadCount}
+              onRead={handleNotificationClick}
+              onReadAll={markAllAsRead}
+              onRemove={removeNotification}
             />
-          </button>
-        </div>
+          </div>
+        )}
       </div>
-
-      {/* MAIN CONTENT AREA */}
-      <div className="flex-1 flex flex-col min-h-0">
-        {" "}
-        {/* min-h-0 არის კრიტიკული სქროლისთვის */}
-        {/* Module Close Bar */}
-        {/* {activeView !== "messages" && (
-          <button
-            onClick={() => setActiveView("messages")}
-            className="w-full bg-accent/10 hover:bg-accent/20 text-[11px] font-mono text-accent py-1.5 border-b border-border flex items-center justify-center gap-2 uppercase tracking-widest transition-all"
-          >
-            <X size={10} /> Exit_Current_Module
-          </button>
-        )} */}
-        {/* CONTENT RENDERING */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar bg-surface-1">
-          {activeView === "messages" && (
-            <ActiveFrequencies
-              conversations={conversations}
-              onOpenChat={openConversation}
-              getOtherParticipant={getOtherParticipant}
-            />
-          )}
-
-          {activeView === "notifications" && (
-            <div className="h-full flex flex-col">
-              <NotificationsDropdown
-                notifications={notifications}
-                unreadCount={unreadCount}
-                onRead={handleNotificationClick}
-                onReadAll={markAllAsRead}
-                onRemove={removeNotification}
-              />
-            </div>
-          )}
-
-          {/* {activeView === "messages" && (
-            <MessagesDropdown
-              conversations={conversations}
-              onOpenChat={openConversation}
-              getOtherParticipant={getOtherParticipant}
-            />
-          )} */}
-
-          {activeView === "profile" && currentUser && (
-            <ProfileDropdown
-              user={currentUser}
-              onLogout={() => authService.logout()}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* FOOTER */}
-      {/* <div className="bg-surface-1 border-t-4 border-border p-3 flex justify-between items-center shrink-0">
-        <div className="flex items-center gap-2">
-          <Activity size={10} className="text-accent animate-pulse" />
-          <span className="font-mono text-[11px] text-text-secondary uppercase tracking-widest">
-            System_Ready
-          </span>
-        </div>
-        <span className="font-mono text-[11px] text-text-secondary uppercase tracking-tighter italic">
-          Sector_041_Comms
-        </span>
-      </div> */}
     </aside>
   );
 };
-
-const HeaderButton = ({ children, active, onClick, badge }: any) => (
-  <button
-    onClick={onClick}
-    className={`p-2 rounded-sm transition-all relative border-2 ${
-      active
-        ? "bg-accent text-text-primary border-accent shadow-[0_0_15px_rgba(245,158,11,0.2)]"
-        : "bg-surface-1 border-border text-text-secondary hover:text-accent hover:border-border"
-    }`}
-  >
-    {children}
-    {badge > 0 && (
-      <div className="absolute -top-1.5 -right-1.5 bg-error text-background text-[11px] font-black rounded-full min-w-4 h-4 px-0.5 flex items-center justify-center border-2 border-surface-1">
-        {badge}
-      </div>
-    )}
-  </button>
-);

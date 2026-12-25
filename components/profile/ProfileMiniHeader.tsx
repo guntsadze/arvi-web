@@ -57,8 +57,8 @@ export function ProfileMiniHeader({
       </div>
 
       {/* ── COMPACT IDENTITY ROW ── */}
-      <div className="relative -mt-8 md:-mt-9 px-4 md:px-8">
-        <div className="flex items-center gap-3 max-w-7xl mx-auto">
+      <div className="relative -mt-8 md:-mt-9 mx-auto max-w-3xl px-4">
+        <div className="flex items-center gap-3">
           <UserAvatarItem
             user={user}
             size="sm"

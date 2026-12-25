@@ -34,7 +34,7 @@ export function PhotoViewer(props: PhotoViewerProps) {
       role="dialog"
       aria-modal
       aria-label={alt}
-      className="dark fixed inset-0 z-[200] flex flex-col gap-3 bg-background p-3 text-text-primary"
+      className="dark fixed inset-0 z-[230] flex flex-col gap-3 bg-background p-3 text-text-primary"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="truncate font-semibold">{alt}</h2>

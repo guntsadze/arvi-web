@@ -34,7 +34,7 @@ export default function GroupsPage() {
       {/* SCANLINE EFFECT */}
       <div className="fixed top-0 left-0 w-full h-1 bg-accent/20 shadow-[0_0_20px_rgba(245,158,11,0.3)] animate-scan opacity-20 pointer-events-none z-50" />
 
-      <div className="relative z-10 max-w-6xl mx-auto py-10 px-4">
+      <div className="relative z-10 max-w-3xl mx-auto py-10 px-4">
         <h1 className="sr-only">ჯგუფები</h1>
 
         {/* SEARCH & CREATE BAR (Styled like PostForm) */}
@@ -72,7 +72,7 @@ export default function GroupsPage() {
         </div>
 
         {/* GROUPS GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {groups.map((group: any) => (
             <div
               key={group.id}

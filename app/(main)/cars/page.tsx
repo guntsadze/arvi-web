@@ -1,58 +1,43 @@
 "use client";
-import { Car } from "lucide-react";
 
-import { CarCard } from "@/components/cars/CarCard";
-import { useRouter } from "next/navigation";
+import { Suspense } from "react";
+import { Car } from "lucide-react";
+import { CarList } from "@/components/cars/CarList";
+import { GlobalLoader } from "@/components/loaders/GlobalLoader";
+import CircleLoader from "@/components/loaders/CircleLoader";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { carsService, type CarWithOwner } from "@/services/cars/cars.service";
 
-export default function CarCollectionPage() {
-  const router = useRouter();
-
+export default function CarsPage() {
   const {
     data: cars,
     loading,
-    refresh,
-  } = useInfiniteScroll<CarWithOwner>((page) => carsService.search({ page, limit: 10 }));
+    error,
+  } = useInfiniteScroll<CarWithOwner>((page) =>
+    carsService.search({ page, limit: 10 }),
+  );
 
-  const isInitialLoading = loading && (!cars || cars.length === 0);
-  const isFetchingNextPage = loading && cars && cars.length > 0;
+  if (loading && cars.length === 0) return <GlobalLoader />;
 
   return (
-    <div className="min-h-screen bg-background text-text-primary font-sans pb-20">
+    <div className="min-h-screen bg-background px-4 py-6">
       <h1 className="sr-only">ავტომობილები</h1>
+      <div className="mx-auto max-w-4xl">
+        {error && <p className="py-10 text-center text-error">{error}</p>}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {isInitialLoading ? (
-          <div className="flex items-center justify-center py-20">
-            <div className="w-16 h-16 border-4 border-border border-t-accent rounded-full animate-spin" />
+        {!error && cars.length === 0 && (
+          <div className="flex flex-col items-center gap-3 py-20 text-text-secondary">
+            <Car size={48} />
+            <p className="text-sm">მანქანები ჯერ არ არის</p>
           </div>
-        ) : cars?.length === 0 ? (
-          <div className="text-center py-20 border-4 border-dashed border-border/30 rounded-3xl">
-            <Car className="w-24 h-24 mx-auto text-text-muted mb-4 opacity-50" />
-            <h3 className="text-2xl font-black text-text-secondary uppercase mb-2">
-              Garage Empty
-            </h3>
-          </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {cars?.map((car) => (
-                <CarCard
-                  key={car.id}
-                  car={car}
-                  onClick={() => router.push(`/profile/${car.user.username}`)}
-                />
-              ))}
-            </div>
-
-            {isFetchingNextPage && (
-              <div className="flex justify-center py-10">
-                <div className="w-10 h-10 border-4 border-border border-t-accent rounded-full animate-spin" />
-              </div>
-            )}
-          </>
         )}
+
+        {/* It reads the address, which a prebuilt page doesn't have yet. */}
+        <Suspense>
+          <CarList cars={cars} loading={loading} />
+        </Suspense>
+
+        {loading && <CircleLoader />}
       </div>
     </div>
   );

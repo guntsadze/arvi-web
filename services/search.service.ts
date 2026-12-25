@@ -21,6 +21,8 @@ export interface Car {
   nickname: string | null;
   year?: number;
   isPublic: boolean;
+  /** The open listing, if the car is for sale. */
+  listings?: { id: string }[];
   user: {
     id: string;
     firstName: string;

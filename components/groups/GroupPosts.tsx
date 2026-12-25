@@ -19,7 +19,7 @@ export function GroupPosts({ group }: { group: Group }) {
   );
 
   return (
-    <div className="w-full lg:w-[60%] flex flex-col gap-2">
+    <div className="flex w-full flex-col gap-2">
       <UnifiedPostForm
         storageFolder="group-posts"
         placeholder="გაგვიზიარე..."

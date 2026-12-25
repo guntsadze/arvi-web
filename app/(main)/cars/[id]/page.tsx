@@ -28,7 +28,7 @@ export default async function CarPage({
 
   return (
     <div className="min-h-screen bg-background text-text-primary py-8">
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="@container max-w-6xl mx-auto px-4">
         <Link
           href="/cars"
           className="inline-flex items-center gap-2 text-accent hover:text-accent mb-6 transition-colors"

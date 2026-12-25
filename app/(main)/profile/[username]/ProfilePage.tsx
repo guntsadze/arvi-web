@@ -1,6 +1,6 @@
 "use client";
 
-import ProfileContentWrapper from "./UserProfileContent";
+import ProfileContent from "./UserProfileContent";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { ProfileMiniHeader } from "@/components/profile/ProfileMiniHeader";
 import { useState } from "react";
@@ -35,12 +35,7 @@ export default function ProfilePage({ user }: { user: any }) {
       />
 
       {/* ── CONTENT ── */}
-      <ProfileContentWrapper
-        user={user}
-        userId={user.id}
-        online={isUserOnline(user.id)}
-        isOwner={isOwner}
-      />
+      <ProfileContent user={user} isOwner={isOwner} />
 
       {/* ── LIGHTBOX — still owner-editable, just reached via the mini header now ── */}
       <ImageLightbox

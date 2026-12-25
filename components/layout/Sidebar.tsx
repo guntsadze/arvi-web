@@ -275,7 +275,7 @@ export function Sidebar() {
             </div>
           </Link>
 
-          <GlobalSearchBar />
+          <GlobalSearchBar onLeave={() => setIsOpen(false)} />
         </div>
       </div>
 

@@ -49,7 +49,7 @@ export default function GroupPage({
 
       <GroupHeader group={group} isOwner={currentUser?.id === group.ownerId} />
 
-      <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+      <div className="max-w-3xl mx-auto px-4 py-12 flex justify-center">
         {canRead ? (
           <GroupPosts group={group} />
         ) : (

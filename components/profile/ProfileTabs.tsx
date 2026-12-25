@@ -28,8 +28,8 @@ export function ProfileTabs({
   });
 
   return (
-    <div className="border border-border bg-surface-1">
-      <div className="flex border-b border-border font-mono text-[11px] tracking-widest">
+    <div className="space-y-2">
+      <div className="flex overflow-hidden rounded-md border border-border bg-surface-1 font-mono text-[11px] tracking-widest">
         <TabButton icon={Activity} label="სიახლეები" {...tab("posts")} />
         <TabButton
           icon={Users}
@@ -44,11 +44,9 @@ export function ProfileTabs({
           {...tab("following")}
         />
       </div>
-      <div className="p-4">
-        {activeTab === "posts" && <UserPosts userId={userId} />}
-        {activeTab === "followers" && <UserFollowers userId={userId} />}
-        {activeTab === "following" && <UserFollowing userId={userId} />}
-      </div>
+      {activeTab === "posts" && <UserPosts userId={userId} />}
+      {activeTab === "followers" && <UserFollowers userId={userId} />}
+      {activeTab === "following" && <UserFollowing userId={userId} />}
     </div>
   );
 }

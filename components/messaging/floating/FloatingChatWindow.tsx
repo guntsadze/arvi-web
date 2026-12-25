@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { Minus, X } from "lucide-react";
+import { fullNameOf, shortNameOf } from "@/lib/personName";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { usePresence } from "@/context/PresenceContext";
 import { useChat } from "@/hooks/messaging/useChat";
@@ -39,7 +40,7 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
             isOnline={isUserOnline(chat.user.id)}
           />
           <h3 className="text-[11px] font-black text-accent uppercase tracking-widest leading-none">
-            {chat.user.firstName} {chat.user.lastName}
+            {fullNameOf(chat.user)}
           </h3>
         </div>
 
@@ -65,7 +66,7 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
 
       <FloatingMessages
         messages={messaging.messages}
-        partnerName={chat.user.firstName}
+        partnerName={shortNameOf(chat.user)}
         isTyping={messaging.isPartnerTyping}
         onLoadOlder={messaging.loadOlder}
       />

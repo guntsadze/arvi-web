@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { CreateGarageModal } from "@/components/profile/CreateGarageModal";
 import type { Car } from "@/types/car.types";
 import type { GarageSummary } from "@/types/user";
+import { GarageNameModal } from "./GarageNameModal";
 import { GarageSwitcher } from "./GarageSwitcher";
 import { GarageView } from "./GarageView";
 
@@ -20,7 +20,8 @@ interface GarageShowroomProps {
   onParkVehicle: (garageId: string) => void;
   onEditCar: (car: Car) => void;
   onSellCar: (car: Car) => void;
-  onGarageCreated: (garage: GarageSummary) => void;
+  /** A garage was made or renamed. */
+  onGarageSaved: (garage: GarageSummary) => void;
 }
 
 /** The top of a profile: pick a garage, see its cars. */
@@ -32,11 +33,11 @@ export function GarageShowroom({
   isOwner,
   onAddCar,
   onParkVehicle,
-  onGarageCreated,
+  onGarageSaved,
   ...carActions
 }: GarageShowroomProps) {
   const [chosenId, setChosenId] = useState<string | null>(null);
-  const [createOpen, setCreateOpen] = useState(false);
+  const [naming, setNaming] = useState<GarageSummary | "new" | null>(null);
 
   // Open on a garage that has something to show.
   const garage =
@@ -47,9 +48,9 @@ export function GarageShowroom({
     (g) => g.id !== garage?.id && g.carCount > 0,
   );
 
-  const handleCreated = (created: GarageSummary) => {
-    onGarageCreated(created);
-    setChosenId(created.id);
+  const handleSaved = (saved: GarageSummary) => {
+    onGarageSaved(saved);
+    setChosenId(saved.id);
   };
 
   return (
@@ -58,7 +59,8 @@ export function GarageShowroom({
         garages={garages}
         selectedId={garage?.id}
         onSelect={setChosenId}
-        onCreate={isOwner ? () => setCreateOpen(true) : undefined}
+        onCreate={isOwner ? () => setNaming("new") : undefined}
+        onRename={isOwner ? setNaming : undefined}
       />
 
       {garage && (
@@ -80,11 +82,13 @@ export function GarageShowroom({
         </div>
       )}
 
-      <CreateGarageModal
-        isOpen={createOpen}
-        onClose={() => setCreateOpen(false)}
-        onCreated={handleCreated}
-      />
+      {naming && (
+        <GarageNameModal
+          garage={naming === "new" ? undefined : naming}
+          onClose={() => setNaming(null)}
+          onSaved={handleSaved}
+        />
+      )}
     </section>
   );
 }

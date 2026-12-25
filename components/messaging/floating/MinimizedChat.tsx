@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { useMessaging } from "@/context/MessagingContext";
 import { usePresence } from "@/context/PresenceContext";
+import { shortNameOf } from "@/lib/personName";
 import { cn } from "@/lib/utils";
 import { useAppDispatch } from "@/store/hooks";
 import { closeChat, toggleMinimize } from "@/store/slices/floatingChatsSlice";
@@ -49,7 +50,7 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
           isOnline={online}
         />
         <span className="flex-1 truncate text-left text-[11px] font-black text-accent uppercase tracking-widest">
-          {chat.user.firstName}
+          {shortNameOf(chat.user)}
         </span>
         {!!unread && (
           <span className="text-[11px] font-black text-accent">{unread}</span>

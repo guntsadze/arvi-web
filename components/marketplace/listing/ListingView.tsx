@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { CarPhotos } from "@/components/cars/CarPhotos";
 import { CarHistory } from "@/components/cars/records/CarHistory";
 import { EditListingPanel } from "@/components/marketplace/EditListingPanel";
 import { InspectionReport } from "@/components/marketplace/inspection/InspectionReport";
@@ -12,7 +13,6 @@ import { selectCurrentUser } from "@/store/slices/userSlice";
 import type { ListingDetails } from "@/types/listing.types";
 import { CarSpecs } from "./CarSpecs";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
-import { ListingPhotos } from "./ListingPhotos";
 import { ListingPriceCard } from "./ListingPriceCard";
 import { useListing } from "./useListing";
 
@@ -67,7 +67,7 @@ export function ListingView(props: ListingViewProps) {
     <div className="@container flex flex-col gap-6">
       {onBack && <PageHeader title={listing.title} onBack={onBack} />}
       <div className="grid items-start gap-6 @2xl:grid-cols-[minmax(0,1fr)_240px] @4xl:grid-cols-[minmax(0,1fr)_300px]">
-        <ListingPhotos listing={listing} />
+        <CarPhotos car={car} alt={listing.title} />
         <div className="space-y-4">
           <ListingPriceCard
             listing={listing}

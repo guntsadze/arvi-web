@@ -1,6 +1,7 @@
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { usePresence } from "@/context/PresenceContext";
+import { fullNameOf } from "@/lib/personName";
 import type { ConversationParticipant } from "@/types/messaging.types";
 
 interface ChatHeaderProps {
@@ -29,7 +30,7 @@ export const ChatHeader = ({ partner, onBack }: ChatHeaderProps) => {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <span className="truncate font-medium text-text-primary">
-                {user.firstName} {user.lastName}
+                {fullNameOf(user)}
               </span>
               {user.isVerified && (
                 <ShieldCheck className="w-4 h-4 shrink-0 text-accent" />

@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useOpenItem } from "@/hooks/useOpenItem";
+import { useUnlistedItem } from "@/hooks/useUnlistedItem";
+import { marketplaceService } from "@/services/marketplace.service";
 import type { ListingDetails, ListingSummary } from "@/types/listing.types";
 import { ListingTile } from "./ListingTile";
 import { OpenListing } from "./OpenListing";
-import { useUnlistedListing } from "./useUnlistedListing";
 
 interface ListingGridProps {
   listings: ListingSummary[];
@@ -14,11 +15,15 @@ interface ListingGridProps {
 export function ListingGrid({ listings, loading }: ListingGridProps) {
   const { openId, open, close } = useOpenItem("listing");
   const isUnlisted = !loading && !listings.some(({ id }) => id === openId);
-  const unlisted = useUnlistedListing(isUnlisted ? openId : null);
+  const unlisted = useUnlistedItem<ListingSummary>(
+    isUnlisted ? openId : null,
+    (id) => marketplaceService.getListingById(id),
+    "განცხადება ვერ ჩაიტვირთა",
+  );
   // First while it is open; once closed, only what was searched for remains.
   const shown =
-    unlisted.listing?.id === openId && unlisted.listing
-      ? [unlisted.listing, ...listings.filter(({ id }) => id !== openId)]
+    unlisted.item?.id === openId && unlisted.item
+      ? [unlisted.item, ...listings.filter(({ id }) => id !== openId)]
       : listings;
   const grid = useRef<HTMLDivElement>(null);
   const lastOpenId = useRef(openId);

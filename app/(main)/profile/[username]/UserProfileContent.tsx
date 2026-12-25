@@ -1,121 +1,26 @@
-"use client";
-
-import { useState } from "react";
-import { GarageShowroom } from "@/components/profile/garage/GarageShowroom";
+import { UserGarages } from "@/components/profile/garage/UserGarages";
 import { ProfileTabs } from "@/components/profile/ProfileTabs";
-import { ParkVehicleModal } from "@/components/profile/ParkVehicleModal";
-import { SellCarModal } from "@/components/marketplace/sell/SellCarModal";
-import { CarForm } from "@/components/cars/carForm/CarForm";
-import { EditCarForm } from "@/components/cars/carForm/EditCarForm";
-import { useGaragedCars } from "@/hooks/useGaragedCars";
-import type { GarageSummary } from "@/types/user";
-import type { Car } from "@/types/car.types";
+import type { User } from "@/types/user";
 
-interface Props {
-  user: any;
-  userId: string;
-  online: boolean;
+interface ProfileContentProps {
+  user: User;
   isOwner: boolean;
 }
 
 /** A profile page: the garages first, then posts and followers in tabs. */
-export default function ProfileContentWrapper({
-  user,
-  userId,
-  isOwner,
-}: Props) {
-  const [garages, setGarages] = useState<GarageSummary[]>(user.garages ?? []);
-  const [addingCarToGarage, setAddingCarToGarage] = useState<string | null>(
-    null,
-  );
-  const [parkingIntoGarage, setParkingIntoGarage] = useState<string | null>(
-    null,
-  );
-  const [editingCar, setEditingCar] = useState<Car | null>(null);
-  const [sellingCar, setSellingCar] = useState<Car | null>(null);
-
-  const {
-    carsByGarage,
-    loadFailed,
-    refresh: refreshCars,
-  } = useGaragedCars(userId);
-
-  const handleGarageCreated = (garage: GarageSummary) => {
-    setGarages((prev) => [...prev, garage]);
-  };
-
-  const allCars = Object.values(carsByGarage ?? {}).flat();
-  const parkingIntoGarageName = garages.find(
-    (g) => g.id === parkingIntoGarage,
-  )?.name;
-
-  // The profile's own count goes stale when a car is added or moved here.
-  const displayGarages = garages.map((g) => ({
-    ...g,
-    carCount: carsByGarage ? (carsByGarage[g.id]?.length ?? 0) : g.carCount,
-  }));
-
+export default function ProfileContent({ user, isOwner }: ProfileContentProps) {
   return (
-    <div className="min-h-screen bg-background relative selection:bg-accent/30">
-      <div className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 py-10 md:px-10">
-        <GarageShowroom
-          garages={displayGarages}
-          carsByGarage={carsByGarage}
-          loadFailed={loadFailed}
-          onRetry={refreshCars}
-          isOwner={isOwner}
-          onAddCar={setAddingCarToGarage}
-          onParkVehicle={setParkingIntoGarage}
-          onEditCar={setEditingCar}
-          onSellCar={setSellingCar}
-          onGarageCreated={handleGarageCreated}
-        />
-
-        <ProfileTabs
-          userId={userId}
-          followersCount={user.followersCount}
-          followingCount={user.followingCount}
-        />
-      </div>
-
-      {addingCarToGarage && (
-        <CarForm
-          garageId={addingCarToGarage}
-          onClose={() => setAddingCarToGarage(null)}
-          onSaved={() => {
-            refreshCars();
-            setAddingCarToGarage(null);
-          }}
-        />
-      )}
-
-      {parkingIntoGarage && (
-        <ParkVehicleModal
-          isOpen
-          onClose={() => setParkingIntoGarage(null)}
-          targetGarageId={parkingIntoGarage}
-          targetGarageName={parkingIntoGarageName ?? ""}
-          cars={allCars}
-          garages={garages}
-          onParked={() => refreshCars()}
-        />
-      )}
-
-      {editingCar && (
-        <EditCarForm
-          key={editingCar.id}
-          carId={String(editingCar.id)}
-          onClose={() => setEditingCar(null)}
-          onSaved={() => {
-            refreshCars();
-            setEditingCar(null);
-          }}
-        />
-      )}
-
-      {sellingCar && (
-        <SellCarModal car={sellingCar} onClose={() => setSellingCar(null)} />
-      )}
+    <div className="mx-auto max-w-3xl space-y-10 px-4 py-10">
+      <UserGarages
+        userId={user.id}
+        initialGarages={user.garages ?? []}
+        isOwner={isOwner}
+      />
+      <ProfileTabs
+        userId={user.id}
+        followersCount={user.followersCount}
+        followingCount={user.followingCount}
+      />
     </div>
   );
 }

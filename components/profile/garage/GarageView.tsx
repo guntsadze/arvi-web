@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Car } from "@/types/car.types";
 import { AddCarTiles } from "./AddCarTiles";
+import { AddRecordButtons } from "./AddRecordButtons";
 import { coverOf } from "./CarPhoto";
 import { CarStage } from "./CarStage";
 import { CarStrip } from "./CarStrip";
@@ -51,6 +52,7 @@ export function GarageView({
         onEdit={onEditCar}
         onSell={onSellCar}
       />
+      {isOwner && <AddRecordButtons car={onStage} />}
       {(cars.length > 1 || isOwner) && (
         <CarStrip
           cars={cars}

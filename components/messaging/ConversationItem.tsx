@@ -1,3 +1,4 @@
+import { fullNameOf } from "@/lib/personName";
 import { Conversation } from "@/types/messaging.types";
 import { ShieldCheck } from "lucide-react";
 import { UserAvatarItem } from "../ui/UserAvatarItem";
@@ -37,7 +38,7 @@ export const ConversationItem = ({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="font-medium text-text-primary truncate">
-              {user.firstName} {user.lastName}
+              {fullNameOf(user)}
             </span>
             {user.isVerified && (
               <ShieldCheck className="w-4 h-4 text-accent flex-shrink-0" />
