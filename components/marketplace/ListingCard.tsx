@@ -109,7 +109,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
           )}
 
           {/* 2. Technical Grid: VIN, Plate, Mileage */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 empty:hidden">
             {car?.vin && (
               <div className="bg-surface-1/40 border border-border p-2 group/info">
                 <div className="flex items-center gap-2 text-text-secondary mb-1">
@@ -165,7 +165,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
           )}
 
           {/* 4. Modifications & Services */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 empty:hidden">
             {/* Mods */}
             {car?.modifications?.length > 0 && (
               <div className="space-y-2">
@@ -187,7 +187,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
             {/* Service Records */}
             {car?.maintenanceRecords?.length > 0 && (
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-info/70 uppercase text-[11px] font-black tracking-widest">
+                <div className="flex items-center gap-2 text-info uppercase text-[11px] font-black tracking-widest">
                   <Wrench size={12} /> სერვისის ისტორია
                 </div>
                 <div className="flex flex-wrap gap-1.5">
