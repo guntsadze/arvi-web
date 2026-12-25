@@ -20,7 +20,7 @@ export function UserPosts({ userId }: Props) {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-2">
       {activities.map((activity: any) => (
         <FeedItem key={activity.id} activity={activity} refresh={refresh} />
       ))}

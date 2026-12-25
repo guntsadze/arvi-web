@@ -19,7 +19,7 @@ export function GroupPosts({ group }: { group: Group }) {
   );
 
   return (
-    <div className="w-full lg:w-[60%] space-y-10">
+    <div className="w-full lg:w-[60%] flex flex-col gap-2">
       <UnifiedPostForm
         storageFolder="group-posts"
         placeholder="გაგვიზიარე..."
@@ -29,7 +29,7 @@ export function GroupPosts({ group }: { group: Group }) {
         onSuccess={() => refresh()}
       />
 
-      <div className="space-y-8">
+      <div className="flex flex-col gap-2">
         {[...posts]
           .sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
           .map((post) => (

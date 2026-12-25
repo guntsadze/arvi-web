@@ -59,7 +59,7 @@ export function PostCard({ activity, post, refresh }: PostCardProps) {
         onSave={edit.handleSave}
       />
 
-      <div className="relative mb-6 group/card">
+      <div className="relative group/card">
         <Card className="overflow-hidden">
           {/* დეკორატიული ხაზები */}
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/30 to-transparent" />

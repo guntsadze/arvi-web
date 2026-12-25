@@ -23,7 +23,7 @@ export function AvatarChangedCard({
   const newAvatarUrl = activity.metadata?.newUrl ?? activity.user.avatar?.url;
 
   return (
-    <div className="relative mb-8 group/card">
+    <div className="relative group/card">
       <div className="bg-surface-1 border border-border hover:border-border transition-colors duration-300 overflow-hidden">
         {/* Top accent */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-50 z-10" />

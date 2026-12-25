@@ -64,7 +64,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
   const photos = listing?.car?.photos || car?.photos || post?.media || [];
 
   return (
-    <div className="relative mb-12 group/card">
+    <div className="relative group/card">
       <Card className="overflow-hidden shadow-2xl">
         {/* Neon Accent Line */}
         <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent z-10" />

@@ -98,7 +98,7 @@ export function UnifiedPostForm({
   const { ref, ...rest } = register("content");
 
   return (
-    <div className="w-full mb-6 relative">
+    <div className="w-full relative">
       {items.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-2">
           {items.map((item) => (

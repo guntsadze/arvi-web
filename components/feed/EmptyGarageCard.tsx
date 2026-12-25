@@ -36,7 +36,7 @@ export function EmptyGarageCard() {
   return (
     <Link
       href="/onboarding/garage"
-      className="group mb-12 flex items-center gap-4 rounded-xl border border-border bg-surface-1 p-5 transition-colors hover:border-accent/50"
+      className="group flex items-center gap-4 rounded-xl border border-border bg-surface-1 p-5 transition-colors hover:border-accent/50"
     >
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-accent/10 text-accent">
         <Car size={22} />

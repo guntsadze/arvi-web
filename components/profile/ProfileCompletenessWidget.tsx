@@ -144,7 +144,7 @@ export function ProfileCompletenessWidget({
     <div
       className={cn(
         "glass-card relative overflow-hidden",
-        isCompact ? "p-4" : "p-5 mb-8",
+        isCompact ? "p-4" : "p-5",
         className,
       )}
     >

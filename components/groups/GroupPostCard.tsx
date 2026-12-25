@@ -44,10 +44,10 @@ export function GroupPostCard({ post, refresh, myRole }: GroupPostCardProps) {
       />
 
       <div
-        className={`relative mb-8 group/card transition-all ${actions.isPinned ? "ring-1 ring-accent/50" : ""}`}
+        className={`relative group/card transition-all ${actions.isPinned ? "ring-1 ring-accent/50" : ""}`}
       >
         {actions.isPinned && (
-          <div className="absolute -top-3 left-4 z-20 bg-accent px-2 py-0.5 flex items-center gap-1">
+          <div className="absolute -top-2 left-4 z-20 bg-accent px-2 py-0.5 flex items-center gap-1">
             <Pin size={10} className="text-text-primary fill-text-primary" />
             <span className="font-mono text-[11px] text-text-primary font-bold uppercase tracking-widest">
               Pinned_Entry

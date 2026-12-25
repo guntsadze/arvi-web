@@ -29,7 +29,7 @@ export function FollowCard({ activity, refresh }: FollowCardProps) {
   if (!follower || !following) return null;
 
   return (
-    <div className="relative mb-8 group/card">
+    <div className="relative group/card">
       <Card className="overflow-hidden">
         {/* Top accent */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-50 z-10" />
