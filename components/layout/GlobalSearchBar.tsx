@@ -253,7 +253,7 @@ export function GlobalSearchBar() {
                   {results.groups.map((group) => (
                     <Link
                       key={group.id}
-                      href={`/groups/${group.id}`}
+                      href={`/groups/${group.slug}`}
                       onClick={() => setIsOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
                     >
@@ -285,7 +285,7 @@ export function GlobalSearchBar() {
                   {results.events.map((event) => (
                     <Link
                       key={event.id}
-                      href={`/events/${event.id}`}
+                      href="/events"
                       onClick={() => setIsOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
                     >
@@ -319,7 +319,7 @@ export function GlobalSearchBar() {
                   {results.listings.map((listing) => (
                     <Link
                       key={listing.id}
-                      href={`/marketplace/${listing.id}`}
+                      href={`/listings/${listing.id}`}
                       onClick={() => setIsOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
                     >

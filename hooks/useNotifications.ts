@@ -127,8 +127,7 @@ export const useNotifications = () => {
           router.push(`/profile/${notification.sender.username}`);
         break;
       case "EVENT":
-        if (notification.eventId)
-          router.push(`/events/${notification.eventId}`);
+        router.push("/events");
         break;
       case "LISTING":
         if (notification.listingId)
