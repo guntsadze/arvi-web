@@ -86,3 +86,9 @@ export const MAINTENANCE_TYPES = [
   { value: "DETAILING", label: "დეტეილინგი" },
   { value: "OTHER", label: "სხვა" },
 ] as const;
+
+/** The Georgian name of a saved value, or the value itself if it is unknown. */
+export const labelOf = (
+  options: readonly { value: string; label: string }[],
+  value?: string | null,
+) => options.find((option) => option.value === value)?.label ?? value;

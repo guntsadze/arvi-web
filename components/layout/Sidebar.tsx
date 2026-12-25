@@ -15,9 +15,7 @@ import {
   TrendingUp,
   User as UserIcon,
   Bell,
-  MapPin,
   Tag,
-  Car,
 } from "lucide-react";
 import { useUsers } from "@/hooks/useUsers";
 import { useCars } from "@/hooks/useCars";
@@ -34,65 +32,14 @@ import { CarAvatarItem } from "../ui/CarAvatarItem";
 import { groupsService } from "@/services/groups.service";
 import { GroupAvatarItem } from "../ui/GroupAvatarItem";
 import { marketplaceService } from "@/services/marketplace.service";
+import { SidebarListings } from "@/components/marketplace/sidebar/SidebarListings";
+import type { ListingSummary } from "@/types/listing.types";
 import { usePresence } from "@/context/PresenceContext";
 import Image from "next/image";
 import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 
 const cn = (...classes: (string | boolean | undefined)[]) =>
   classes.filter(Boolean).join(" ");
-
-// ────────────────────────────────────────────────────────────────
-// MINI LISTING CARD
-// ────────────────────────────────────────────────────────────────
-const MiniListingCard = ({ listing }: { listing: any }) => {
-  const car = listing.car;
-  const photo = car?.photos?.[0]?.url;
-
-  return (
-    <Link href={`/listings/${listing.id}`}>
-      <div className="group flex items-center gap-3 px-3 py-2.5 border-l-2 border-transparent hover:border-accent hover:bg-surface-1-hover/30 transition-all cursor-pointer">
-        {/* Thumbnail - დავამატეთ relative, h-10 და aspect-square */}
-        <div className="relative w-10 h-10 aspect-square shrink-0 bg-surface-1 border border-border overflow-hidden group-hover:border-border transition-colors">
-          {photo ? (
-            <Image
-              src={photo}
-              alt={car?.model || "Car image"}
-              fill
-              sizes="40px"
-              className="object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <Car size={16} className="text-text-secondary" />
-            </div>
-          )}
-        </div>
-
-        {/* Info */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between gap-1">
-            <p className="text-[11px] font-mono font-bold text-text-secondary truncate uppercase tracking-wide group-hover:text-accent transition-colors">
-              {car?.year} {car?.make} {car?.model}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 mt-0.5">
-            <span className="text-[11px] font-mono font-black text-accent">
-              {listing.price > 0
-                ? `${listing.price.toLocaleString()} ${listing.currency}`
-                : "Call"}
-            </span>
-            {listing.location && (
-              <span className="flex items-center gap-0.5 text-[11px] font-mono text-text-secondary truncate">
-                <MapPin size={8} />
-                {listing.location}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-    </Link>
-  );
-};
 
 // ────────────────────────────────────────────────────────────────
 // MINI GROUP ROW (extracted for reuse)
@@ -135,12 +82,14 @@ const BottomPanel = ({
   listings,
   listingsLoading,
   pathname,
+  onLeave,
 }: {
   myGroups: any[];
   groupsLoading: boolean;
-  listings: any[];
+  listings: ListingSummary[];
   listingsLoading: boolean;
   pathname: string;
+  onLeave: () => void;
 }) => {
   const [tab, setTab] = useState<"nodes" | "market">("nodes");
 
@@ -221,53 +170,11 @@ const BottomPanel = ({
         )}
 
         {tab === "market" && (
-          <>
-            <div className="px-4 py-2 flex items-center justify-between sticky top-0 bg-surface-1 z-10 border-b border-border/40">
-              <span className="text-[11px] font-mono text-text-secondary uppercase tracking-[0.3em]">
-                ბოლოს დამატებული
-              </span>
-              {/* <Link
-                href="/marketplace"
-                className="text-[11px] font-mono text-accent hover:text-accent transition-colors"
-              >
-                View All →
-              </Link> */}
-              <Link
-                href="/marketplace"
-                className="group/link flex items-center gap-1 text-[11px] font-mono font-bold text-text-secondary hover:text-accent transition-colors uppercase tracking-tighter"
-              >
-                <div className="w-3 h-3 border border-border flex items-center justify-center group-hover/link:border-accent group-hover/link:bg-accent group-hover/link:text-text-primary transition-all">
-                  <ChevronRight size={10} />
-                </div>
-              </Link>
-            </div>
-
-            {listingsLoading ? (
-              <div className="animate-pulse space-y-3 p-4">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex gap-3">
-                    <div className="w-10 h-10 bg-surface-2 shrink-0" />
-                    <div className="flex-1 space-y-1.5">
-                      <div className="h-3 bg-surface-2 rounded w-3/4" />
-                      <div className="h-2.5 bg-surface-2 rounded w-1/2" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : listings.length > 0 ? (
-              <div className="py-1">
-                {listings.map((listing) => (
-                  <MiniListingCard key={listing.id} listing={listing} />
-                ))}
-              </div>
-            ) : (
-              <div className="p-4 m-3 border border-dashed border-border text-center">
-                <p className="text-[11px] font-mono text-text-secondary uppercase">
-                  // No_Active_Listings
-                </p>
-              </div>
-            )}
-          </>
+          <SidebarListings
+            listings={listings}
+            loading={listingsLoading}
+            onLeave={onLeave}
+          />
         )}
       </div>
     </div>
@@ -313,7 +220,7 @@ export function Sidebar() {
   const [groupsLoading, setGroupsLoading] = useState(true);
 
   // Listings data
-  const [listings, setListings] = useState<any[]>([]);
+  const [listings, setListings] = useState<ListingSummary[]>([]);
   const [listingsLoading, setListingsLoading] = useState(true);
 
   useEffect(() => {
@@ -353,7 +260,9 @@ export function Sidebar() {
     }
   };
 
-  const SidebarContent = () => (
+  // Plain markup, not a component made here: that would be a new one after
+  // every change, and an unfolded listing would close by itself.
+  const sidebarContent = (
     <>
       {/* ── TOP: Logo + Nav + Search ── */}
       <div className="p-6 pb-4 shrink-0">
@@ -409,6 +318,7 @@ export function Sidebar() {
         listings={listings}
         listingsLoading={listingsLoading}
         pathname={pathname}
+        onLeave={() => setIsOpen(false)}
       />
 
       {/* ── MIDDLE: Featured carousel ── */}
@@ -629,13 +539,13 @@ export function Sidebar() {
           </button>
         </div>
         <div className="pt-4 flex-1 flex flex-col overflow-hidden">
-          <SidebarContent />
+          {sidebarContent}
         </div>
       </aside>
 
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-84 shrink-0 bg-surface-1 sticky top-0 h-screen">
-        <SidebarContent />
+        {sidebarContent}
       </aside>
     </>
   );
