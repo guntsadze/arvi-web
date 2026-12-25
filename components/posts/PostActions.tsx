@@ -1,56 +1,67 @@
-import { Heart, MessageCircle, Share2, Bookmark } from "lucide-react";
+import { Bookmark, Heart, MessageCircle } from "lucide-react";
+import { requireLogin } from "@/lib/requireLogin";
+import { cn } from "@/lib/utils";
+import { useAppSelector } from "@/store/hooks";
+import { selectCurrentUser } from "@/store/slices/userSlice";
 
 interface PostActionsProps {
   likesCount: number;
   isLiked: boolean;
-  isSaved: boolean;
-  commentsCount: number;
   onLike: () => void;
+  commentsCount: number;
   onToggleComments: () => void;
-  onSave: () => void;
+  isSaved?: boolean;
+  /** Without it the post cannot be saved. */
+  onSave?: () => void;
 }
 
-export function PostActions({
-  likesCount,
-  isLiked,
-  isSaved,
-  commentsCount,
-  onLike,
-  onToggleComments,
-  onSave,
-}: PostActionsProps) {
+const action =
+  "flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-md px-2 text-sm text-text-secondary transition-colors hover:bg-surface-1-hover hover:text-text-primary";
+
+/** Small icons under a post. A count shows once there is something to count. */
+export function PostActions(props: PostActionsProps) {
+  const { likesCount, isLiked, onLike } = props;
+  const { commentsCount, onToggleComments, isSaved = false, onSave } = props;
+  const viewer = useAppSelector(selectCurrentUser);
+
   return (
-    <div className="grid grid-cols-4 border-t border-border bg-surface-2">
+    <div className="flex items-center gap-1 px-2 py-1.5">
       <button
-        onClick={onLike}
-        className={`flex items-center justify-center gap-2 py-3 text-xs font-mono uppercase transition-colors hover:bg-surface-1-hover ${
-          isLiked ? "text-error" : "text-text-secondary"
-        }`}
+        type="button"
+        onClick={viewer ? onLike : requireLogin}
+        aria-label="მოწონება"
+        aria-pressed={isLiked}
+        className={action}
       >
-        <Heart size={16} className={isLiked ? "fill-current" : ""} />
-        <span>{likesCount}</span>
+        <Heart
+          size={18}
+          className={cn(isLiked && "fill-highlight text-highlight")}
+        />
+        {likesCount > 0 && likesCount}
       </button>
-
       <button
+        type="button"
         onClick={onToggleComments}
-        className="flex items-center justify-center gap-2 py-3 text-xs font-mono uppercase text-text-secondary hover:text-accent hover:bg-surface-1-hover border-l border-border"
+        aria-label="კომენტარები"
+        className={action}
       >
-        <MessageCircle size={16} />
-        <span>{commentsCount}</span>
+        <MessageCircle size={18} />
+        {commentsCount > 0 && commentsCount}
       </button>
-
-      <button className="flex items-center justify-center gap-2 py-3 text-xs font-mono uppercase text-text-secondary hover:text-info hover:bg-surface-1-hover border-l border-border">
-        <Share2 size={16} />
-      </button>
-
-      <button
-        onClick={onSave}
-        className={`flex items-center justify-center gap-2 py-3 border-l border-border hover:bg-surface-1-hover transition-colors ${
-          isSaved ? "text-accent" : "text-text-primary"
-        }`}
-      >
-        <Bookmark size={16} className={isSaved ? "fill-current" : ""} />
-      </button>
+      {onSave && (
+        <button
+          type="button"
+          onClick={viewer ? onSave : requireLogin}
+          aria-label="შენახვა"
+          aria-pressed={isSaved}
+          className={cn(action, "ml-auto")}
+        >
+          <Bookmark
+            size={18}
+            className={cn(isSaved && "fill-highlight text-highlight")}
+          />
+        </button>
+      )}
     </div>
   );
 }

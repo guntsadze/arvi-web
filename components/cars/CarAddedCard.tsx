@@ -1,137 +1,101 @@
 "use client";
 
-import { MediaSlider } from "../ui/MediaSlider";
-import { ActivityHeader, ActivityVariant } from "../shared/ActivityHeader";
-import { ActivityMenu } from "../shared/ActivityMenu";
-import { ActivityActions } from "../shared/ActivityActions";
+import type { MouseEvent } from "react";
+import Link from "next/link";
+import { formatDistanceToNowStrict } from "date-fns";
+import { ka } from "date-fns/locale";
+import { Heart } from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { UserPhoto } from "@/components/user/UserPhoto";
+import {
+  FUEL_TYPES,
+  labelOf,
+  TRANSMISSION_TYPES,
+} from "@/constants/carOptions";
+import { useLikeAction } from "@/hooks/useLikeAction";
+import { useOpenItem } from "@/hooks/useOpenItem";
+import { fullNameOf } from "@/lib/personName";
+import { requireLogin } from "@/lib/requireLogin";
+import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
-import { usePresence } from "@/context/PresenceContext";
-import { Gauge, Fuel, Settings2, Palette } from "lucide-react";
-import { useLikeAction } from "@/hooks/useLikeAction";
+import type { PostUser } from "@/types/post.types";
+import { CarPhotoStrip, type FeedCar } from "./CarPhotoStrip";
 
-interface CarCardProps {
-  activity: any;
-  refresh: () => void;
+export interface CarActivity {
+  type: string;
+  createdAt: string;
+  user: PostUser;
+  car: FeedCar;
 }
 
-export function CarAddedCard({ activity, refresh }: CarCardProps) {
-  const currentUser = useAppSelector(selectCurrentUser);
-  const { isUserOnline } = usePresence();
-  const online = isUserOnline(activity.user.id);
-  const isOwner = currentUser?.id === activity.user.id;
-
-  console.log("🚀 ~ CarAddedCard ~ activity:", activity);
+/** A new or changed car in the feed. The card opens it in the side panel. */
+export function CarAddedCard({ activity }: { activity: CarActivity }) {
+  const { car, user, type, createdAt } = activity;
+  const viewer = useAppSelector(selectCurrentUser);
+  const { open } = useOpenItem("car");
   const { isLiked, likesCount, handleLike } = useLikeAction({
-    id: activity.car.id,
+    id: car.id,
     type: "cars",
-    initialIsLiked: activity.car.isLiked,
-    initialCount: activity.car.likesCount,
+    initialIsLiked: !!car.likes?.length,
+    initialCount: car.likesCount,
   });
-  const variant = activity.type.toLowerCase() as ActivityVariant;
-  console.log("🚀 ~ CarAddedCard ~ variant:", variant);
+  const facts = [
+    car.year,
+    car.mileage != null && `${car.mileage.toLocaleString()} კმ`,
+    labelOf(TRANSMISSION_TYPES, car.transmission),
+    labelOf(FUEL_TYPES, car.fuelType),
+    formatDistanceToNowStrict(new Date(createdAt), { locale: ka }),
+  ];
 
-  const car = activity.car;
-  if (!car) return null;
-
-  const specs = [
-    { icon: <Palette size={10} />, value: car.color },
-    { icon: <Fuel size={10} />, value: car.fuelType },
-    { icon: <Settings2 size={10} />, value: car.transmission },
-    {
-      icon: <Gauge size={10} />,
-      value: car.horsepower ? `${car.horsepower} HP` : null,
-      highlight: true,
-    },
-  ].filter((s) => s.value);
+  // Still a link: it can be copied or opened in a new tab.
+  const handleOpen = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    open(car.id);
+  };
 
   return (
-    <div className="relative group/card">
-      <div className="bg-surface-1 border border-border hover:border-border transition-colors duration-300 overflow-hidden">
-        {/* Top accent */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-50 z-10" />
-        {/* Bottom accent */}
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-50 z-10" />
-
-        {/* Header */}
-        <ActivityHeader
-          user={activity.user}
-          createdAt={activity.createdAt}
-          variant={variant}
-          online={online}
-          menu={
-            <ActivityMenu
-              isOwner={isOwner}
-              onDelete={() => {
-                // TODO: handleDelete
-              }}
-            />
-          }
-        />
-
-        {/* Photos */}
-        {car.photos?.length > 0 && (
-          <MediaSlider media={car.photos} aspectRatio="aspect-[7/3]" />
-        )}
-
-        {/* Car Info */}
-        <div className="p-4 space-y-3 bg-surface-1">
-          {/* Title row */}
-          <div className="flex items-end justify-between gap-3">
-            <div className="flex items-end gap-3 flex-wrap">
-              <h3 className="text-accent font-mono font-bold text-lg leading-none">
-                {car.year} {car.make} {car.model}
-              </h3>
-              {car.nickname && (
-                <span className="text-text-secondary text-xs font-mono pb-0.5">
-                  "{car.nickname}"
-                </span>
-              )}
-            </div>
-
-            {/* isProject badge */}
-            {car.isProject && (
-              <span className="shrink-0 px-2 py-0.5 border border-accent/50 bg-accent/10 text-accent text-[11px] font-mono uppercase tracking-widest">
-                Project Car
-              </span>
-            )}
-          </div>
-
-          {/* Specs */}
-          {specs.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {specs.map((spec, i) => (
-                <span
-                  key={i}
-                  className={`flex items-center gap-1 px-2 py-0.5 border text-[11px] font-mono uppercase tracking-wider ${
-                    spec.highlight
-                      ? "bg-accent/20 border-accent/50 text-accent"
-                      : "bg-surface-2 border-border text-text-secondary"
-                  }`}
-                >
-                  {spec.icon}
-                  {spec.value}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Description */}
-          {car.description && (
-            <p className="text-text-secondary text-sm font-mono leading-relaxed border-l-2 border-border pl-3">
-              {car.description}
-            </p>
-          )}
+    <Card hoverable className="relative space-y-3 p-4">
+      <div className="flex items-center gap-3">
+        <UserPhoto avatar={user.avatar} size="base" isSquare />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm break-words text-text-secondary">
+            <Link
+              href={`/profile/${user.username}`}
+              className="relative z-10 font-semibold text-text-primary hover:underline"
+            >
+              {fullNameOf(user)}
+            </Link>{" "}
+            {type === "CAR_UPDATED" ? "განაახლა" : "დაამატა"}{" "}
+            {/* The link's ::after covers the card, so a click anywhere opens it. */}
+            <Link
+              href={`/cars/${car.id}`}
+              onClick={handleOpen}
+              className="font-semibold text-text-primary after:absolute after:inset-0"
+            >
+              {car.make} {car.model}
+            </Link>
+          </p>
+          <p className="text-xs text-text-secondary">
+            {facts.filter(Boolean).join(" · ")}
+          </p>
         </div>
-
-        {/* Actions — PostCard-ის იდენტური სტრუქტურა */}
-        <ActivityActions
-          variant="car"
-          likesCount={likesCount}
-          isLiked={isLiked || car.likes?.length > 0}
-          onLike={handleLike}
-        />
+        <button
+          type="button"
+          onClick={() => (viewer ? handleLike() : requireLogin())}
+          aria-label="მოწონება"
+          aria-pressed={isLiked}
+          className="relative z-10 flex h-9 shrink-0 items-center gap-1.5 px-1 text-sm text-text-secondary transition-colors hover:text-text-primary"
+        >
+          <Heart
+            size={18}
+            className={cn(isLiked && "fill-highlight text-highlight")}
+          />
+          {likesCount > 0 && likesCount}
+        </button>
       </div>
-    </div>
+      <CarPhotoStrip car={car} />
+    </Card>
   );
 }

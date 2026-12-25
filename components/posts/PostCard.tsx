@@ -12,7 +12,7 @@ import { usePostEdit } from "@/hooks/usePostEdit";
 import { Post } from "@/types/post.types";
 import { ActivityHeader, ActivityVariant } from "../shared/ActivityHeader";
 import { ActivityMenu } from "../shared/ActivityMenu";
-import { ActivityActions } from "../shared/ActivityActions";
+import { PostActions } from "./PostActions";
 import { useLikeAction } from "@/hooks/useLikeAction";
 import { CommentTree } from "../comments/CommentTree";
 import { Card } from "../ui/Card";
@@ -88,8 +88,7 @@ export function PostCard({ activity, post, refresh }: PostCardProps) {
             </div>
           )}
 
-          <ActivityActions
-            variant="post"
+          <PostActions
             likesCount={likesCount}
             isLiked={isLiked}
             commentsCount={content.commentsCount}
@@ -101,17 +100,14 @@ export function PostCard({ activity, post, refresh }: PostCardProps) {
 
           {/* კომენტარების სექცია - იხსნება მხოლოდ toggle-ზე */}
           {actions.showComments && (
-            <div className="border-t border-border/50 bg-surface-2/30 pb-4">
-              <CommentForm
-                onSubmit={(data) => actions.handleAddComment(data)}
-                placeholder="დაწერე კომენტარი..."
-                autoFocus={true}
-              />
-
-              {actions.comments && actions.comments.length > 0 && (
-                <div className="px-4 mt-2">
-                  <CommentTree comments={actions.comments} actions={actions} />
-                </div>
+            <div className="space-y-5 border-t border-border p-4">
+              <CommentForm onSubmit={actions.handleAddComment} autoFocus />
+              {actions.comments.length > 0 && (
+                <CommentTree
+                  comments={actions.comments}
+                  actions={actions}
+                  postAuthorId={content.user.id}
+                />
               )}
             </div>
           )}

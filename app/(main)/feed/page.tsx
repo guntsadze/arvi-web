@@ -8,6 +8,7 @@ import { Loader2 } from "lucide-react";
 import { postsService } from "@/services/posts/posts.service";
 import { UnifiedPostForm } from "@/components/shared/forms/UnifiedPostForm";
 import { activityService } from "@/services/activity.service";
+import { OpenCarPanel } from "@/components/cars/OpenCarPanel";
 import { FeedItem } from "@/components/feed/FeedItem";
 import { EmptyGarageCard } from "@/components/feed/EmptyGarageCard";
 import { ProfileCompletenessWidget } from "@/components/profile/ProfileCompletenessWidget";
@@ -57,6 +58,8 @@ export default function FeedPage() {
         {activities.map((activity: any) => (
           <FeedItem key={activity.id} activity={activity} refresh={refresh} />
         ))}
+
+        <OpenCarPanel />
 
         {loading && (
           <div className="flex flex-col items-center justify-center py-12 gap-4 border-t border-border border-dashed">

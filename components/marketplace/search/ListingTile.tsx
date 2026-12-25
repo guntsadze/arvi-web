@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Gauge, MapPin, Tag, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { formatPrice } from "@/components/marketplace/listing/formatPrice";
 import type { ListingSummary } from "@/types/listing.types";
 
 interface ListingTileProps {
@@ -53,7 +54,7 @@ export function ListingTile({ listing, isOpen, onToggle }: ListingTileProps) {
           {listing.title}
         </h3>
         <p className="mt-auto text-xl font-bold text-accent">
-          {listing.price.toLocaleString()} {listing.currency}
+          {formatPrice(listing)}
         </p>
         <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-text-secondary">
           <Fact icon={MapPin} text={listing.location} />

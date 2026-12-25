@@ -5,12 +5,9 @@
 export const oversizedFiles = [
   "app/\\(main\\)/settings/\\[username\\]/SettingsPage.tsx",
   "components/auth/AuthCard.tsx",
-  "components/comments/CommentBubble.tsx",
-  "components/comments/CommentForm.tsx",
   "components/layout/GlobalSearchBar.tsx",
   "components/layout/Sidebar.tsx",
   "components/marketplace/EditListingPanel.tsx",
-  "components/marketplace/ListingCard.tsx",
   "components/posts/EditPostModal.tsx",
   "components/profile/ParkVehicleModal.tsx",
   "components/profile/ProfileCarCard.tsx",

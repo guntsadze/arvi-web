@@ -21,10 +21,10 @@ export function FeedItem({
       return <PostCard activity={activity} refresh={refresh} />;
 
     case "CAR_ADDED":
-      return <CarAddedCard activity={activity} refresh={refresh} />;
+      return <CarAddedCard activity={activity} />;
 
     case "CAR_UPDATED":
-      return <CarAddedCard activity={activity} refresh={refresh} />;
+      return <CarAddedCard activity={activity} />;
 
     case "AVATAR_CHANGED":
       return <AvatarChangedCard activity={activity} refresh={refresh} />;
@@ -33,10 +33,10 @@ export function FeedItem({
       return <CoverChangedCard activity={activity} refresh={refresh} />;
 
     case "LISTING_CREATED":
-      return <ListingCard activity={activity} refresh={refresh} />;
+      return <ListingCard activity={activity} />;
 
     case "LISTING_UPDATED":
-      return <ListingCard activity={activity} refresh={refresh} />;
+      return <ListingCard activity={activity} />;
 
     case "MODIFICATION_ADDED":
       return (
@@ -63,7 +63,7 @@ export function FeedItem({
       );
 
     case "FOLLOW":
-      return <FollowCard activity={activity} refresh={refresh} />;
+      return <FollowCard activity={activity} />;
 
     default:
       return null;

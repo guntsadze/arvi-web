@@ -13,19 +13,26 @@ interface UserPhotoProps {
   avatar?: string | { url: string } | null;
   isOnline?: boolean;
   size?: keyof typeof SIZES;
+  isSquare?: boolean;
 }
 
-/** A person's round photo, with a green dot while they are online. */
+/** A person's photo, round unless asked otherwise, with a green dot while they are online. */
 export function UserPhoto({
   avatar,
   isOnline = false,
   size = "md",
+  isSquare = false,
 }: UserPhotoProps) {
   const url = typeof avatar === "string" ? avatar : avatar?.url;
 
   return (
     <div className={cn("relative shrink-0", SIZES[size].box)}>
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-surface-2 text-text-primary">
+      <div
+        className={cn(
+          "relative flex h-full w-full items-center justify-center overflow-hidden bg-surface-2 text-text-primary",
+          isSquare ? "rounded-md" : "rounded-full",
+        )}
+      >
         {url ? (
           <Image src={url} alt="" fill sizes="44px" className="object-cover" />
         ) : (

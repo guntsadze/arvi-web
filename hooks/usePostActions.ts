@@ -4,7 +4,9 @@ import { postsService } from "@/services/posts/posts.service";
 import { Comment, Post } from "@/types/post.types";
 
 export function usePostActions(post: Post, refresh: () => void) {
-  const [isSaved, setIsSaved] = useState(post.isSaved);
+  const [isSaved, setIsSaved] = useState(
+    !!post.isSaved || !!post.savedBy?.length,
+  );
 
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -122,7 +124,7 @@ export function usePostActions(post: Post, refresh: () => void) {
     isReply = false,
     parentId?: string,
   ) => {
-    if (!confirm("Delete comment?")) return;
+    if (!confirm("წავშალოთ კომენტარი?")) return;
     try {
       await postsService.deleteComment(commentId);
       await fetchComments();

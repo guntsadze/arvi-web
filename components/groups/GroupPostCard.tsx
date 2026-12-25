@@ -94,34 +94,21 @@ export function GroupPostCard({ post, refresh, myRole }: GroupPostCardProps) {
             likesCount={actions.likesCount}
             isLiked={actions.isLiked}
             commentsCount={post._count?.comments || 0}
-            isSaved={false}
             onLike={actions.handleLike}
             onToggleComments={actions.toggleComments}
-            onSave={() => {}}
           />
 
           {actions.showComments && (
-            <div className="bg-surface-2 border-t border-border p-6">
-              <CommentForm
-                onSubmit={(data) => actions.handleAddComment(data)}
-                placeholder="..."
-              />
-              <div className="space-y-8 mt-8 pl-2">
-                {actions.comments.map((comment) => (
-                  <CommentItem
-                    key={comment.id}
-                    comment={comment}
-                    replyTo={actions.replyTo}
-                    setReplyTo={actions.setReplyTo}
-                    editingId={actions.editingCommentId}
-                    setEditingId={actions.setEditingCommentId}
-                    onEdit={actions.handleEditComment}
-                    onDelete={actions.handleDeleteComment}
-                    editForm={actions.editCommentForm}
-                    onAddReply={actions.handleAddComment}
-                  />
-                ))}
-              </div>
+            <div className="space-y-5 border-t border-border p-4">
+              <CommentForm onSubmit={actions.handleAddComment} />
+              {actions.comments.map((comment) => (
+                <CommentItem
+                  key={comment.id}
+                  comment={comment}
+                  actions={actions}
+                  postAuthorId={post.userId}
+                />
+              ))}
             </div>
           )}
         </Card>

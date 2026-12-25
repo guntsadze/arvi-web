@@ -1,3 +1,5 @@
+import type { AttachedMedia } from "@/services/media.service";
+
 export interface Posts {
   type?: string;
   content?: string;
@@ -34,6 +36,10 @@ export interface Comment {
   content: string;
   user: PostUser;
   createdAt: string;
+  parentId?: string;
+  media?: AttachedMedia[];
+  isLiked?: boolean;
+  likesCount?: number;
   replies?: Comment[];
 }
 
@@ -45,6 +51,8 @@ export interface Post {
   createdAt: string;
   isLiked: boolean;
   isSaved: boolean;
+  /** From the feed: the viewer's own save, when there is one. */
+  savedBy?: { id: string }[];
   likesCount: number;
   commentsCount: number;
 }

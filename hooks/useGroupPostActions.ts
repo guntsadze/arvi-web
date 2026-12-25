@@ -136,7 +136,7 @@ export function useGroupPostActions(post: any, refresh: () => void) {
     isReply = false,
     parentId?: string,
   ) => {
-    if (!confirm("Delete comment?")) return;
+    if (!confirm("წავშალოთ კომენტარი?")) return;
     try {
       await postsService.deleteComment(commentId);
       if (isReply && parentId) {

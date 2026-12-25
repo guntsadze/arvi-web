@@ -1,25 +1,27 @@
 import { useMemo } from "react";
 import { buildCommentTree } from "@/lib/utils";
-import { CommentItem } from "./CommentItem";
+import type { Comment } from "@/types/post.types";
+import { CommentItem, type CommentActions } from "./CommentItem";
 
-export function CommentTree({ comments, actions }: any) {
-  const tree = useMemo(() => buildCommentTree(comments), [comments]);
+interface CommentTreeProps {
+  /** Replies and all, in one flat list. */
+  comments: Comment[];
+  actions: CommentActions;
+  postAuthorId?: string;
+}
+
+export function CommentTree(props: CommentTreeProps) {
+  const { comments, actions, postAuthorId } = props;
+  const tree: Comment[] = useMemo(() => buildCommentTree(comments), [comments]);
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-5">
       {tree.map((comment) => (
         <CommentItem
           key={comment.id}
           comment={comment}
-          replyTo={actions.replyTo}
-          setReplyTo={actions.setReplyTo}
-          editingId={actions.editingCommentId}
-          setEditingId={actions.setEditingCommentId}
-          onEdit={actions.handleEditComment}
-          onDelete={actions.handleDeleteComment}
-          editForm={actions.editCommentForm}
-          onAddReply={actions.handleAddComment}
-          onLikeClick={actions.handleLikeComment}
+          actions={actions}
+          postAuthorId={postAuthorId}
         />
       ))}
     </div>
