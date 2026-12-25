@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ShoppingBag,
-  Calendar,
   Users,
   Wrench,
   Menu,
@@ -194,11 +192,6 @@ export function Sidebar() {
   const { isUserOnline } = usePresence();
 
   const currentUser = useAppSelector(selectCurrentUser);
-  const links = [
-    { href: "/marketplace", icon: ShoppingBag, label: "მარკეტი" },
-    { href: "/events", icon: Calendar, label: "ივენთები" },
-    { href: "/groups", icon: Users, label: "ჯგუფები" },
-  ];
 
   const { users } = useUsers();
   const { cars } = useCars();
@@ -264,9 +257,9 @@ export function Sidebar() {
   // every change, and an unfolded listing would close by itself.
   const sidebarContent = (
     <>
-      {/* ── TOP: Logo + Nav + Search ── */}
+      {/* ── TOP: Logo + Search ── */}
       <div className="p-6 pb-4 shrink-0">
-        <div className="flex items-center justify-between mb-6">
+        <div className="mb-6 flex">
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative">
               <div className="w-8 h-8 bg-accent rounded-sm flex items-center justify-center transform rotate-3 group-hover:rotate-0 transition-transform duration-300">
@@ -281,31 +274,6 @@ export function Sidebar() {
               <div className="absolute inset-0 bg-accent/20 blur-lg -z-10" />
             </div>
           </Link>
-
-          <div className="flex items-center gap-1">
-            {links.slice(0, 4).map((link) => {
-              const Icon = link.icon;
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  title={link.label}
-                  className={cn(
-                    "p-2 rounded-md transition-all duration-200 relative",
-                    isActive
-                      ? "bg-accent text-text-primary shadow-lg"
-                      : "text-text-secondary hover:text-accent hover:bg-surface-1-hover/50",
-                  )}
-                >
-                  <Icon size={16} strokeWidth={2.5} />
-                  {isActive && (
-                    <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-highlight shadow-[0_0_6px_rgba(245,158,11,1)]" />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
         </div>
 
         <GlobalSearchBar />

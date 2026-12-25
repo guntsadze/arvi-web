@@ -36,7 +36,7 @@ export default async function SettingsLayout({
     <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 px-4 py-8 lg:grid-cols-[1fr_260px] lg:items-start">
       <div className="min-w-0">{children}</div>
 
-      <aside className="space-y-4 lg:sticky lg:top-6">
+      <aside className="space-y-4 lg:sticky lg:top-18">
         <nav className="glass-card divide-y divide-border overflow-hidden">
           {navItems.map(({ href, label, icon: Icon }) => (
             <Link

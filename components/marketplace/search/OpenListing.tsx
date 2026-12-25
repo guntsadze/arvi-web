@@ -23,7 +23,7 @@ export function OpenListing(props: OpenListingProps) {
     <section
       ref={section}
       aria-label={listing.title}
-      className="col-span-full scroll-mt-20 lg:scroll-mt-4 rounded-md border border-highlight/60 bg-card p-4"
+      className="col-span-full scroll-mt-20 lg:scroll-mt-16 rounded-md border border-highlight/60 bg-card p-4"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="min-w-0 truncate text-xl font-bold">{listing.title}</h2>
