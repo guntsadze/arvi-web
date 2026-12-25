@@ -1,4 +1,4 @@
-import type { MediaDto } from "@/services/media.service";
+import type { Car } from "@/services/cars/cars.service";
 import type { Inspection } from "./inspection.types";
 
 export const CURRENCIES = ["GEL", "USD", "EUR"] as const;
@@ -10,12 +10,22 @@ export interface ListingSummary {
   price: number;
   currency: string;
   location: string;
-  car?: {
-    year: number;
-    mileage?: number | null;
-    coverPhoto?: MediaDto | null;
-    photos?: MediaDto[];
-  } | null;
+  car?: Car | null;
+}
+
+/** One listing with everything its page shows. */
+export interface ListingDetails extends ListingSummary {
+  userId: string;
+  status: string;
+  description?: string | null;
+  user: {
+    id: string;
+    username: string | null;
+    firstName?: string | null;
+    lastName?: string | null;
+    avatar?: { url: string } | null;
+  };
+  vehicleInspections?: Inspection[];
 }
 
 /** The marketplace search form. An empty string means "any". */

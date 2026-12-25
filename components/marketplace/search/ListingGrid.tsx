@@ -1,0 +1,69 @@
+import { Fragment, useEffect, useRef, useState } from "react";
+import type { ListingDetails, ListingSummary } from "@/types/listing.types";
+import { ListingTile } from "./ListingTile";
+import { OpenListing } from "./OpenListing";
+import { useOpenListing } from "./useOpenListing";
+
+/** The found listings. A click unfolds one in place, and one is open at a time. */
+export function ListingGrid({ listings }: { listings: ListingSummary[] }) {
+  const { openId, open, close } = useOpenListing();
+  const grid = useRef<HTMLDivElement>(null);
+  const lastOpenId = useRef(openId);
+  // What the owner did in an open listing, so its tile tells the same.
+  const [changes, setChanges] = useState<
+    Record<string, Partial<ListingDetails>>
+  >({});
+  const [removedIds, setRemovedIds] = useState<string[]>([]);
+
+  // Folding a tall listing moves the page; bring its tile back into view.
+  useEffect(() => {
+    if (!openId && lastOpenId.current) {
+      grid.current
+        ?.querySelector(`[data-listing="${lastOpenId.current}"]`)
+        ?.scrollIntoView({ block: "nearest" });
+    }
+    lastOpenId.current = openId;
+  }, [openId]);
+
+  return (
+    // Dense: the open one goes under its row, and the tiles after it still
+    // fill that row up.
+    <div
+      ref={grid}
+      className="grid grid-flow-row-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    >
+      {listings
+        .filter(({ id }) => !removedIds.includes(id))
+        .map((found) => {
+          const listing = { ...found, ...changes[found.id] };
+          const { id } = listing;
+          const isOpen = id === openId;
+          return (
+            <Fragment key={id}>
+              <ListingTile
+                listing={listing}
+                isOpen={isOpen}
+                onToggle={() => (isOpen ? close() : open(id))}
+              />
+              {isOpen && (
+                <OpenListing
+                  listing={listing}
+                  onClose={close}
+                  onChange={(change) =>
+                    setChanges((all) => ({
+                      ...all,
+                      [id]: { ...all[id], ...change },
+                    }))
+                  }
+                  onRemoved={() => {
+                    setRemovedIds((ids) => [...ids, id]);
+                    close();
+                  }}
+                />
+              )}
+            </Fragment>
+          );
+        })}
+    </div>
+  );
+}

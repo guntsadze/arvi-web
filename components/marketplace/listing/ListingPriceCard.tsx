@@ -27,7 +27,7 @@ export function ListingPriceCard({
   const isSold = listing.status === "SOLD";
 
   return (
-    <div className="p-8 rounded-3xl bg-gradient-to-br from-surface-2 to-surface-1 border border-border shadow-xl">
+    <div className="@container p-6 rounded-3xl bg-gradient-to-br from-surface-2 to-surface-1 border border-border shadow-xl">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2 text-accent">
           <CircleDollarSign size={20} />
@@ -65,7 +65,7 @@ export function ListingPriceCard({
         )}
       </div>
 
-      <h2 className="text-5xl font-black text-text-primary mb-6">
+      <h2 className="text-3xl @xs:text-5xl font-black text-text-primary mb-6">
         {listing.price > 0
           ? `${listing.price.toLocaleString()} ${listing.currency}`
           : "ფასი შეთანხმებით"}

@@ -1,17 +1,38 @@
+import type { MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Gauge, MapPin, Tag, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { ListingSummary } from "@/types/listing.types";
 
+interface ListingTileProps {
+  listing: ListingSummary;
+  isOpen: boolean;
+  onToggle: () => void;
+}
+
 /** One listing in the marketplace grid. */
-export function ListingTile({ listing }: { listing: ListingSummary }) {
+export function ListingTile({ listing, isOpen, onToggle }: ListingTileProps) {
   const { car } = listing;
   const photo = car?.coverPhoto ?? car?.photos?.[0];
+
+  // Still a link: it can be copied or opened in a new tab.
+  const handleClick = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    onToggle();
+  };
 
   return (
     <Link
       href={`/listings/${listing.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border/50 bg-surface-1/40 transition-colors hover:border-border"
+      onClick={handleClick}
+      aria-expanded={isOpen}
+      data-listing={listing.id}
+      className={cn(
+        "group flex h-full flex-col overflow-hidden rounded-xl border bg-surface-1/40 transition-colors",
+        isOpen ? "border-highlight" : "border-border/50 hover:border-border",
+      )}
     >
       <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-surface-2">
         {photo ? (

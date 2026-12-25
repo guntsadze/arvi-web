@@ -1,31 +1,44 @@
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { getErrorMessage } from "@/lib/error-handler";
+import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import { marketplaceService } from "@/services/marketplace.service";
+import type { ListingDetails } from "@/types/listing.types";
 
 export type ListingAction = "sold" | "delete";
 
+interface UseListingOptions {
+  onChange?: (changes: Partial<ListingDetails>) => void;
+  onRemoved: () => void;
+}
+
 /** One listing, and the two owner's actions that ask for confirmation first. */
-export function useListing(id: string) {
-  const router = useRouter();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the details endpoint has no type yet
-  const [listing, setListing] = useState<any | null>(null);
-  const [loading, setLoading] = useState(true);
+export function useListing(id: string, options: UseListingOptions) {
+  const { onChange, onRemoved } = options;
+  const [listing, setListing] = useState<ListingDetails | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [asking, setAsking] = useState<ListingAction | null>(null);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let isCurrent = true;
     marketplaceService
       .getListingById(id)
-      .then(setListing)
-      .catch(console.error)
-      .finally(() => setLoading(false));
+      .then((loaded) => isCurrent && setListing(loaded))
+      .catch(
+        (err) =>
+          isCurrent &&
+          setLoadError(getApiErrorMessage(err, "განცხადება ვერ ჩაიტვირთა")),
+      );
+    return () => {
+      isCurrent = false;
+    };
   }, [id]);
 
   /** The server's answer lacks the car and the seller, so it is merged in. */
-  const merge = (changes: object) =>
-    setListing((current: object) => ({ ...current, ...changes }));
+  const merge = (changes: Partial<ListingDetails>) => {
+    setListing((current) => current && { ...current, ...changes });
+    onChange?.(changes);
+  };
 
   const ask = (action: ListingAction | null) => {
     setError(null);
@@ -42,13 +55,13 @@ export function useListing(id: string) {
         setAsking(null);
       } else {
         await marketplaceService.deleteListing(id);
-        router.push("/marketplace");
+        onRemoved();
       }
     } catch (err) {
-      setError(getErrorMessage(err));
+      setError(getApiErrorMessage(err, "ვერ შესრულდა"));
     }
     setWorking(false);
   };
 
-  return { listing, loading, merge, asking, ask, confirm, working, error };
+  return { listing, loadError, merge, asking, ask, confirm, working, error };
 }

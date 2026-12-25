@@ -182,10 +182,8 @@ export const UserAvatarItem = ({
 
 const OnlineIndicator = () => (
   <div className="absolute -bottom-0.5 -right-0.5 z-20 flex items-center justify-center">
-    <div className="absolute w-3 h-3 bg-success/60 blur-[3px] animate-pulse rounded-none" />
-    <div className="relative w-2 h-2 bg-success border border-success rounded-none shadow-[0_0_8px_rgba(74,222,128,0.8)]">
-      <div className="absolute top-0.5 left-0.5 w-0.5 h-0.5 bg-white/40" />
-    </div>
+    <div className="absolute w-3 h-3 bg-success/60 blur-[3px] animate-pulse rounded-full" />
+    <div className="relative w-2 h-2 bg-success rounded-full shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
   </div>
 );
 

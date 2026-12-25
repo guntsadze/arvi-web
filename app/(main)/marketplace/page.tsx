@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Loader2, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ListingFilterBar } from "@/components/marketplace/search/ListingFilterBar";
-import { ListingTile } from "@/components/marketplace/search/ListingTile";
+import { ListingGrid } from "@/components/marketplace/search/ListingGrid";
 import { NO_FILTERS } from "@/components/marketplace/search/listingFilters";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
@@ -34,11 +34,10 @@ export default function MarketplacePage() {
         <PageHeader title="მარკეტი" />
         <ListingFilterBar filters={filters} onChange={setFilters} />
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {listings.map((listing) => (
-            <ListingTile key={listing.id} listing={listing} />
-          ))}
-        </div>
+        {/* The grid reads the address, which a prebuilt page doesn't have yet. */}
+        <Suspense>
+          <ListingGrid listings={listings} />
+        </Suspense>
 
         {nothingFound && (
           <div className="flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface-1/20 py-20">
