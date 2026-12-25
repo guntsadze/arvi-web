@@ -55,11 +55,11 @@ export const GroupCoverItem = ({
       <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.02),rgba(0,255,0,0.01),rgba(0,0,255,0.02))] bg-[length:100%_4px,3px_100%]" />
 
       {/* 3. Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-surface-1 via-transparent to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-surface-1 to-transparent" />
 
       {/* 4. Upload UI (Only for Owner on Hover) */}
       {isOwner && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/40 backdrop-blur-[2px] opacity-0 group-hover/cover:opacity-100 transition-all duration-300">
+        <div className="dark absolute inset-0 z-30 flex items-center justify-center bg-black/40 backdrop-blur-[2px] opacity-0 group-hover/cover:opacity-100 transition-all duration-300">
           <div className="flex flex-col items-center gap-3">
             <div className="transform scale-125">
               <ImageUploader id={group.id} type="cover" context="group" />

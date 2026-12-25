@@ -20,7 +20,7 @@ export default function ProfilePage({ user }: { user: any }) {
   } | null>(null);
 
   return (
-    <div className="min-h-screen bg-background text-white selection:bg-accent/30 scrollbar-hide">
+    <div className="min-h-screen bg-background text-text-primary selection:bg-accent/30 scrollbar-hide">
       {/* Carbon Fiber Background */}
       <div className="fixed inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
 

@@ -30,7 +30,7 @@ export const FormHeader: React.FC<FormHeaderProps> = ({
     </div>
     <button
       onClick={onClose}
-      className="w-12 h-12 flex items-center justify-center border-2 border-border bg-surface-2 text-text-secondary hover:text-white hover:border-error hover:bg-error/10/20 transition-all duration-300"
+      className="w-12 h-12 flex items-center justify-center border-2 border-border bg-surface-2 text-text-secondary hover:text-error hover:border-error hover:bg-error/10/20 transition-all duration-300"
     >
       <X size={24} />
     </button>

@@ -59,7 +59,7 @@ export const GroupAvatarItem = ({
 
         {/* ატვირთვის ღილაკი (მხოლოდ პატრონისთვის) */}
         {isOwner && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60 opacity-0 group-hover/avatar:opacity-100 transition-opacity duration-200">
+          <div className="dark absolute inset-0 z-10 flex items-center justify-center bg-black/60 opacity-0 group-hover/avatar:opacity-100 transition-opacity duration-200">
             <ImageUploader id={group.id} type="avatar" context="group" />
           </div>
         )}

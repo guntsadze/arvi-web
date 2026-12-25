@@ -205,7 +205,7 @@ const HeaderButton = ({ children, active, onClick, badge }: any) => (
   >
     {children}
     {badge > 0 && (
-      <div className="absolute -top-1.5 -right-1.5 bg-error text-white text-[11px] font-black rounded-full min-w-4 h-4 px-0.5 flex items-center justify-center border-2 border-surface-1">
+      <div className="absolute -top-1.5 -right-1.5 bg-error text-background text-[11px] font-black rounded-full min-w-4 h-4 px-0.5 flex items-center justify-center border-2 border-surface-1">
         {badge}
       </div>
     )}

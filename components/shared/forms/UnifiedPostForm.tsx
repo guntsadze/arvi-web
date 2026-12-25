@@ -118,14 +118,14 @@ export function UnifiedPostForm({
                 </div>
               )}
               {item.status === "error" && (
-                <div className="absolute inset-0 flex items-center justify-center bg-error/80 text-white text-[11px] font-medium text-center px-1">
+                <div className="absolute inset-0 flex items-center justify-center bg-error/80 text-background text-[11px] font-medium text-center px-1">
                   ვერ აიტვირთა
                 </div>
               )}
               <button
                 type="button"
                 onClick={() => removeItem(item.localId)}
-                className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-white"
+                className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-background"
               >
                 <X size={9} />
               </button>

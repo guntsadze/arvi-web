@@ -64,7 +64,7 @@ export const FloatingInput = ({ onSend, onTyping }: FloatingInputProps) => {
         )}
       </AnimatePresence>
 
-      <div className="flex items-center gap-2 border border-border bg-black p-1 transition-all focus-within:border-accent/50">
+      <div className="flex items-center gap-2 border border-border bg-surface-2 p-1 transition-all focus-within:border-accent/50">
         <button
           type="button"
           onClick={() => setShowEmoji(!showEmoji)}
@@ -91,7 +91,7 @@ export const FloatingInput = ({ onSend, onTyping }: FloatingInputProps) => {
           type="submit"
           disabled={!value.trim()}
           aria-label="გაგზავნა"
-          className="p-2 bg-surface-1 text-accent hover:bg-primary-hover hover:text-black disabled:opacity-10 transition-all"
+          className="p-2 bg-surface-1 text-accent hover:bg-primary-hover hover:text-primary-foreground disabled:opacity-10 transition-all"
         >
           <Send size={12} />
         </button>

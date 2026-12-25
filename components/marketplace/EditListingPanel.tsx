@@ -115,7 +115,7 @@ export const EditListingPanel = ({
             className="fixed right-0 top-0 h-full z-[80] w-full max-w-lg bg-surface-1 border-l border-border flex flex-col shadow-2xl"
           >
             {/* HEADER */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-black/20 shrink-0">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-background shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 bg-highlight animate-pulse" />
                 <span className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-accent">
@@ -241,7 +241,7 @@ export const EditListingPanel = ({
             </FormProvider>
 
             {/* FOOTER */}
-            <div className="px-5 py-4 border-t border-border bg-black/20 shrink-0">
+            <div className="px-5 py-4 border-t border-border bg-background shrink-0">
               <button
                 type="submit"
                 form="edit-form"
@@ -249,8 +249,8 @@ export const EditListingPanel = ({
                 className={cn(
                   "w-full flex items-center justify-center gap-2 py-3 font-mono font-black text-[11px] uppercase tracking-[0.15em] transition-all",
                   saved
-                    ? "bg-success text-black"
-                    : "bg-primary hover:bg-primary-hover text-black active:scale-[0.98]",
+                    ? "bg-success text-background"
+                    : "bg-primary hover:bg-primary-hover text-primary-foreground active:scale-[0.98]",
                   saving && "opacity-70 cursor-not-allowed",
                 )}
               >
@@ -297,7 +297,7 @@ const Toggle = ({
   register: any;
   checked: boolean;
 }) => (
-  <label className="flex items-center justify-between w-full p-3 bg-black/20 border border-border hover:border-border transition-colors cursor-pointer group">
+  <label className="flex items-center justify-between w-full p-3 bg-background border border-border hover:border-border transition-colors cursor-pointer group">
     {/* დამალული ინპუტი, რომელიც მართავს ფორმის მნიშვნელობას */}
     <input type="checkbox" {...register(name)} className="hidden" />
     <span className="text-[11px] font-mono text-text-secondary uppercase tracking-wider">

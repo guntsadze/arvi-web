@@ -98,7 +98,7 @@ export const ConfirmListingModal = ({
                 className={cn(
                   "flex-1 py-2.5 border font-mono text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-2 disabled:opacity-60",
                   danger
-                    ? "bg-error/10 border-error/50 text-error hover:bg-error hover:text-white"
+                    ? "bg-error/10 border-error/50 text-error hover:bg-error hover:text-background"
                     : "bg-primary border-primary text-primary-foreground hover:bg-primary-hover",
                 )}
               >

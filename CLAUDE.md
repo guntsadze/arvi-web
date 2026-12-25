@@ -59,6 +59,8 @@ without a service.
 - **Uploads:** `useMediaUpload`. **SMS codes:** `useOtpRequest`.
 - **Colours:** the tokens in `app/globals.css`, never hex values. `primary` is
   the green action colour. `accent` is a quiet grey, not a highlight.
+  Both themes are there, so never write `text-white` or `bg-black` on a page.
+  What lies over a photo or a black backdrop gets the class `dark`.
 
 ## Traps
 

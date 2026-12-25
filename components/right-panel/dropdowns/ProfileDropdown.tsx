@@ -1,5 +1,6 @@
 import { UserCircle, Settings, LogOut, PersonStanding } from "lucide-react";
 import type { ReactNode } from "react";
+import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 import type { User } from "@/types/user";
 import { getProfileHref, getSettingsHref } from "@/lib/utils";
 
@@ -38,6 +39,9 @@ export const ProfileDropdown = ({ user, onLogout }: ProfileDropdownProps) => {
         />
 
         <div className="h-[2px] bg-surface-2 my-1" />
+        <div className="px-4 py-2">
+          <ThemeSwitch />
+        </div>
 
         <button
           onClick={onLogout}

@@ -39,9 +39,9 @@ const SellButton = ({ onClick }: any) => (
     <div className="flex items-center gap-2">
       <Zap
         size={12}
-        className="text-accent group-hover/sell:text-black transition-colors"
+        className="text-accent group-hover/sell:text-primary-foreground transition-colors"
       />
-      <span className="text-[11px]  font-black text-accent group-hover/sell:text-black tracking-tighter">
+      <span className="text-[11px]  font-black text-accent group-hover/sell:text-primary-foreground tracking-tighter">
         გასაყიდად გატანა
       </span>
     </div>
@@ -58,9 +58,9 @@ const ViewListingButton = ({ listingId }: { listingId: string }) => (
     <div className="absolute inset-0 translate-x-[-100%] group-hover/view:translate-x-[100%] transition-transform duration-500 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
     <ExternalLink
       size={12}
-      className="text-success group-hover/view:text-black transition-colors"
+      className="text-success group-hover/view:text-background transition-colors"
     />
-    <span className="text-[11px] font-mono font-black text-success group-hover/view:text-black uppercase tracking-tighter">
+    <span className="text-[11px] font-mono font-black text-success group-hover/view:text-background uppercase tracking-tighter">
       განცხადების ნახვა
     </span>
   </Link>
@@ -85,7 +85,7 @@ const InfoPortal = ({ title, isOpen, onClose, children }: any) => {
         exit={{ opacity: 0, scale: 0.95 }}
         className="relative w-full max-w-md bg-surface-1 border border-border shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between p-3 border-b border-border bg-black/20">
+        <div className="flex items-center justify-between p-3 border-b border-border bg-background">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-highlight animate-pulse" />
             <h3 className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-accent">
@@ -114,7 +114,7 @@ const ActionButton = ({ icon: Icon, onClick, label }: any) => (
       e.stopPropagation();
       onClick();
     }}
-    className="group/btn flex items-center gap-2 bg-black/40 border border-border px-3 py-2 hover:border-accent transition-all active:scale-95"
+    className="group/btn flex items-center gap-2 bg-background border border-border px-3 py-2 hover:border-accent transition-all active:scale-95"
   >
     <Icon
       size={14}
@@ -149,7 +149,7 @@ export const ProfileCarCard = ({
     <>
       <Card className="group relative flex flex-col h-full overflow-hidden transition-all">
         {/* ──── IMAGE SECTION ──── */}
-        <div className="relative h-48 bg-black overflow-hidden border-b border-border">
+        <div className="relative h-48 bg-surface-2 overflow-hidden border-b border-border">
           {/* {car.photos?.[0] ? (
             <Image
               src={car.photos[0].url}
@@ -179,14 +179,14 @@ export const ProfileCarCard = ({
           <div className="absolute top-2 right-2 z-20 flex gap-2">
             <button
               onClick={() => onViewFullDetails(car)}
-              className="p-2 bg-black/60 backdrop-blur-md border border-white/10 text-white hover:text-accent transition-colors"
+              className="dark p-2 bg-black/60 backdrop-blur-md border border-white/10 text-white hover:text-accent transition-colors"
             >
               <Info size={14} />
             </button>
             {isOwner && (
               <button
                 onClick={onClick}
-                className="p-2 bg-black/60 backdrop-blur-md border border-white/10 text-white hover:text-accent transition-colors"
+                className="dark p-2 bg-black/60 backdrop-blur-md border border-white/10 text-white hover:text-accent transition-colors"
               >
                 <Edit3 size={14} />
               </button>
@@ -365,7 +365,7 @@ export const ProfileCarCard = ({
                 {car.modifications.map((mod: any) => (
                   <div
                     key={mod.id}
-                    className="p-3 bg-black/20 border border-border/50 flex justify-between items-center hover:border-accent/30 transition-colors"
+                    className="p-3 bg-background border border-border/50 flex justify-between items-center hover:border-accent/30 transition-colors"
                   >
                     <div>
                       <div className="text-[11px] font-bold text-text-secondary uppercase">
@@ -430,7 +430,7 @@ export const ProfileCarCard = ({
 
 function DataField({ label, value, icon, isOrange }: any) {
   return (
-    <div className="flex flex-col gap-1 p-2 rounded-sm bg-black/20 border-l border-border hover:border-border transition-colors">
+    <div className="flex flex-col gap-1 p-2 rounded-sm bg-background border-l border-border hover:border-border transition-colors">
       <div className="flex items-center gap-1.5 text-[11px] text-text-muted uppercase tracking-tighter font-mono">
         {icon} <span>{label}</span>
       </div>

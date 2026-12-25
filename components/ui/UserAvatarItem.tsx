@@ -112,7 +112,7 @@ export const UserAvatarItem = ({
           {isOnline && <OnlineIndicator />}
         </div>
         <div>
-          {fullName && <h4 className="text-white font-bold">{fullName}</h4>}
+          {fullName && <h4 className="text-text-primary font-bold">{fullName}</h4>}
           <p className="text-text-secondary text-xs">
             @{user.username || "anonymous"}
           </p>
@@ -190,7 +190,7 @@ const OnlineIndicator = () => (
 );
 
 const AdminBadge = ({ size }: { size: string }) => (
-  <div className="absolute -top-1 -right-1 bg-error/10 text-white p-0.5 rounded-sm border border-border shadow-md">
+  <div className="absolute -top-1 -right-1 bg-error text-background p-0.5 rounded-sm border border-border shadow-md">
     <Star size={size === "sm" ? 6 : 8} fill="currentColor" />
   </div>
 );

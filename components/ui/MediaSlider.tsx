@@ -72,7 +72,7 @@ export function MediaSlider({
 
   const renderGrid = () => {
     const CountBadge = () => (
-      <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-2 py-1 border border-white/10 rounded-sm pointer-events-none">
+      <div className="dark absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-2 py-1 border border-white/10 rounded-sm pointer-events-none">
         <Layers size={12} className="text-accent" />
         <span className="text-[11px] font-mono font-bold text-white tracking-wider">
           {count} ITEMS
@@ -183,7 +183,7 @@ export function MediaSlider({
             />
           )}
 
-          <div className="absolute inset-0 bg-surface-1/90 flex flex-col items-center justify-center text-white border-l border-border">
+          <div className="dark absolute inset-0 bg-surface-1/90 flex flex-col items-center justify-center text-white border-l border-border">
             <span className="text-lg font-bold">+{count - 3}</span>
             <span className="text-[11px] uppercase tracking-tighter opacity-80">
               More
@@ -208,7 +208,7 @@ export function MediaSlider({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/98 backdrop-blur-2xl flex flex-col items-center justify-center p-4"
+            className="dark fixed inset-0 z-[100] bg-black/98 backdrop-blur-2xl flex flex-col items-center justify-center p-4"
           >
             <button
               onClickCapture={() => setIsMaximized(false)}

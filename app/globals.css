@@ -2,155 +2,113 @@
 @import "tw-animate-css";
 @import "tailwindcss";
 
-/* Raw HSL-triplet variables (unwrapped — composed into real colors via
-   hsl()/rgb() inside @theme below, not usable as colors directly).
-   :root is the default/base palette (dark), matching this app's
-   dark-primary design; .dark duplicates it explicitly for forward
-   compatibility with a class-based toggle; .light overrides the subset
-   needed for an eventual light mode. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The two palettes, as HSL triplets so that hsl(var(--x) / 0.5) works too.
+   next-themes puts `light` or `dark` on <html>. Either class also works on any
+   element: what lies over a photo or a black backdrop is `dark` in both themes. */
 :root {
   --font-georgian: "Noto Sans Georgian", sans-serif;
-
   --radius: 0.625rem;
-  --gold-rgb: 212 168 67;
-  --gold-mid-rgb: 184 134 11;
+}
 
-  --background: 0 0% 10%; /* #1a1a1a */
-  --card: 0 0% 9%; /* ~#171717 */
-  --foreground: 0 0% 100%; /* #ffffff */
-  --card-foreground: 0 0% 100%;
-  --muted-foreground: 210 14% 72%; /* #adb8c2 */
-  --border: 0 0% 18%; /* #2e2e2e */
-  --input: 0 0% 18%;
-  --primary: 112 100% 33%; /* #14a800 (Upwork Green) */
-  --primary-hover: 112 90% 42%;
-  --primary-foreground: 0 0% 10%;
-  --ring: 112 100% 33%;
-  --muted: 0 0% 14%;
-  --accent: 0 0% 14%;
-  --accent-hover: 0 0% 20%;
-  --accent-foreground: 0 0% 100%;
-  --highlight: 210 12% 91%; /* #e5e8eb */
-  --destructive: 0 70% 55%;
+:root,
+.light {
+  --background: 135 14% 95%; /* #eff3f0 */
+  --card: 0 0% 100%; /* #ffffff */
+  --surface-2: 137 14% 90%; /* #e3eae5 */
+  --surface-1-hover: 132 16% 94%; /* #edf2ee */
+  --foreground: 150 23% 10%; /* #14201a */
+  --text-secondary: 144 9% 33%; /* #4c5b52 */
+  --text-muted: 144 8% 37%; /* #56655c */
+  --border: 136 12% 82%; /* #cbd6ce */
+  --primary: 129 79% 26%; /* #0e751d */
+  --primary-hover: 129 79% 22%; /* #0c6419 */
+  --primary-foreground: 0 0% 100%; /* #ffffff */
+  --accent: 137 14% 90%; /* #e3eae5 */
+  --accent-hover: 136 14% 85%; /* #d3ded6 */
+  --highlight: 148 20% 17%; /* #22332a */
+  --link: 216 74% 43%; /* #1d5fbf */
+  --link-hover: 216 74% 35%; /* #174d9c */
+  --success: 146 72% 25%; /* #12703a */
+  --warning: 36 100% 27%; /* #8a5200 */
+  --error: 357 67% 44%; /* #b9252c */
+  --info: 216 74% 43%; /* #1d5fbf */
+  --gold-rgb: 133 95 12;
+  --gold-mid-rgb: 133 95 12;
+  color-scheme: light;
 }
 
 .dark {
-  --gold-rgb: 212 168 67;
+  --background: 216 8% 13%; /* #1e2023 */
+  --card: 214 8% 18%; /* #2a2d31 */
+  --surface-2: 216 8% 23%; /* #363a40 */
+  --surface-1-hover: 213 8% 21%; /* #32363b */
+  --foreground: 0 0% 100%; /* #ffffff */
+  --text-secondary: 210 17% 79%; /* #c0c9d2 */
+  --text-muted: 213 12% 72%; /* #aeb6c0 */
+  --border: 214 9% 31%; /* #484e56 */
+  --primary: 113 90% 37%; /* #1db50a */
+  --primary-hover: 113 82% 44%; /* #28cc14 */
+  --primary-foreground: 210 9% 9%; /* #141618 */
+  --accent: 213 9% 23%; /* #363b41 */
+  --accent-hover: 212 9% 30%; /* #454b52 */
+  --highlight: 210 13% 91%; /* #e5e8eb */
+  --link: 208 75% 67%; /* #6db0ea */
+  --link-hover: 208 77% 75%; /* #8cc2f0 */
+  --success: 142 62% 51%; /* #34d06c */
+  --warning: 37 94% 59%; /* #f9ae32 */
+  --error: 0 92% 76%; /* #fa8c8c */
+  --info: 214 94% 74%; /* #7db4fb */
+  --gold-rgb: 224 182 84;
   --gold-mid-rgb: 184 134 11;
-
-  --background: 0 0% 10%;
-  --card: 0 0% 9%;
-  --foreground: 0 0% 100%;
-  --card-foreground: 0 0% 100%;
-  --muted-foreground: 210 14% 72%;
-  --border: 0 0% 18%;
-  --input: 0 0% 18%;
-  --primary: 112 100% 33%;
-  --primary-hover: 112 90% 42%;
-  --primary-foreground: 0 0% 10%;
-  --ring: 112 100% 33%;
-  --muted: 0 0% 14%;
-  --accent: 0 0% 14%;
-  --accent-hover: 0 0% 20%;
-  --accent-foreground: 0 0% 100%;
-  --highlight: 210 12% 91%; /* #e5e8eb */
-  --destructive: 0 70% 55%;
+  color-scheme: dark;
 }
 
-.light {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 8%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 8%;
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
-  --primary: 112 100% 33%;
-  --primary-hover: 112 90% 42%;
-  --primary-foreground: 0 0% 10%;
-  --ring: 112 100% 33%;
-  --muted: 220 14% 96%;
-  --muted-foreground: 220 9% 46%;
-  --accent: 220 14% 96%;
-  --accent-hover: 220 14% 91%;
-  --accent-foreground: 0 0% 8%;
-  --highlight: 0 0% 20%;
-  --destructive: 0 72% 51%;
-}
-
-@theme {
+/* `inline` makes a class read the variable where it is used, which is what lets
+   a nested `.dark` change the colours inside it. */
+@theme inline {
   --font-sans: "Noto Sans Georgian", sans-serif;
   --font-georgian: "Noto Sans Georgian", sans-serif;
 
-  /* Canonical design-system tokens — now sourced from the HSL variables
-     above instead of flat hex, so every component migrated onto
-     bg-surface-1 / text-text-primary / border-border / bg-accent (etc.) in
-     the previous session inherits the new palette automatically with zero
-     component-level changes. New shadcn-convention names are registered
-     alongside the existing ones, both resolving to the same variable. */
   --color-background: hsl(var(--background));
   --color-surface-1: hsl(var(--card));
+  --color-surface-1-hover: hsl(var(--surface-1-hover));
+  --color-surface-2: hsl(var(--surface-2));
   --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-foreground: hsl(var(--foreground));
   --color-border: hsl(var(--border));
   --color-text-primary: hsl(var(--foreground));
   --color-foreground: hsl(var(--foreground));
-  --color-text-secondary: hsl(var(--muted-foreground));
-  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-text-secondary: hsl(var(--text-secondary));
+  --color-muted-foreground: hsl(var(--text-secondary));
+  --color-text-muted: hsl(var(--text-muted));
 
-  /* --color-accent now maps to the neutral --accent (dark grey, 0 0% 14%)
-     instead of --primary (green) — it was wired to green by mistake,
-     which meant every bg-accent/text-accent usage across the app (nav
-     tabs, sidebar active states, inactive containers) rendered bright
-     green instead of a calm neutral. --color-primary keeps the green, so
-     only actual primary-action buttons stay green. */
-  --color-accent: hsl(var(--accent));
   --color-primary: hsl(var(--primary));
+  --color-primary-hover: hsl(var(--primary-hover));
   --color-primary-foreground: hsl(var(--primary-foreground));
 
-  /* Corrected from the previous session's flat #f59a3d (orange) — that
-     would now flash orange on hover against a green primary/accent. */
-  --color-primary-hover: hsl(var(--primary-hover));
-
-  /* Neutral hover for accent-colored elements (tabs, nav items) — deliberately
-     NOT hsl(var(--muted)) or --color-surface-1-hover as suggested: --muted
-     (0 0% 14%) is numerically identical to the new --accent, and
-     --color-surface-1-hover (#242628) is close enough to be indistinguishable
-     from it too — either would produce a hover state with no visible change
-     from the resting state. --accent-hover is a new, genuinely distinct raw
-     variable (one step lighter in dark mode / darker in light mode) instead. */
+  /* `accent` is a quiet surface, too close to the page to be read as text.
+     Text, icons and form controls named "accent" take the highlight instead.
+     Small marks (dots, progress bars) use bg-highlight. */
+  --color-accent: hsl(var(--accent));
   --color-accent-hover: hsl(var(--accent-hover));
-
-  /* The dark --accent is a surface: as text on the dark theme it measured
-     1.1:1, i.e. invisible. Text, icons and form controls named "accent"
-     therefore take the light highlight, while bg-accent and border-accent
-     stay dark. Small marks (dots, progress bars) use bg-highlight. */
   --color-highlight: hsl(var(--highlight));
   --text-color-accent: hsl(var(--highlight));
   --fill-accent: hsl(var(--highlight));
   --accent-color-accent: hsl(var(--highlight));
 
-  /* Unchanged from the previous session — not part of this update. */
-  --color-surface-2: #242628;
-  --color-surface-1-hover: #242628;
-  --color-text-muted: #949aa2;
-  --color-link: #4b96d8;
-  --color-link-hover: #3b7db5;
-  --color-success: #22c55e;
-  --color-warning: #f59e0b;
-  --color-error: #f87171;
-  --color-info: #60a5fa;
+  --color-link: hsl(var(--link));
+  --color-link-hover: hsl(var(--link-hover));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-error: hsl(var(--error));
+  --color-info: hsl(var(--info));
 
-  /* Gold accent — raw values are RGB channel triplets, not HSL, despite
-     living alongside the HSL tokens above, so they're composed with rgb()
-     rather than hsl(). Tailwind v4 derives bg-gold/50-style opacity
-     modifiers automatically via color-mix() on the resolved color, so no
-     v3-style <alpha-value> placeholder is needed or valid here. */
+  /* Gold is an RGB triplet, unlike the rest. */
   --color-gold: rgb(var(--gold-rgb));
   --color-gold-mid: rgb(var(--gold-mid-rgb));
 
-  /* Radius scale — unchanged from the previous session. --radius (above)
-     is registered separately for future shadcn-pattern component
-     compatibility; it does not replace this scale. */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -170,6 +128,10 @@ body {
 @layer base {
   body {
     @apply bg-background text-text-primary;
+  }
+  .light,
+  .dark {
+    @apply text-text-primary;
   }
 }
 

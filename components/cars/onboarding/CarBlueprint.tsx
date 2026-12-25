@@ -207,7 +207,7 @@ export function CarBlueprint({
   const isGeneric = !bodyType;
 
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-border bg-black/30">
+    <div className="dark relative w-full overflow-hidden rounded-xl border border-border bg-background">
       <svg
         viewBox="0 0 440 200"
         className="h-56 w-full sm:h-64"

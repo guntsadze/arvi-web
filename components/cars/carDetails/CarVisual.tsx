@@ -45,7 +45,7 @@ export const CarVisual: React.FC<CarVisualProps> = ({ car }) => {
 
   const sliderContent = (
     <div
-      className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-xl flex items-center justify-center transition-all duration-500"
+      className="dark fixed inset-0 z-[9999] bg-black/95 backdrop-blur-xl flex items-center justify-center transition-all duration-500"
       onClick={closeSlider} // ღილაკის გარეთ დაკლიკება დახურვისთვის
     >
       <div

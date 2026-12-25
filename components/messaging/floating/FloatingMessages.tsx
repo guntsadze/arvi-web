@@ -7,7 +7,7 @@ import { formatTime } from "../MessageItem";
 
 const GRID_BACKGROUND = {
   backgroundImage:
-    "linear-gradient(#151515 1px, transparent 1px), linear-gradient(90deg, #151515 1px, transparent 1px)",
+    "linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px)",
   backgroundSize: "20px 20px",
 };
 

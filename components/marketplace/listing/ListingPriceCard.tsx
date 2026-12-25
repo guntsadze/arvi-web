@@ -65,7 +65,7 @@ export function ListingPriceCard({
         )}
       </div>
 
-      <h2 className="text-5xl font-black text-white mb-6">
+      <h2 className="text-5xl font-black text-text-primary mb-6">
         {listing.price > 0
           ? `${listing.price.toLocaleString()} ${listing.currency}`
           : "ფასი შეთანხმებით"}

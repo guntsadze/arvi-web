@@ -170,7 +170,7 @@ function DrawerContent({
           <span className="text-accent/50 uppercase block mb-2 text-[11px] tracking-[0.2em]">
             ბიო:
           </span>
-          <div className="bg-black/20 p-3 border-l-2 border-accent/30">
+          <div className="bg-background p-3 border-l-2 border-accent/30">
             <p className="text-text-secondary leading-relaxed italic text-xs">
               {user.bio ? `"${user.bio}"` : "// ინფორმაცია არ მოიძებნა"}
             </p>

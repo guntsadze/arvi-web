@@ -36,7 +36,7 @@ export const ConversationItem = ({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-white truncate">
+            <span className="font-medium text-text-primary truncate">
               {user.firstName} {user.lastName}
             </span>
             {user.isVerified && (
@@ -48,7 +48,7 @@ export const ConversationItem = ({
           </div>
         </div>
         {!!conversation.unreadCount && (
-          <div className="bg-accent text-white text-xs rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0">
+          <div className="bg-accent text-text-primary text-xs rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0">
             {conversation.unreadCount}
           </div>
         )}

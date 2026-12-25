@@ -2,7 +2,8 @@ import { Inter } from "next/font/google";
 import { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/providers";
-import { Toaster } from "sonner";
+import { Toaster } from "@/components/ui/Toaster";
+import { ThemeProvider } from "next-themes";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -70,10 +71,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ka">
+    <html lang="ka" suppressHydrationWarning>
       <body className={`${inter.className} antialiased`}>
-        <Providers>{children}</Providers>
-        <Toaster theme="dark" richColors />
+        <ThemeProvider attribute="class">
+          <Providers>{children}</Providers>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -43,7 +43,7 @@ export function SpecsStep({ control, register, setValue }: SpecsStepProps) {
         <label className="mb-3 block text-xs font-bold tracking-[0.15em] text-text-secondary uppercase">
           გარბენი (კმ)
         </label>
-        <div className="relative overflow-hidden rounded-lg border-2 border-border bg-black/40 px-5 py-4 shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] transition-colors focus-within:border-primary">
+        <div className="dark relative overflow-hidden rounded-lg border-2 border-border bg-background px-5 py-4 shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] transition-colors focus-within:border-primary">
           <div
             className="pointer-events-none absolute inset-x-0 top-0 h-1 opacity-40"
             style={{

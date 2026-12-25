@@ -24,7 +24,7 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
         type="button"
         onClick={() => dispatch(closeChat(chat.id))}
         aria-label="დახურვა"
-        className="absolute -top-2 -right-1 z-20 bg-error text-white p-0.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity border border-black shadow-lg"
+        className="absolute -top-2 -right-1 z-20 bg-error text-background p-0.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity border border-black shadow-lg"
       >
         <X size={10} />
       </button>

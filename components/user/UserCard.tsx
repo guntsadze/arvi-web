@@ -75,7 +75,7 @@ export default function UserCard({ user }: { user: User }) {
             <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')]" />
           )}
 
-          <div className="absolute top-2 right-2 px-1.5 py-0.5 bg-black/60 border border-border backdrop-blur-sm">
+          <div className="dark absolute top-2 right-2 px-1.5 py-0.5 bg-black/60 border border-border backdrop-blur-sm">
             <span className="text-[11px] text-accent font-mono tracking-widest">
               #{user.id.slice(-4).toUpperCase()}
             </span>

@@ -134,7 +134,7 @@ export function ListingCard({ activity, refresh }: ListingCardProps) {
                     ნომერი
                   </span>
                 </div>
-                <div className="inline-block px-1.5 py-0.5 border border-border rounded-sm text-[11px] font-bold text-text-primary bg-white/5">
+                <div className="inline-block px-1.5 py-0.5 border border-border rounded-sm text-[11px] font-bold text-text-primary bg-surface-2">
                   {listing?.car.licensePlate}
                 </div>
               </div>

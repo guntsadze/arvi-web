@@ -93,18 +93,18 @@ export function EditPostModal({
           {isVid && (
             <Play
               size={16}
-              className="text-white/50 group-hover:text-white transition-colors"
+              className="text-text-secondary group-hover:text-text-primary transition-colors"
             />
           )}
           {item.status === "uploading" && (
-            <Loader2 size={16} className="animate-spin text-white pointer-events-none" />
+            <Loader2 size={16} className="animate-spin text-text-primary pointer-events-none" />
           )}
         </div>
 
         <button
           type="button"
           onClick={() => removeItem(item.localId)}
-          className="absolute top-1 right-1 bg-error/80 hover:bg-error text-white p-1 opacity-0 group-hover:opacity-100 transition-opacity z-10"
+          className="absolute top-1 right-1 bg-error text-background p-1 opacity-0 group-hover:opacity-100 transition-opacity z-10"
         >
           <X size={12} />
         </button>
@@ -136,7 +136,7 @@ export function EditPostModal({
             </h2>
             <button
               onClick={onClose}
-              className="text-text-secondary hover:text-white"
+              className="text-text-secondary hover:text-text-primary"
             >
               <X size={20} />
             </button>

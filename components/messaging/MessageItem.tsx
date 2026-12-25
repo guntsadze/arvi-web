@@ -18,7 +18,7 @@ export const MessageItem = ({ message, isMine, isSeen }: MessageItemProps) => (
       className={cn(
         "max-w-[70%] rounded-2xl px-4 py-2",
         isMine
-          ? "bg-accent text-white rounded-br-none"
+          ? "bg-accent text-text-primary rounded-br-none"
           : "bg-surface-2 text-text-primary rounded-bl-none",
         message.isPending && "opacity-50",
       )}
@@ -27,7 +27,7 @@ export const MessageItem = ({ message, isMine, isSeen }: MessageItemProps) => (
       <div
         className={cn(
           "text-xs mt-1",
-          isMine ? "text-white" : "text-text-muted",
+          isMine ? "text-text-primary" : "text-text-muted",
         )}
       >
         {formatTime(message.createdAt)}

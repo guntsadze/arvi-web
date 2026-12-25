@@ -103,7 +103,7 @@ export const ImageLightbox = ({
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[200] flex flex-col font-mono overflow-hidden">
+        <div className="dark fixed inset-0 z-[200] flex flex-col font-mono overflow-hidden">
           {/* ── BACKDROP ── */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -120,7 +120,7 @@ export const ImageLightbox = ({
           <motion.header
             initial={{ y: -50 }}
             animate={{ y: 0 }}
-            className="relative z-20 flex items-center justify-between px-6 py-4 border-b border-border bg-black/40"
+            className="relative z-20 flex items-center justify-between px-6 py-4 border-b border-border bg-surface-1"
           >
             <div className="flex items-center gap-4">
               {/* <div className="flex flex-col">
@@ -226,7 +226,7 @@ export const ImageLightbox = ({
                       >
                         <button
                           disabled={uploading}
-                          className="w-full md:w-auto flex-1 flex items-center justify-center gap-3 px-8 py-4 bg-accent/5 border border-accent/20 text-accent hover:bg-primary-hover hover:text-black transition-all group disabled:opacity-50"
+                          className="w-full md:w-auto flex-1 flex items-center justify-center gap-3 px-8 py-4 bg-accent/5 border border-accent/20 text-accent hover:bg-primary-hover hover:text-primary-foreground transition-all group disabled:opacity-50"
                         >
                           {uploading ? (
                             <Loader2 size={16} className="animate-spin" />
@@ -277,7 +277,7 @@ export const ImageLightbox = ({
                         <button
                           onClick={handleDelete}
                           disabled={deleting}
-                          className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-error text-white hover:bg-error transition-all text-[11px] font-bold uppercase"
+                          className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-error text-background hover:bg-error transition-all text-[11px] font-bold uppercase"
                         >
                           {deleting ? (
                             <Loader2 size={12} className="animate-spin" />

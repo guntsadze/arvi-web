@@ -132,7 +132,7 @@ export function ShowOffStep({ control, register, setValue }: ShowOffStepProps) {
               )}
 
               {item.status === "error" && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-error/80 px-2 text-center text-white">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-error/80 px-2 text-center text-background">
                   <AlertCircle size={18} />
                   <span className="text-[11px] font-medium">ატვირთვა ვერ მოხერხდა</span>
                 </div>
@@ -144,7 +144,7 @@ export function ShowOffStep({ control, register, setValue }: ShowOffStepProps) {
                   e.stopPropagation();
                   removeItem(item.localId);
                 }}
-                className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-error text-white opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
+                className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-error text-background opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
               >
                 <X size={13} />
               </button>

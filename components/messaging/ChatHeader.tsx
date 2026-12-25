@@ -28,7 +28,7 @@ export const ChatHeader = ({ partner, onBack }: ChatHeaderProps) => {
           <UserAvatarItem user={user} size="sm" showName={false} />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="truncate font-medium text-white">
+              <span className="truncate font-medium text-text-primary">
                 {user.firstName} {user.lastName}
               </span>
               {user.isVerified && (

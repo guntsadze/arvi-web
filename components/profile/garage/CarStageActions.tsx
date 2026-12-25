@@ -26,7 +26,7 @@ export function CarStageActions({
       {listingId && (
         <Link
           href={`/listings/${listingId}`}
-          className={`${action} bg-highlight text-background hover:bg-white`}
+          className={`${action} bg-highlight text-background hover:bg-highlight/90`}
         >
           იყიდება
         </Link>

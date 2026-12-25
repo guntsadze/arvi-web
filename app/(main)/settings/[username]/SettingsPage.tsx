@@ -138,7 +138,7 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
           onClick={() =>
             setLightbox({ src: profile.cover || null, type: "cover" })
           }
-          className="absolute top-4 right-4 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-3 py-1.5 text-[11px] uppercase tracking-widest text-white backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-primary-hover"
+          className="dark absolute top-4 right-4 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-3 py-1.5 text-[11px] uppercase tracking-widest text-white backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-primary-hover"
         >
           <Camera size={14} />
           ქოვერის განახლება

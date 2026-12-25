@@ -36,6 +36,7 @@ import { GroupAvatarItem } from "../ui/GroupAvatarItem";
 import { marketplaceService } from "@/services/marketplace.service";
 import { usePresence } from "@/context/PresenceContext";
 import Image from "next/image";
+import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 
 const cn = (...classes: (string | boolean | undefined)[]) =>
   classes.filter(Boolean).join(" ");
@@ -502,7 +503,8 @@ export function Sidebar() {
       </div>
 
       {/* ── FOOTER ── */}
-      <div className="p-2 border-border bg-surface-1 shrink-0">
+      <div className="p-2 space-y-2 border-border bg-surface-1 shrink-0">
+        <ThemeSwitch />
         <span className="text-[11px] text-text-secondary font-mono uppercase">
           ARVI powered by guntsadze © 2026
         </span>
@@ -537,7 +539,7 @@ export function Sidebar() {
           >
             <Bell size={18} strokeWidth={2.5} />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-0.5 bg-error text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-surface-1">
+              <span className="absolute -top-1 -right-1 min-w-4 h-4 px-0.5 bg-error text-background text-[11px] font-black rounded-full flex items-center justify-center border-2 border-surface-1">
                 {unreadCount}
               </span>
             )}

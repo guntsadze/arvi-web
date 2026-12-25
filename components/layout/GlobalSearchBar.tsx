@@ -105,7 +105,7 @@ export function GlobalSearchBar() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="ძებნა..."
-          className="w-full pl-10 pr-10 py-2 bg-surface-2 text-white placeholder:text-text-secondary focus:border-accent focus:outline-none transition-colors font-mono text-xs rounded-md"
+          className="w-full pl-10 pr-10 py-2 bg-surface-2 text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none transition-colors font-mono text-xs rounded-md"
         />
 
         {/* Loading / Clear */}
@@ -161,7 +161,7 @@ export function GlobalSearchBar() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-white font-medium truncate">
+                          <span className="text-text-primary font-medium truncate">
                             {user.firstName} {user.lastName}
                           </span>
                           {user.isVerified && (
@@ -196,7 +196,7 @@ export function GlobalSearchBar() {
                     >
                       <Car className="text-accent" size={20} />
                       <div className="flex-1">
-                        <div className="text-white font-medium">
+                        <div className="text-text-primary font-medium">
                           {car.make} {car.model}
                         </div>
                         {car.nickname && (
@@ -230,7 +230,7 @@ export function GlobalSearchBar() {
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
                     >
                       <div className="flex-1">
-                        <div className="text-white text-sm line-clamp-2 mb-1">
+                        <div className="text-text-primary text-sm line-clamp-2 mb-1">
                           {post.content}
                         </div>
                         <div className="flex items-center gap-3 text-text-secondary text-xs">
@@ -259,7 +259,7 @@ export function GlobalSearchBar() {
                     >
                       <Users2 className="text-accent" size={20} />
                       <div className="flex-1">
-                        <div className="text-white font-medium">
+                        <div className="text-text-primary font-medium">
                           {group.name}
                         </div>
                         {group.description && (
@@ -291,7 +291,7 @@ export function GlobalSearchBar() {
                     >
                       <Calendar className="text-accent" size={20} />
                       <div className="flex-1">
-                        <div className="text-white font-medium">
+                        <div className="text-text-primary font-medium">
                           {event.title}
                         </div>
                         {event.location && (
@@ -325,7 +325,7 @@ export function GlobalSearchBar() {
                     >
                       <ShoppingBag className="text-accent" size={20} />
                       <div className="flex-1">
-                        <div className="text-white font-medium">
+                        <div className="text-text-primary font-medium">
                           {listing.title}
                         </div>
                         <div className="text-text-secondary text-sm">

@@ -90,7 +90,7 @@
 //               type="submit"
 //               disabled={isSubmitting}
 //               className={cn(
-//                 "px-4 py-1.5 bg-link hover:bg-link-hover text-white text-[14px] font-semibold rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed",
+//                 "px-4 py-1.5 bg-link hover:bg-link-hover text-background text-[14px] font-semibold rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed",
 //                 isSubmitting && "animate-pulse",
 //               )}
 //             >
@@ -263,7 +263,7 @@ export function CommentForm({
               type="submit"
               disabled={isSubmitting || isUploading}
               className={cn(
-                "px-4 py-1.5 bg-link hover:bg-link-hover text-white text-[14px] font-semibold rounded-full transition-all disabled:opacity-50",
+                "px-4 py-1.5 bg-link hover:bg-link-hover text-background text-[14px] font-semibold rounded-full transition-all disabled:opacity-50",
                 isSubmitting && "animate-pulse",
               )}
             >
