@@ -65,8 +65,8 @@ without a service.
 ## Traps
 
 - The session is in HttpOnly cookies, so scripts can't read it.
-- The API leaves out what the viewer may not see: `vin` and `licensePlate` come
-  only to the car's owner, `phone` and `email` only to the user. Render them
+- The API leaves out what the viewer may not see: `vin`, `licensePlate` and
+  the price and receipt of a service or modification come only to the car's owner, `phone` and `email` only to the user. Render them
   only when present.
 - An edit form must load everything it later saves. Sending a list replaces the
   old one, and that has already erased photos once.

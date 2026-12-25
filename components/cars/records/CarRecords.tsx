@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { ClipboardList, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import type { Car } from "@/services/cars/cars.service";
 import { MAINTENANCE, MODIFICATIONS, type RecordKind } from "./recordKinds";
-import { RecordsPanel } from "./RecordsPanel";
+import { RecordsSection } from "./RecordsSection";
+import { SidePanel } from "./SidePanel";
 
 /** Opens the car's modifications and service history. They save on their own. */
-export function CarRecords({ carId }: { carId: string }) {
+export function CarRecords({ car }: { car: Car }) {
   const [openKind, setOpenKind] = useState<RecordKind | null>(null);
+
+  const carName = `${car.make} ${car.model}`;
 
   return (
     <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
@@ -28,11 +32,14 @@ export function CarRecords({ carId }: { carId: string }) {
       </Button>
 
       {openKind && (
-        <RecordsPanel
-          carId={carId}
-          kind={openKind}
-          onClose={() => setOpenKind(null)}
-        />
+        <SidePanel title={carName} onClose={() => setOpenKind(null)}>
+          <RecordsSection
+            carId={car.id}
+            carMileage={car.mileage}
+            kind={openKind}
+            canEdit
+          />
+        </SidePanel>
       )}
     </div>
   );

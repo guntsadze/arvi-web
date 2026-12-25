@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { mediaService, MediaDto } from "@/services/media.service";
+import { mediaService, type AttachedMedia } from "@/services/media.service";
 import { getErrorMessage } from "@/lib/error-handler";
 
 export interface MediaUploadItem {
@@ -9,13 +9,13 @@ export interface MediaUploadItem {
   progress: number;
   /** Known immediately from the picked File's mimetype, before upload finishes. */
   kind: "image" | "video";
-  media?: MediaDto;
+  media?: AttachedMedia;
   /** Was already saved on the entity when the form opened. */
   attached?: boolean;
   error?: string;
 }
 
-function toItem(media: MediaDto): MediaUploadItem {
+function toItem(media: AttachedMedia): MediaUploadItem {
   return {
     localId: media.id,
     previewUrl: media.thumbnailUrl ?? media.url,
@@ -36,7 +36,7 @@ function toItem(media: MediaDto): MediaUploadItem {
  * cancelling the form loses nothing. See docs/MEDIA_REFACTOR_PROPOSAL.md for the two-step flow this
  * implements.
  */
-export function useMediaUpload(folder?: string, initialMedia: MediaDto[] = []) {
+export function useMediaUpload(folder?: string, initialMedia: AttachedMedia[] = []) {
   const [items, setItems] = useState<MediaUploadItem[]>(
     initialMedia.map(toItem),
   );
@@ -99,12 +99,12 @@ export function useMediaUpload(folder?: string, initialMedia: MediaDto[] = []) {
     });
   }, []);
 
-  const reset = useCallback((media: MediaDto[] = []) => {
+  const reset = useCallback((media: AttachedMedia[] = []) => {
     setItems(media.map(toItem));
   }, []);
 
   const doneMedia = items
-    .filter((it): it is MediaUploadItem & { media: MediaDto } => it.status === "done" && !!it.media)
+    .filter((it): it is MediaUploadItem & { media: AttachedMedia } => it.status === "done" && !!it.media)
     .map((it) => it.media);
 
   return {

@@ -3,7 +3,6 @@
  * shrinks: split a file, then remove it from here. Never add one.
  */
 export const oversizedFiles = [
-  "app/\\(main\\)/cars/\\[id\\]/page.tsx",
   "app/\\(main\\)/settings/\\[username\\]/SettingsPage.tsx",
   "components/auth/AuthCard.tsx",
   "components/comments/CommentBubble.tsx",

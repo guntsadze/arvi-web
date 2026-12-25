@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api";
+import type { AttachedMedia } from "@/services/media.service";
 
 export interface Modification {
   id: string;
@@ -10,7 +11,7 @@ export interface Modification {
   cost?: number | null;
   installDate?: string | null;
   installedBy?: string | null;
-  images: string[];
+  media: AttachedMedia[];
   hpGain?: number | null;
   torqueGain?: number | null;
   weightChange?: number | null;
@@ -18,15 +19,17 @@ export interface Modification {
   updatedAt: string;
 }
 
+/** A missing field stays as it is, null empties it. */
 export interface CreateModificationInput {
   type: string;
   name: string;
-  brand?: string;
-  description?: string;
-  cost?: number;
-  installDate?: string;
-  installedBy?: string;
-  hpGain?: number;
+  brand?: string | null;
+  description?: string | null;
+  cost?: number | null;
+  installDate?: string | null;
+  installedBy?: string | null;
+  hpGain?: number | null;
+  mediaIds?: string[];
   torqueGain?: number;
   weightChange?: number;
 }

@@ -50,7 +50,7 @@ export function CarForm({ car, garageId, onClose, onSaved }: CarFormProps) {
           <div className="mx-auto grid max-w-7xl gap-4 p-4 lg:grid-cols-[300px_minmax(0,1fr)]">
             <aside className="space-y-4">
               <CarPhotos photos={photos} bodyType={bodyType} />
-              {car && <CarRecords carId={car.id} />}
+              {car && <CarRecords car={car} />}
             </aside>
             <div className="space-y-3">
               <MainFields control={control} setValue={setValue} />

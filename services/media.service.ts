@@ -16,6 +16,12 @@ export interface MediaDto {
   createdAt: string;
 }
 
+/** What the API sends of a photo that is already part of something. */
+export type AttachedMedia = Pick<
+  MediaDto,
+  "id" | "url" | "thumbnailUrl" | "mediaType"
+>;
+
 /**
  * The single upload entrypoint for every image/video in the app — cars,
  * posts, avatars, listings, chat, all of it. Upload the raw file here first

@@ -1,13 +1,7 @@
 import type { Car, CarInput } from "@/services/cars/cars.service";
+import { numberOrNull, textOrNull, toText } from "@/lib/formText";
 import type { CarFormValues } from "@/types/carForm.types";
 import { joinEngine, splitEngine } from "./engineText";
-
-const toText = (value?: string | number | null) => String(value ?? "");
-
-// null, not undefined: the API skips what is missing, so an emptied field
-// would keep its old value.
-const textOrNull = (text: string) => text.trim() || null;
-const numberOrNull = (text: string) => (text ? Number(text) : null);
 
 /** Everything the form saves must be loaded here, or an edit would erase it. */
 export function toFormValues(car?: Car): CarFormValues {

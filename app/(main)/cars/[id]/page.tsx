@@ -1,18 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  Car,
-  User,
-  Calendar,
-  Fuel,
-  Gauge,
-  Settings,
-} from "lucide-react";
-import { carsService } from "@/services/cars/cars.service";
+import { Calendar } from "lucide-react";
 import { cookies } from "next/headers";
+import { CarGallery } from "@/components/cars/carPage/CarGallery";
+import { CarOwner } from "@/components/cars/carPage/CarOwner";
+import { CarSpecs } from "@/components/cars/carPage/CarSpecs";
+import { CarHistory } from "@/components/cars/records/CarHistory";
+import { carsService } from "@/services/cars/cars.service";
 
-export default async function CarPage({ params }: { params: { id: string } }) {
+export default async function CarPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
 
   const cookieStore = await cookies();
@@ -29,7 +29,6 @@ export default async function CarPage({ params }: { params: { id: string } }) {
   return (
     <div className="min-h-screen bg-background text-text-primary py-8">
       <div className="max-w-6xl mx-auto px-4">
-        {/* Back Button */}
         <Link
           href="/cars"
           className="inline-flex items-center gap-2 text-accent hover:text-accent mb-6 transition-colors"
@@ -37,152 +36,22 @@ export default async function CarPage({ params }: { params: { id: string } }) {
           ← უკან მანქანების სიაში
         </Link>
 
-        {/* Main Grid */}
         <div className="grid lg:grid-cols-2 gap-8">
-          {/* Images Gallery */}
-          <div className="space-y-4">
-            {car.photos && car.photos.length > 0 ? (
-              <>
-                {/* Main Image - პირველი ფოტო */}
-                <div className="relative aspect-video rounded-xl overflow-hidden bg-surface-1">
-                  <Image
-                    src={car.photos[0].url}
-                    alt={`${car.make} ${car.model} - მთავარი ფოტო`}
-                    fill
-                    className="object-cover"
-                    priority
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                </div>
+          <CarGallery car={car} />
 
-                {/* Thumbnails - დანარჩენი ფოტოები (თუ 1-ზე მეტია) */}
-                {car.photos.length > 1 && (
-                  <div className="grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-6 gap-3">
-                    {car.photos.slice(1).map((photo, index) => (
-                      <div
-                        key={photo.id}
-                        className="relative aspect-square rounded-lg overflow-hidden bg-surface-1 cursor-pointer hover:opacity-90 transition-opacity"
-                        // სურვილისამებრ: onClick-ით გახსნა მთავარ ფოტოდ
-                      >
-                        <Image
-                          src={photo.url}
-                          alt={`${car.make} ${car.model} - ფოტო ${index + 2}`}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 25vw, 15vw"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </>
-            ) : (
-              /* No photos fallback */
-              <div className="relative aspect-video rounded-xl bg-surface-1 flex items-center justify-center flex-col gap-4">
-                <Car size={80} className="text-text-primary" />
-                <p className="text-text-secondary text-lg">
-                  ფოტოები არ არის ატვირთული
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Car Info */}
           <div className="space-y-6">
-            {/* Title & Nickname */}
             <div>
               <h1 className="text-4xl font-bold">
                 {car.year} {car.make} {car.model}
               </h1>
               {car.nickname && (
-                <p className="text-2xl text-accent mt-2">"{car.nickname}"</p>
+                <p className="text-2xl text-accent mt-2">„{car.nickname}“</p>
               )}
             </div>
 
-            {/* Owner */}
-            <Link
-              href={`/profile/${car.user.username}`}
-              className="flex items-center gap-3 hover:bg-surface-1-hover p-3 rounded-lg transition-colors"
-            >
-              <div className="w-12 h-12 rounded-full bg-surface-2 overflow-hidden flex items-center justify-center">
-                {car.user.avatar ? (
-                  <Image
-                    src={car.user.avatar?.url}
-                    alt={car.user.username}
-                    width={48}
-                    height={48}
-                    className="object-cover"
-                  />
-                ) : (
-                  <User size={24} className="text-accent" />
-                )}
-              </div>
-              <div>
-                <p className="text-sm text-text-secondary">მფლობელი</p>
-                <p className="font-medium">
-                  {car.user.firstName} {car.user.lastName} (@{car.user.username}
-                  )
-                </p>
-              </div>
-            </Link>
+            <CarOwner owner={car.user} />
+            <CarSpecs car={car} />
 
-            {/* Specs Grid */}
-            <div className="grid grid-cols-2 gap-4">
-              {car.horsepower && (
-                <div className="bg-surface-1 rounded-lg p-4">
-                  <p className="text-text-secondary text-sm flex items-center gap-2">
-                    <Gauge size={16} />
-                    ცხ.ძ.
-                  </p>
-                  <p className="text-xl font-bold">{car.horsepower} hp</p>
-                </div>
-              )}
-
-              {car.torque && (
-                <div className="bg-surface-1 rounded-lg p-4">
-                  <p className="text-text-secondary text-sm">ბრუნვის მომენტი</p>
-                  <p className="text-xl font-bold">{car.torque} Nm</p>
-                </div>
-              )}
-
-              {car.fuelType && (
-                <div className="bg-surface-1 rounded-lg p-4">
-                  <p className="text-text-secondary text-sm flex items-center gap-2">
-                    <Fuel size={16} />
-                    საწვავი
-                  </p>
-                  <p className="text-xl font-bold">{car.fuelType}</p>
-                </div>
-              )}
-
-              {car.transmission && (
-                <div className="bg-surface-1 rounded-lg p-4">
-                  <p className="text-text-secondary text-sm flex items-center gap-2">
-                    <Settings size={16} />
-                    გადაცემათა კოლოფი
-                  </p>
-                  <p className="text-xl font-bold">{car.transmission}</p>
-                </div>
-              )}
-
-              {car.driveType && (
-                <div className="bg-surface-1 rounded-lg p-4">
-                  <p className="text-text-secondary text-sm">წამყვანი</p>
-                  <p className="text-xl font-bold">{car.driveType}</p>
-                </div>
-              )}
-
-              {car.mileage !== null && car.mileage !== undefined && (
-                <div className="bg-surface-1 rounded-lg p-4">
-                  <p className="text-text-secondary text-sm">გარბენი</p>
-                  <p className="text-xl font-bold">
-                    {car.mileage.toLocaleString()} კმ
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {/* Description */}
             {car.description && (
               <div className="bg-surface-1 rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-3">აღწერა</h3>
@@ -192,13 +61,18 @@ export default async function CarPage({ params }: { params: { id: string } }) {
               </div>
             )}
 
-            {/* Created Date */}
             <div className="text-sm text-text-secondary flex items-center gap-2">
               <Calendar size={16} />
               დამატებულია: {new Date(car.createdAt).toLocaleDateString("ka-GE")}
             </div>
           </div>
         </div>
+
+        <CarHistory
+          carId={car.id}
+          carMileage={car.mileage}
+          ownerId={car.user.id}
+        />
       </div>
     </div>
   );

@@ -1,78 +1,88 @@
-import { useState, type FormEvent } from "react";
-import { format } from "date-fns";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
 import { DateInput } from "@/components/ui/DateInput";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import type { NewCarRecord, RecordKind } from "./recordKinds";
+import { Textarea } from "@/components/ui/Textarea";
+import { useMediaUpload } from "@/hooks/useMediaUpload";
+import type {
+  CarRecord,
+  RecordFiles,
+  RecordFormValues,
+} from "@/types/carRecord.types";
+import { ModificationFields } from "./ModificationFields";
+import { PhotoPicker } from "./PhotoPicker";
+import { toRecordFormValues, today } from "./recordFormValues";
+import { MAINTENANCE, typeLabel, type RecordKind } from "./recordKinds";
+import { ServiceFields } from "./ServiceFields";
 
 interface RecordFormProps {
   kind: RecordKind;
-  onAdd: (record: NewCarRecord) => Promise<boolean>;
+  /** The record to edit. Without it the form adds a new one. */
+  record?: CarRecord;
+  onSave: (values: RecordFormValues, files: RecordFiles) => Promise<unknown>;
 }
 
-/** Today as a date input wants it, in the visitor's own time zone. */
-const today = () => format(new Date(), "yyyy-MM-dd");
+/** Adds or edits one modification or service visit. */
+export function RecordForm({ kind, record, onSave }: RecordFormProps) {
+  const isService = kind === MAINTENANCE;
+  const { register, handleSubmit, formState } = useForm<RecordFormValues>({
+    defaultValues: toRecordFormValues(kind.types[0].value, record),
+  });
+  const photos = useMediaUpload("cars", record?.media);
+  const receipt = useMediaUpload(
+    "cars",
+    record?.receipt ? [record.receipt] : [],
+  );
 
-/** Adds one modification or service visit. */
-export function RecordForm({ kind, onAdd }: RecordFormProps) {
-  const [type, setType] = useState(kind.types[0].value);
-  const [title, setTitle] = useState("");
-  const [cost, setCost] = useState("");
-  const [date, setDate] = useState(today);
-  const [isAdding, setIsAdding] = useState(false);
-
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    setIsAdding(true);
-    const isAdded = await onAdd({
-      type,
-      title: title.trim(),
-      cost: cost ? Number(cost) : undefined,
-      serviceDate: kind.hasDate && date ? date : undefined,
-    });
-    setIsAdding(false);
-    if (!isAdded) return;
-    setTitle("");
-    setCost("");
-  };
+  const save = handleSubmit((values) =>
+    onSave(
+      // An oil change needs no other name than its type.
+      { ...values, title: values.title.trim() || typeLabel(kind, values.type) },
+      {
+        mediaIds: photos.mediaIds,
+        receiptMediaId: receipt.mediaIds[0] ?? null,
+      },
+    ),
+  );
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
-      <Select
-        label="ტიპი"
-        options={[...kind.types]}
-        value={type}
-        onChange={(event) => setType(event.target.value)}
-      />
-      <Input
-        label="დასახელება"
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-      />
-      <Input
-        label="ღირებულება (₾)"
-        type="number"
-        min={0}
-        step="any"
-        value={cost}
-        onChange={(event) => setCost(event.target.value)}
-      />
-      {kind.hasDate && (
-        <DateInput
-          label="თარიღი"
-          max={today()}
-          value={date}
-          onChange={(event) => setDate(event.target.value)}
+    <form onSubmit={save} className="space-y-4">
+      <Select label="ტიპი" options={[...kind.types]} {...register("type")} />
+      <Input label="დასახელება" {...register("title")} />
+
+      <div className="grid grid-cols-2 gap-3">
+        <DateInput label="თარიღი" max={today()} {...register("date")} />
+        <Input
+          label="ფასი (₾)"
+          type="number"
+          min={0}
+          step="any"
+          {...register("cost")}
         />
-      )}
+        <div className="col-span-full">
+          <Input label="ვინ გააკეთა" {...register("doneBy")} />
+        </div>
+        {isService ? (
+          <ServiceFields register={register} />
+        ) : (
+          <ModificationFields register={register} />
+        )}
+      </div>
+
+      <Textarea label="აღწერა" rows={3} {...register("description")} />
+      <PhotoPicker label="ფოტოები" photos={photos} />
+      {isService && <PhotoPicker label="ქვითარი" photos={receipt} single />}
+
+      {/* Saving earlier would leave out the photos still on their way. */}
       <Button
         type="submit"
-        isLoading={isAdding}
-        disabled={!title.trim()}
+        isLoading={
+          formState.isSubmitting || photos.isUploading || receipt.isUploading
+        }
         className="w-full"
       >
-        დამატება
+        {record ? "შენახვა" : "დამატება"}
       </Button>
     </form>
   );

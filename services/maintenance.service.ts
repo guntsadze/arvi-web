@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api";
+import type { AttachedMedia } from "@/services/media.service";
 
 export interface MaintenanceRecord {
   id: string;
@@ -13,23 +14,27 @@ export interface MaintenanceRecord {
   location?: string | null;
   nextServiceDue?: string | null;
   nextServiceMileage?: number | null;
-  images: string[];
-  receipt?: string | null;
+  media: AttachedMedia[];
+  /** Comes to the owner only, like the cost. */
+  receiptMedia?: AttachedMedia | null;
   createdAt: string;
   updatedAt: string;
 }
 
+/** A missing field stays as it is, null empties it. */
 export interface CreateMaintenanceInput {
   type: string;
   title: string;
-  description?: string;
-  mileage?: number;
-  cost?: number;
-  serviceDate?: string;
-  servicedBy?: string;
-  location?: string;
-  nextServiceDue?: string;
-  nextServiceMileage?: number;
+  description?: string | null;
+  mileage?: number | null;
+  cost?: number | null;
+  serviceDate?: string | null;
+  servicedBy?: string | null;
+  location?: string | null;
+  nextServiceDue?: string | null;
+  nextServiceMileage?: number | null;
+  mediaIds?: string[];
+  receiptMediaId?: string | null;
 }
 
 export const maintenanceService = {
