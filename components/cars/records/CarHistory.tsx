@@ -25,7 +25,8 @@ export function CarHistory({ carId, carMileage, ownerId }: CarHistoryProps) {
   return (
     <div
       key={viewer?.id ?? "guest"}
-      className="mt-10 grid items-start gap-8 lg:grid-cols-2"
+      // Takes no space when a buyer finds no records at all.
+      className="mt-10 grid empty:hidden items-start gap-8 lg:grid-cols-2"
     >
       {[MAINTENANCE, MODIFICATIONS].map((kind) => (
         <RecordsSection

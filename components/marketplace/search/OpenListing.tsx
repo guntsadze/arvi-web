@@ -23,9 +23,7 @@ export function OpenListing(props: OpenListingProps) {
     <section
       ref={section}
       aria-label={listing.title}
-      // Tall from the start: the page must be long enough to scroll to it
-      // before the listing has loaded.
-      className="col-span-full min-h-screen scroll-mt-4 rounded-md border border-highlight/60 bg-card p-4"
+      className="col-span-full scroll-mt-4 rounded-md border border-highlight/60 bg-card p-4"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="min-w-0 truncate text-xl font-bold">{listing.title}</h2>

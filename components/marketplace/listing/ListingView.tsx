@@ -52,7 +52,8 @@ export function ListingView(props: ListingViewProps) {
     return <p className="py-20 text-center text-sm text-error">{loadError}</p>;
   if (!listing)
     return (
-      <div className="flex justify-center py-20">
+      // Tall, so that the market can scroll to it before it has loaded.
+      <div className="flex min-h-screen justify-center py-20">
         <Loader2 className="animate-spin" aria-label="იტვირთება" />
       </div>
     );
@@ -63,7 +64,7 @@ export function ListingView(props: ListingViewProps) {
 
   return (
     // The width of the market's list, not of the window, decides the columns.
-    <div className="@container space-y-6">
+    <div className="@container flex flex-col gap-6">
       {onBack && <PageHeader title={listing.title} onBack={onBack} />}
       <div className="grid items-start gap-6 @2xl:grid-cols-[minmax(0,1fr)_240px] @4xl:grid-cols-[minmax(0,1fr)_300px]">
         <ListingPhotos listing={listing} />

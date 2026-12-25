@@ -10,7 +10,7 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
   children,
 }) => {
   return (
-    <div className="py-8 border-t border-border/50">
+    <div className="pt-8 border-t border-border/50">
       <h2 className="text-xl font-mono text-text-primary mb-6 uppercase tracking-wider">
         {title}
       </h2>
