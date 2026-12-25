@@ -3,22 +3,22 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { GarageInductionWizard } from "@/components/cars/onboarding/GarageInductionWizard";
 import { carsService, type Car } from "@/services/cars/cars.service";
-import { getErrorMessage } from "@/lib/error-handler";
+import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
+import { CarForm } from "./CarForm";
 
-interface EditCarModalProps {
+interface EditCarFormProps {
   carId: string;
   onClose: () => void;
-  onSuccess: () => void;
+  onSaved: () => void;
 }
 
 /**
- * Loads the complete car before opening the edit wizard. The garage list only
+ * Loads the complete car before opening the form. The garage list only
  * carries one preview photo per car, so a form seeded from it would hide the
  * rest of the gallery from the owner.
  */
-export function EditCarModal({ carId, onClose, onSuccess }: EditCarModalProps) {
+export function EditCarForm({ carId, onClose, onSaved }: EditCarFormProps) {
   const [car, setCar] = useState<Car | null>(null);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export function EditCarModal({ carId, onClose, onSuccess }: EditCarModalProps) {
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        toast.error(getErrorMessage(error));
+        toast.error(getApiErrorMessage(error, "ავტომობილი ვერ ჩაიტვირთა"));
         onClose();
       });
     return () => {
@@ -49,12 +49,5 @@ export function EditCarModal({ carId, onClose, onSuccess }: EditCarModalProps) {
     );
   }
 
-  return (
-    <GarageInductionWizard
-      variant="modal"
-      initialData={car}
-      onClose={onClose}
-      onSuccess={onSuccess}
-    />
-  );
+  return <CarForm car={car} onClose={onClose} onSaved={onSaved} />;
 }

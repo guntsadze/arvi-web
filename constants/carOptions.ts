@@ -1,5 +1,3 @@
-import { CarFormData } from "@/types/carForm.types";
-
 // Values must match the backend's Prisma enums exactly (prisma/schema.prisma
 // FuelType/TransmissionType/DriveType) — this file previously had several
 // values that don't exist backend-side (PLUG_IN_HYBRID vs PLUGIN_HYBRID,
@@ -58,30 +56,6 @@ export const BODY_TYPES = [
   { value: "SPORTS_CAR", label: "სპორტული" },
   { value: "SUPERCAR", label: "სუპერკარი" },
 ] as const;
-
-export const DEFAULT_FORM_VALUES: CarFormData = {
-  make: "",
-  model: "",
-  year: "",
-  nickname: "",
-  vin: "",
-  licensePlate: "",
-  engine: "",
-  horsepower: "",
-  torque: "",
-  fuelType: "PETROL",
-  transmission: "MANUAL",
-  driveType: "RWD",
-  color: "",
-  paintCode: "",
-  bodyType: undefined,
-  mileage: "",
-  description: "",
-  isProject: false,
-  characterTag: undefined,
-  isPublic: true,
-  photos: [],
-};
 
 export const MODIFICATIONS_TYPES = [
   { value: "ENGINE", label: "ძრავის განახლება" },

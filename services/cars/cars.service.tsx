@@ -1,6 +1,5 @@
 import type { AxiosRequestConfig } from "axios";
 import { apiClient } from "@/lib/api";
-import type { CarFormData } from "@/types/carForm.types";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { PaginationParams } from "@/types/pagination.types";
 import { MediaDto } from "@/services/media.service";
@@ -33,16 +32,19 @@ export interface Car {
   driveType?: "FWD" | "RWD" | "AWD" | "FOURWD";
 
   color?: string;
+  paintCode?: string;
   mileage?: number;
   bodyType?: string;
 
   photos?: MediaDto[];
+  coverPhotoId?: string | null;
   coverPhoto?: MediaDto | null;
 
   description?: string;
   nickname?: string;
 
   isProject?: boolean;
+  characterTag?: string | null;
   isPublic?: boolean;
   garageId?: string | null;
   /** The open listing, if the car is for sale. Only the garage endpoint sends it. */
@@ -63,12 +65,33 @@ export interface CarWithOwner extends Car {
   };
 }
 
-export type CarInput = Partial<Omit<CarFormData, "photos">> & {
+/** What a save sends. A missing field stays as it is, null empties it. */
+export interface CarInput {
+  make?: string;
+  model?: string;
+  year?: number;
+  fuelType?: string;
+  transmission?: string;
+  bodyType?: string | null;
+  driveType?: string | null;
+  engine?: string | null;
+  horsepower?: number | null;
+  torque?: number | null;
+  mileage?: number | null;
+  color?: string | null;
+  paintCode?: string | null;
+  vin?: string | null;
+  licensePlate?: string | null;
+  nickname?: string | null;
+  characterTag?: string | null;
+  description?: string | null;
+  isPublic?: boolean;
+  isProject?: boolean;
   garageId?: string | null;
   mediaIds?: string[];
   coverMediaId?: string;
   removedMediaIds?: string[];
-};
+}
 
 class CarsService extends BaseApiService<Car, CarInput> {
   protected endpoint = "/cars";

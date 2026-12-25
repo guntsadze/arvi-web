@@ -5,8 +5,8 @@ import { GarageShowroom } from "@/components/profile/garage/GarageShowroom";
 import { ProfileTabs } from "@/components/profile/ProfileTabs";
 import { ParkVehicleModal } from "@/components/profile/ParkVehicleModal";
 import { SellCarModal } from "@/components/marketplace/sell/SellCarModal";
-import { EditCarModal } from "@/components/cars/onboarding/EditCarModal";
-import { GarageInductionWizard } from "@/components/cars/onboarding/GarageInductionWizard";
+import { CarForm } from "@/components/cars/carForm/CarForm";
+import { EditCarForm } from "@/components/cars/carForm/EditCarForm";
 import { useGaragedCars } from "@/hooks/useGaragedCars";
 import type { GarageSummary } from "@/types/user";
 import type { Car } from "@/types/car.types";
@@ -79,11 +79,10 @@ export default function ProfileContentWrapper({
       </div>
 
       {addingCarToGarage && (
-        <GarageInductionWizard
-          variant="modal"
+        <CarForm
           garageId={addingCarToGarage}
           onClose={() => setAddingCarToGarage(null)}
-          onSuccess={() => {
+          onSaved={() => {
             refreshCars();
             setAddingCarToGarage(null);
           }}
@@ -103,11 +102,11 @@ export default function ProfileContentWrapper({
       )}
 
       {editingCar && (
-        <EditCarModal
+        <EditCarForm
           key={editingCar.id}
           carId={String(editingCar.id)}
           onClose={() => setEditingCar(null)}
-          onSuccess={() => {
+          onSaved={() => {
             refreshCars();
             setEditingCar(null);
           }}

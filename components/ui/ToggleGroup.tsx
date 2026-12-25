@@ -1,6 +1,12 @@
 "use client";
 
-import type { Control, FieldValues, Path } from "react-hook-form";
+import type {
+  Control,
+  FieldValues,
+  Path,
+  PathValue,
+  RegisterOptions,
+} from "react-hook-form";
 import { useController } from "react-hook-form";
 import { cn } from "@/lib/utils";
 
@@ -17,14 +23,12 @@ export interface ToggleGroupProps<
   name: Path<TFieldValues>;
   control: Control<TFieldValues>;
   options: readonly ToggleGroupOption<TValue>[];
-  required?: boolean;
-  error?: string;
+  /** With a `required` rule the choice can be changed but not taken back. */
+  rules?: Pick<RegisterOptions<TFieldValues>, "required">;
 }
 
 /**
- * Replaces RuggedToggleGroup, whose props were typed `Control<any>` — this
- * is generic over the caller's actual form-values type instead, matching
- * how every other react-hook-form-integrated field in this app is typed.
+ * "Pick one of these" as buttons, tied to a react-hook-form field.
  */
 export function ToggleGroup<
   TFieldValues extends FieldValues,
@@ -34,33 +38,39 @@ export function ToggleGroup<
   name,
   control,
   options,
-  required,
-  error,
+  rules,
 }: ToggleGroupProps<TFieldValues, TValue>) {
   const {
-    field: { value, onChange },
-  } = useController({ name, control, rules: { required } });
+    field: { value, onChange, ref },
+    fieldState: { error },
+  } = useController({ name, control, rules });
+
+  const pick = (option: TValue) => {
+    const isTakenBack = option === value && !rules?.required;
+    onChange((isTakenBack ? "" : option) as PathValue<TFieldValues, Path<TFieldValues>>);
+  };
 
   return (
-    <div>
+    <div role="group" aria-label={label}>
       {label && (
-        <label className="mb-1.5 block text-sm font-medium text-text-secondary">
-          {label} {required && <span className="text-error">*</span>}
-        </label>
+        <p className="mb-1.5 text-sm font-medium text-text-secondary">{label}</p>
       )}
       <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
+        {options.map((option, index) => {
           const isActive = value === option.value;
           return (
             <button
               key={option.value}
               type="button"
-              onClick={() => onChange(option.value)}
+              // A failed save focuses the group through its first button.
+              ref={index === 0 ? ref : undefined}
+              aria-pressed={isActive}
+              onClick={() => pick(option.value)}
               className={cn(
-                "h-9 rounded-md border px-4 text-sm font-medium transition-colors",
+                "min-h-9 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors",
                 isActive
-                  ? "border-accent bg-accent text-text-primary"
-                  : "border-border bg-surface-1 text-text-secondary hover:border-accent/50 hover:text-text-primary",
+                  ? "border-primary bg-primary/10 text-text-primary"
+                  : "border-border bg-surface-1 text-text-secondary hover:border-primary/50 hover:text-text-primary",
               )}
             >
               {option.label}
@@ -68,7 +78,7 @@ export function ToggleGroup<
           );
         })}
       </div>
-      {error && <p className="mt-1.5 text-xs text-error">{error}</p>}
+      {error && <p className="mt-1.5 text-xs text-error">{error.message}</p>}
     </div>
   );
 }
