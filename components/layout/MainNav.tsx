@@ -16,7 +16,7 @@ export function MainNav() {
   return (
     <nav
       aria-label="მთავარი"
-      className="z-40 flex h-12 items-stretch justify-center gap-2 border-b border-border bg-background lg:sticky lg:top-0"
+      className="z-40 flex h-12 items-stretch justify-center gap-2 bg-background lg:sticky lg:top-0"
     >
       {LINKS.map(({ href, icon: Icon, label }) => {
         const isActive = pathname.startsWith(href);
