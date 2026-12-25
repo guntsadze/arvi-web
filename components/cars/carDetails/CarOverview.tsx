@@ -18,7 +18,7 @@ export const CarOverview: React.FC<CarOverviewProps> = ({
   <div className="relative z-10 h-full w-full max-w-7xl mx-auto flex flex-col px-4 pb-4 pt-2">
     {/* --- TOP SECTION (Header) : flex-none (Doesn't shrink) --- */}
     <div className="flex-none text-center mb-2 md:mb-4">
-      <div className="inline-flex items-center gap-2 mb-2 px-4 py-2 border border-accent/30 bg-accent/10 rounded-full">
+      <div className="inline-flex items-center gap-2 mb-2 px-4 py-2 border border-accent/30 bg-accent/10 rounded-md">
         <Sparkles className="w-4 h-4 text-accent animate-pulse" />
         <span className="text-xs md:text-sm text-accent font-mono uppercase tracking-wider">
           System Overview

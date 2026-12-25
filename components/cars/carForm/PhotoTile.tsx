@@ -46,7 +46,7 @@ export function PhotoTile({ item, isCover, onRemove }: PhotoTileProps) {
         </div>
       )}
       {isCover && item.status === "done" && (
-        <span className="absolute bottom-2 left-2 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
+        <span className="absolute bottom-2 left-2 rounded-md bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
           ყდა
         </span>
       )}
@@ -55,7 +55,7 @@ export function PhotoTile({ item, isCover, onRemove }: PhotoTileProps) {
         type="button"
         onClick={onRemove}
         aria-label="ფოტოს წაშლა"
-        className="absolute top-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-background/90 text-text-primary transition-colors hover:text-error"
+        className="absolute top-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-md bg-background/90 text-text-primary transition-colors hover:text-error"
       >
         <X size={15} />
       </button>

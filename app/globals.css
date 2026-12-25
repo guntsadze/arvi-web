@@ -9,7 +9,6 @@
    element: what lies over a photo or a black backdrop is `dark` in both themes. */
 :root {
   --font-georgian: "Noto Sans Georgian", sans-serif;
-  --radius: 0.625rem;
 }
 
 :root,
@@ -108,12 +107,30 @@
   /* Gold is an RGB triplet, unlike the rest. */
   --color-gold: rgb(var(--gold-rgb));
   --color-gold-mid: rgb(var(--gold-mid-rgb));
+}
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-full: 9999px;
+/* One corner size for the whole site: every rounded-* class gives this one.
+   rounded-full stays for circles (avatars, dots, counters, spinners). */
+@theme static {
+  --radius: 4px;
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+}
+
+/* Framed boxes and main buttons get the same corner without a class. */
+@layer base {
+  .border,
+  .border-2,
+  .border-4,
+  .bg-primary {
+    border-radius: var(--radius);
+  }
 }
 
 html,

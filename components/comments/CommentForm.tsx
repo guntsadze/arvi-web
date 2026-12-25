@@ -252,7 +252,7 @@ export function CommentForm({
 
             <button
               type="button"
-              className="hover:bg-surface-1-hover p-1.5 rounded-full transition-colors"
+              className="hover:bg-surface-1-hover p-1.5 rounded-md transition-colors"
             >
               <Smile size={20} />
             </button>
@@ -263,7 +263,7 @@ export function CommentForm({
               type="submit"
               disabled={isSubmitting || isUploading}
               className={cn(
-                "px-4 py-1.5 bg-link hover:bg-link-hover text-background text-[14px] font-semibold rounded-full transition-all disabled:opacity-50",
+                "px-4 py-1.5 bg-link hover:bg-link-hover text-background text-[14px] font-semibold rounded-md transition-all disabled:opacity-50",
                 isSubmitting && "animate-pulse",
               )}
             >

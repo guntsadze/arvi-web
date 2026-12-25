@@ -105,7 +105,7 @@ export function MediaSlider({
                 playsInline
               />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="bg-black/50 p-3 rounded-full backdrop-blur-sm group-hover:scale-110 transition-transform">
+                <div className="bg-black/50 p-3 rounded-md backdrop-blur-sm group-hover:scale-110 transition-transform">
                   <Play size={20} className="text-white fill-white" />
                 </div>
               </div>

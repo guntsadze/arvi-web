@@ -70,13 +70,13 @@ export const CarVisual: React.FC<CarVisualProps> = ({ car }) => {
           <>
             <button
               onClick={prevImage}
-              className="absolute left-4 md:left-10 p-4 text-white/60 hover:text-accent hover:bg-white/5 rounded-full transition-all"
+              className="absolute left-4 md:left-10 p-4 text-white/60 hover:text-accent hover:bg-white/5 rounded-md transition-all"
             >
               <ChevronLeft size={48} strokeWidth={1} />
             </button>
             <button
               onClick={nextImage}
-              className="absolute right-4 md:right-10 p-4 text-white/60 hover:text-accent hover:bg-white/5 rounded-full transition-all"
+              className="absolute right-4 md:right-10 p-4 text-white/60 hover:text-accent hover:bg-white/5 rounded-md transition-all"
             >
               <ChevronRight size={48} strokeWidth={1} />
             </button>

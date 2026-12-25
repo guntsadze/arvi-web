@@ -61,6 +61,8 @@ without a service.
   the green action colour. `accent` is a quiet grey, not a highlight.
   Both themes are there, so never write `text-white` or `bg-black` on a page.
   What lies over a photo or a black backdrop gets the class `dark`.
+- **Corners:** one size for the whole site, `--radius` in `app/globals.css`. Use
+  `rounded-md`; `rounded-full` only for circles.
 
 ## Traps
 

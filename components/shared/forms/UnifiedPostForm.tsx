@@ -125,7 +125,7 @@ export function UnifiedPostForm({
               <button
                 type="button"
                 onClick={() => removeItem(item.localId)}
-                className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-background"
+                className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-md bg-error text-background"
               >
                 <X size={9} />
               </button>

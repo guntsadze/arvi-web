@@ -45,7 +45,7 @@ export const CarCard = ({ car, onClick }: CarCardProps) => {
   return (
     <Card
       onClick={onClick}
-      className="light group relative bg-[#f2f0e9] min-h-[450px] flex flex-col rounded-none shadow-xl transition-all hover:-translate-y-2 duration-300 cursor-pointer border-stone-300"
+      className="light group relative bg-[#f2f0e9] min-h-[450px] flex flex-col rounded-md shadow-xl transition-all hover:-translate-y-2 duration-300 cursor-pointer border-stone-300"
     >
       {/* ზედა დეკორატიული "წებოვანი ლენტი" */}
       {car.licensePlate && (
