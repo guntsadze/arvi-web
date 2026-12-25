@@ -3,6 +3,7 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import {
   DRIVE_TYPES,
   FUEL_TYPES,
+  labelOf,
   TRANSMISSION_TYPES,
 } from "@/constants/carOptions";
 import type { Car } from "@/types/car.types";
@@ -67,8 +68,3 @@ export function CarSpecs({ car, description }: CarSpecsProps) {
     </SectionWrapper>
   );
 }
-
-const labelOf = (
-  options: readonly { value: string; label: string }[],
-  value?: string | null,
-) => options.find((option) => option.value === value)?.label ?? value;

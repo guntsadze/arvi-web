@@ -3,10 +3,23 @@ import { useOpenItem } from "@/hooks/useOpenItem";
 import type { ListingDetails, ListingSummary } from "@/types/listing.types";
 import { ListingTile } from "./ListingTile";
 import { OpenListing } from "./OpenListing";
+import { useUnlistedListing } from "./useUnlistedListing";
+
+interface ListingGridProps {
+  listings: ListingSummary[];
+  loading: boolean;
+}
 
 /** The found listings. A click unfolds one in place, and one is open at a time. */
-export function ListingGrid({ listings }: { listings: ListingSummary[] }) {
+export function ListingGrid({ listings, loading }: ListingGridProps) {
   const { openId, open, close } = useOpenItem("listing");
+  const isUnlisted = !loading && !listings.some(({ id }) => id === openId);
+  const unlisted = useUnlistedListing(isUnlisted ? openId : null);
+  // First while it is open; once closed, only what was searched for remains.
+  const shown =
+    unlisted.listing?.id === openId && unlisted.listing
+      ? [unlisted.listing, ...listings.filter(({ id }) => id !== openId)]
+      : listings;
   const grid = useRef<HTMLDivElement>(null);
   const lastOpenId = useRef(openId);
   // What the owner did in an open listing, so its tile tells the same.
@@ -32,7 +45,10 @@ export function ListingGrid({ listings }: { listings: ListingSummary[] }) {
       ref={grid}
       className="grid grid-flow-row-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
     >
-      {listings
+      {unlisted.error && (
+        <p className="col-span-full text-sm text-error">{unlisted.error}</p>
+      )}
+      {shown
         .filter(({ id }) => !removedIds.includes(id))
         .map((found) => {
           const listing = { ...found, ...changes[found.id] };

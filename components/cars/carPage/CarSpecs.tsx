@@ -2,14 +2,10 @@ import { Fuel, Gauge, Settings } from "lucide-react";
 import {
   DRIVE_TYPES,
   FUEL_TYPES,
+  labelOf,
   TRANSMISSION_TYPES,
 } from "@/constants/carOptions";
 import type { Car } from "@/services/cars/cars.service";
-
-type Options = readonly { value: string; label: string }[];
-
-const labelOf = (options: Options, value?: string) =>
-  options.find((option) => option.value === value)?.label ?? value;
 
 /** The car's numbers in tiles. What isn't filled in has no tile. */
 export function CarSpecs({ car }: { car: Car }) {

@@ -36,7 +36,7 @@ export default function MarketplacePage() {
 
         {/* The grid reads the address, which a prebuilt page doesn't have yet. */}
         <Suspense>
-          <ListingGrid listings={listings} />
+          <ListingGrid listings={listings} loading={loading} />
         </Suspense>
 
         {nothingFound && (

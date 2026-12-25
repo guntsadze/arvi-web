@@ -6,6 +6,7 @@ export const CURRENCIES = ["GEL", "USD", "EUR"] as const;
 /** One listing as GET /marketplace/search returns it. */
 export interface ListingSummary {
   id: string;
+  userId: string;
   title: string;
   price: number;
   currency: string;
@@ -15,7 +16,6 @@ export interface ListingSummary {
 
 /** One listing with everything its page shows. */
 export interface ListingDetails extends ListingSummary {
-  userId: string;
   status: string;
   description?: string | null;
   user: {

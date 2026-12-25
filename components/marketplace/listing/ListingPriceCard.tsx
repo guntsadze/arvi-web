@@ -1,4 +1,5 @@
 import { CircleDollarSign, Edit3, MapPin, Trash2 } from "lucide-react";
+import { formatPrice } from "./formatPrice";
 import { SoldBadge } from "./SoldBadge";
 import { ContactSellerButton } from "./ContactSellerButton";
 
@@ -66,9 +67,7 @@ export function ListingPriceCard({
       </div>
 
       <h2 className="text-3xl @xs:text-5xl font-black text-text-primary mb-6">
-        {listing.price > 0
-          ? `${listing.price.toLocaleString()} ${listing.currency}`
-          : "ფასი შეთანხმებით"}
+        {formatPrice(listing)}
       </h2>
 
       <div className="space-y-3 mb-8">
