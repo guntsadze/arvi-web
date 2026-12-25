@@ -10,7 +10,7 @@ interface SidePanelProps {
 
 /** A panel over the right side of the page. */
 export function SidePanel({ title, onClose, children }: SidePanelProps) {
-  // Outside the car form in the page, because a form can't hold another form.
+  // Outside the page, because it may be a form, which can't hold another one.
   return createPortal(
     <div className="fixed inset-0 z-[220] flex justify-end">
       <div onClick={onClose} className="absolute inset-0 bg-background/80" />
@@ -18,7 +18,7 @@ export function SidePanel({ title, onClose, children }: SidePanelProps) {
         role="dialog"
         aria-modal
         aria-label={title}
-        // React passes events on to the car form, which would save itself.
+        // React passes events on to a form around it, which would save itself.
         onSubmit={(event) => event.stopPropagation()}
         className="relative flex h-full w-full max-w-md flex-col gap-5 overflow-y-auto border-l border-border bg-card p-5"
       >

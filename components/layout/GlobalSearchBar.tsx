@@ -285,7 +285,7 @@ export function GlobalSearchBar() {
                   {results.events.map((event) => (
                     <Link
                       key={event.id}
-                      href="/events"
+                      href={`/events/${event.id}`}
                       onClick={() => setIsOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-surface-1-hover transition-colors"
                     >

@@ -6,7 +6,7 @@ import { NextServices } from "./NextServices";
 import { RecordCard } from "./RecordCard";
 import { RecordForm } from "./RecordForm";
 import { MAINTENANCE, type RecordKind } from "./recordKinds";
-import { SidePanel } from "./SidePanel";
+import { SidePanel } from "@/components/ui/SidePanel";
 import { useCarRecords } from "./useCarRecords";
 
 interface RecordsSectionProps {

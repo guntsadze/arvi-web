@@ -1,12 +1,12 @@
 import { Fragment, useEffect, useRef, useState } from "react";
+import { useOpenItem } from "@/hooks/useOpenItem";
 import type { ListingDetails, ListingSummary } from "@/types/listing.types";
 import { ListingTile } from "./ListingTile";
 import { OpenListing } from "./OpenListing";
-import { useOpenListing } from "./useOpenListing";
 
 /** The found listings. A click unfolds one in place, and one is open at a time. */
 export function ListingGrid({ listings }: { listings: ListingSummary[] }) {
-  const { openId, open, close } = useOpenListing();
+  const { openId, open, close } = useOpenItem("listing");
   const grid = useRef<HTMLDivElement>(null);
   const lastOpenId = useRef(openId);
   // What the owner did in an open listing, so its tile tells the same.

@@ -4,13 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface ConfirmListingModalProps {
+interface ConfirmModalProps {
   isOpen: boolean;
   /** The action, as the heading and the confirm button say it. */
   heading: string;
   confirmLabel: string;
   message: string;
-  listingTitle: string;
+  /** What it is about, like the title of a listing. */
+  subject: string;
   /** Red, for what cannot be undone. */
   danger?: boolean;
   error?: string | null;
@@ -19,18 +20,18 @@ interface ConfirmListingModalProps {
   onCancel: () => void;
 }
 
-export const ConfirmListingModal = ({
+export const ConfirmModal = ({
   isOpen,
   heading,
   confirmLabel,
   message,
-  listingTitle,
+  subject,
   danger = false,
   error,
   loading,
   onConfirm,
   onCancel,
-}: ConfirmListingModalProps) => (
+}: ConfirmModalProps) => (
   <AnimatePresence>
     {isOpen && (
       <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
@@ -68,7 +69,7 @@ export const ConfirmListingModal = ({
                   {heading}
                 </p>
                 <p className="text-[11px] font-mono text-text-secondary mt-0.5 truncate">
-                  {listingTitle}
+                  {subject}
                 </p>
               </div>
               <button

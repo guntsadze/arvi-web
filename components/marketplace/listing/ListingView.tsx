@@ -11,7 +11,7 @@ import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
 import type { ListingDetails } from "@/types/listing.types";
 import { CarSpecs } from "./CarSpecs";
-import { ConfirmListingModal } from "./ConfirmListingModal";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { ListingPhotos } from "./ListingPhotos";
 import { ListingPriceCard } from "./ListingPriceCard";
 import { useListing } from "./useListing";
@@ -107,10 +107,10 @@ export function ListingView(props: ListingViewProps) {
           marketplaceService.updateListing(listingId, data)
         }
       />
-      <ConfirmListingModal
+      <ConfirmModal
         isOpen={asking !== null}
         {...CONFIRM_TEXT[asking ?? "sold"]}
-        listingTitle={listing.title}
+        subject={listing.title}
         error={error}
         loading={working}
         onConfirm={confirm}

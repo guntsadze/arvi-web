@@ -6,6 +6,7 @@ export const PUBLIC_ROUTES = [
   "/cars",
   "/marketplace",
   "/listings",
+  "/events",
   "/profile",
   "/user",
   "/login",

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import type { Car } from "@/services/cars/cars.service";
 import { MAINTENANCE, MODIFICATIONS, type RecordKind } from "./recordKinds";
 import { RecordsSection } from "./RecordsSection";
-import { SidePanel } from "./SidePanel";
+import { SidePanel } from "@/components/ui/SidePanel";
 
 /** Opens the car's modifications and service history. They save on their own. */
 export function CarRecords({ car }: { car: Car }) {
