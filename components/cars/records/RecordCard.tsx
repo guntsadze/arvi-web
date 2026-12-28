@@ -35,7 +35,7 @@ export function RecordCard(props: RecordCardProps) {
   const { kind, record, canEdit, onEdit, onRemove } = props;
 
   return (
-    <li className="rounded-lg border border-border bg-surface-1 p-4 text-sm">
+    <li className="rounded-md bg-surface-2/60 p-4 text-sm">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold break-words text-text-primary">

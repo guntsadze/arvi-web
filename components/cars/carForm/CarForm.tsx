@@ -1,16 +1,12 @@
-"use client";
-
 import { useWatch } from "react-hook-form";
-import { X } from "lucide-react";
 import { CarRecords } from "@/components/cars/records/CarRecords";
 import { Button } from "@/components/ui/Button";
+import { SidePanel } from "@/components/ui/SidePanel";
 import { useCarForm } from "@/hooks/useCarForm";
 import type { Car } from "@/services/cars/cars.service";
+import { CarFields } from "./CarFields";
 import { CarPhotos } from "./CarPhotos";
-import { DetailFields } from "./DetailFields";
-import { MainFields } from "./MainFields";
 import { PublicSwitch } from "./PublicSwitch";
-import { StoryFields } from "./StoryFields";
 
 interface CarFormProps {
   /** The car to edit. Without it the form adds a new one. */
@@ -20,56 +16,36 @@ interface CarFormProps {
   onSaved: () => void;
 }
 
-/** Adds or edits a car on one screen that covers the whole page. */
+/** Adds or edits a car in a panel over the right side of the page. */
 export function CarForm({ car, garageId, onClose, onSaved }: CarFormProps) {
-  const { control, register, setValue, photos, save, isSaving } = useCarForm({
-    car,
-    garageId,
-    onSaved,
-  });
+  const form = useCarForm({ car, garageId, onSaved });
+  const { control, register, setValue, photos, save, isSaving } = form;
   const bodyType = useWatch({ control, name: "bodyType" });
 
+  // A click beside the panel closes it, and that is easy to do by accident.
+  const close = () => {
+    if (form.hasChanges && !confirm("დავხუროთ შენახვის გარეშე?")) return;
+    onClose();
+  };
+
   return (
-    <div
-      role="dialog"
-      aria-modal
-      aria-labelledby="car-form-title"
-      className="fixed inset-0 z-[60] bg-background"
+    <SidePanel
+      title={car ? `${car.make} ${car.model}` : "ავტომობილის დამატება"}
+      onClose={close}
     >
-      <form onSubmit={save} noValidate className="flex h-full flex-col">
-        <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3">
-          <h1 id="car-form-title" className="text-lg font-bold text-text-primary">
-            {car ? "ავტომობილის რედაქტირება" : "ავტომობილის დამატება"}
-          </h1>
-          <Button variant="ghost" onClick={onClose} type="button" aria-label="დახურვა">
-            <X size={20} />
+      <form onSubmit={save} noValidate className="flex flex-1 flex-col gap-4">
+        <CarPhotos photos={photos} bodyType={bodyType} />
+        {car && <CarRecords car={car} />}
+        <CarFields control={control} register={register} setValue={setValue} />
+
+        <footer className="sticky -bottom-5 z-10 -mx-5 mt-auto -mb-5 flex items-center justify-between gap-4 bg-card px-5 py-4">
+          <PublicSwitch control={control} />
+          {/* Saving earlier would leave out the photos still on their way. */}
+          <Button type="submit" isLoading={isSaving || photos.isUploading}>
+            {car ? "შენახვა" : "გარაჟში დამატება"}
           </Button>
-        </header>
-
-        <div className="flex-1 overflow-y-auto overscroll-contain">
-          <div className="mx-auto grid max-w-7xl gap-4 p-4 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="space-y-4">
-              <CarPhotos photos={photos} bodyType={bodyType} />
-              {car && <CarRecords car={car} />}
-            </aside>
-            <div className="space-y-3">
-              <MainFields control={control} setValue={setValue} />
-              <DetailFields control={control} />
-              <StoryFields control={control} register={register} />
-            </div>
-          </div>
-        </div>
-
-        <footer className="border-t border-border bg-card px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-            <PublicSwitch control={control} />
-            {/* Saving earlier would leave out the photos still on their way. */}
-            <Button type="submit" isLoading={isSaving || photos.isUploading}>
-              {car ? "შენახვა" : "გარაჟში დამატება"}
-            </Button>
-          </div>
         </footer>
       </form>
-    </div>
+    </SidePanel>
   );
 }

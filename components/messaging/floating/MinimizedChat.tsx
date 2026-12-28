@@ -49,11 +49,11 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
           className="w-7 h-7 scale-75"
           isOnline={online}
         />
-        <span className="flex-1 truncate text-left text-[11px] font-black text-accent uppercase tracking-widest">
+        <span className="flex-1 truncate text-left text-sm font-bold text-accent">
           {shortNameOf(chat.user)}
         </span>
         {!!unread && (
-          <span className="text-[11px] font-black text-accent">{unread}</span>
+          <span className="text-2xs font-bold text-accent">{unread}</span>
         )}
         <span
           className={cn(

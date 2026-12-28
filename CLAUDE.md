@@ -18,9 +18,13 @@ Talk to the user in Georgian. Be critical, don't just agree.
   first and must be live before this repo is pushed to `master`.
 - Search for an existing component, hook or helper before writing one.
 - Text the user sees is Georgian.
-- **Text must be readable:** contrast 4.5:1 or more, never smaller than 11px.
+- **Text must be readable:** contrast 4.5:1 or more, never smaller than 12px. The
+  sizes and what each is for are in `app/globals.css` (`text-2xs` to `text-lg`).
   `text-accent` is light, `bg-accent` is dark. Green (`bg-primary` with
   `text-primary-foreground`) is for main buttons, `bg-highlight` for small marks.
+- **One font:** the device's own (`--font-sans` in `app/globals.css`). No
+  `font-mono`, `uppercase`, `italic` or `tracking-*`: in Georgian they look like
+  another font. The heaviest weight is `font-bold`.
 
 ## Commands
 

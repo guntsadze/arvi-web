@@ -25,6 +25,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       <MessageList
         messages={chat.messages}
         currentUserId={currentUser?.id}
+        partnerAvatar={partner?.user.avatar}
         loading={chat.loading}
         isTyping={chat.isPartnerTyping}
         onLoadOlder={chat.loadOlder}

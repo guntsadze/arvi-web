@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import type { Car } from "@/types/car.types";
 import type { GarageSummary } from "@/types/user";
 import { GarageNameModal } from "./GarageNameModal";
-import { GarageSwitcher } from "./GarageSwitcher";
+import { GarageMenu } from "./GarageMenu";
 import { GarageView } from "./GarageView";
 
 interface GarageShowroomProps {
@@ -55,32 +55,29 @@ export function GarageShowroom({
 
   return (
     <section className="space-y-4">
-      <GarageSwitcher
+      <GarageMenu
         garages={garages}
-        selectedId={garage?.id}
+        selected={garage}
         onSelect={setChosenId}
         onCreate={isOwner ? () => setNaming("new") : undefined}
         onRename={isOwner ? setNaming : undefined}
       />
 
-      {garage && (
-        <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
-          {carsByGarage ? (
-            <GarageView
-              key={garage.id}
-              cars={carsByGarage[garage.id] ?? []}
-              isOwner={isOwner}
-              onAddCar={() => onAddCar(garage.id)}
-              onParkVehicle={
-                carsElsewhere ? () => onParkVehicle(garage.id) : undefined
-              }
-              {...carActions}
-            />
-          ) : (
-            <CarsPending failed={loadFailed} onRetry={onRetry} />
-          )}
-        </div>
-      )}
+      {garage &&
+        (carsByGarage ? (
+          <GarageView
+            key={garage.id}
+            cars={carsByGarage[garage.id] ?? []}
+            isOwner={isOwner}
+            onAddCar={() => onAddCar(garage.id)}
+            onParkVehicle={
+              carsElsewhere ? () => onParkVehicle(garage.id) : undefined
+            }
+            {...carActions}
+          />
+        ) : (
+          <CarsPending failed={loadFailed} onRetry={onRetry} />
+        ))}
 
       {naming && (
         <GarageNameModal
@@ -101,7 +98,7 @@ function CarsPending({
   onRetry: () => void;
 }) {
   return (
-    <div className="flex aspect-[4/3] flex-col items-center justify-center gap-4 text-sm text-text-secondary md:aspect-[21/9]">
+    <div className="flex aspect-[2/1] flex-col items-center justify-center gap-4 text-sm text-text-secondary md:aspect-[3/1]">
       {failed ? (
         <>
           <p>მანქანები ვერ ჩაიტვირთა</p>

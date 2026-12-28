@@ -36,7 +36,7 @@ export function useGroupPostActions(post: any, refresh: () => void) {
 
   // ─── Delete ────────────────────────────────────────
   const handleDeletePost = async () => {
-    if (!confirm("TERMINATE_POST_DATA?")) return;
+    if (!confirm("წავშალოთ პოსტი?")) return;
     try {
       await groupsService.deleteGroupPost(post.groupId, post.id);
       refresh();

@@ -49,8 +49,8 @@ export function GroupPostCard({ post, refresh, myRole }: GroupPostCardProps) {
         {actions.isPinned && (
           <div className="absolute -top-2 left-4 z-20 bg-accent px-2 py-0.5 flex items-center gap-1">
             <Pin size={10} className="text-text-primary fill-text-primary" />
-            <span className="font-mono text-[11px] text-text-primary font-bold uppercase tracking-widest">
-              Pinned_Entry
+            <span className="text-base text-text-primary font-bold">
+              მიმაგრებული
             </span>
           </div>
         )}

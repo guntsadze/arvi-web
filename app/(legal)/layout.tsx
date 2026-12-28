@@ -23,7 +23,7 @@ export default function LegalLayout({
                 className="-rotate-12"
               />
             </div>
-            <span className="text-lg font-semibold tracking-tight text-text-primary">
+            <span className="text-lg font-semibold text-text-primary">
               Arvi
             </span>
           </Link>

@@ -49,10 +49,10 @@ export const SinglePostView = ({ postId }: SinglePostViewProps) => {
     return (
       <div className="flex flex-col items-center justify-center p-20 border-2 border-dashed border-border bg-surface-1/50">
         <AlertCircle className="w-8 h-8 text-error mb-2" />
-        <p className="text-text-secondary font-mono text-xs uppercase">{error}</p>
+        <p className="text-text-secondary text-sm">{error}</p>
         <button
           onClick={() => window.history.back()}
-          className="mt-4 text-[11px] text-accent underline font-black uppercase"
+          className="mt-4 text-sm text-accent underline font-bold"
         >
           Feed - ზე დაბრუნება
         </button>

@@ -13,10 +13,10 @@ export const NO_FILTERS: ListingFilters = {
 };
 
 export const SORT_OPTIONS = [
-  { value: "newest", label: "ჯერ ახალი" },
-  { value: "priceAsc", label: "ჯერ იაფი" },
-  { value: "priceDesc", label: "ჯერ ძვირი" },
-  { value: "popular", label: "ჯერ პოპულარული" },
+  { value: "newest", label: "ჯერ ახალი", short: "ახალი" },
+  { value: "priceAsc", label: "ჯერ იაფი", short: "იაფი" },
+  { value: "priceDesc", label: "ჯერ ძვირი", short: "ძვირი" },
+  { value: "popular", label: "ჯერ პოპულარული", short: "პოპულარული" },
 ];
 
 const OLDEST_YEAR = 1950;

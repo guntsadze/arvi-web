@@ -24,7 +24,7 @@ export default function Page() {
   if (error) {
     return (
       <div className="min-h-screen bg-background py-12 px-4">
-        <div className="max-w-7xl mx-auto text-center text-error font-mono py-20">
+        <div className="max-w-7xl mx-auto text-center text-error py-20">
           ERROR: {error}
         </div>
       </div>
@@ -35,7 +35,7 @@ export default function Page() {
     <div className="min-h-screen bg-background px-4 py-6">
       <h1 className="sr-only">ავტომოყვარულები</h1>
       <div className="mx-auto max-w-4xl">
-        <ul className="divide-y divide-border overflow-hidden rounded-md border border-border bg-surface-1">
+        <ul className="glass divide-y divide-border overflow-hidden rounded-md border border-border bg-surface-1">
           {users.map((user) => (
             <UserRow key={user.id} user={user} />
           ))}

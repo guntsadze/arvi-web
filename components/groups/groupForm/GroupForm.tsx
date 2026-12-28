@@ -61,7 +61,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
       onClose();
       router.push(`/groups/${response.slug}`);
     } catch (error) {
-      console.error("FAILED_TO_INITIALIZE_NODE:", error);
+      console.error("Creating the group failed:", error);
     }
   };
 
@@ -76,19 +76,19 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-16 pb-24">
           {/* Section 1: Identity */}
           <div className="space-y-6">
-            <FormSection title="Node Identity" />
+            <FormSection title="სახელი და მისამართი" />
             <GroupIdentitySection register={register} errors={errors} />
           </div>
 
           {/* Section 2: Configuration */}
           <div className="space-y-6">
-            <FormSection title="System Configuration" />
+            <FormSection title="ხილვადობა" />
             <GroupSettingsSection register={register} />
           </div>
 
           {/* Section 3: Content & Rules */}
           <div className="space-y-6">
-            <FormSection title="Protocol & Manifest" />
+            <FormSection title="აღწერა და წესები" />
             <GroupContentSection register={register} />
           </div>
 
@@ -101,11 +101,6 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
               submitLabel="ჯგუფის შექმნა"
             />
 
-            <div className="mt-4 opacity-50">
-              <p className="font-mono text-[11px] text-text-primary uppercase tracking-[0.2em]">
-                System_Status: Awaiting_Deployment...
-              </p>
-            </div>
           </div>
         </form>
       </div>

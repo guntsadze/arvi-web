@@ -1,19 +1,16 @@
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { CarPhotos } from "@/components/cars/CarPhotos";
 import { CarHistory } from "@/components/cars/records/CarHistory";
 import { EditListingPanel } from "@/components/marketplace/EditListingPanel";
 import { InspectionReport } from "@/components/marketplace/inspection/InspectionReport";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
-import { usePresence } from "@/context/PresenceContext";
+import { Button } from "@/components/ui/Button";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { marketplaceService } from "@/services/marketplace.service";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
 import type { ListingDetails } from "@/types/listing.types";
-import { CarSpecs } from "./CarSpecs";
-import { ConfirmModal } from "@/components/ui/ConfirmModal";
-import { ListingPriceCard } from "./ListingPriceCard";
+import { ListingInfo } from "./ListingInfo";
 import { useListing } from "./useListing";
 
 const CONFIRM_TEXT = {
@@ -35,7 +32,7 @@ interface ListingViewProps {
   /** The owner edited it or marked it as sold. */
   onChange?: (changes: Partial<ListingDetails>) => void;
   onRemoved: () => void;
-  /** Shows the title and a way back. The market has its own heading. */
+  /** Shows a way back. The market has its own button to close it. */
   onBack?: () => void;
 }
 
@@ -43,7 +40,6 @@ interface ListingViewProps {
 export function ListingView(props: ListingViewProps) {
   const { id, onChange, onRemoved, onBack } = props;
   const currentUser = useAppSelector(selectCurrentUser);
-  const { isUserOnline } = usePresence();
   const [isEditOpen, setIsEditOpen] = useState(false);
   const { listing, loadError, merge, asking, ask, confirm, working, error } =
     useListing(id, { onChange, onRemoved });
@@ -65,26 +61,23 @@ export function ListingView(props: ListingViewProps) {
   return (
     // The width of the market's list, not of the window, decides the columns.
     <div className="@container flex flex-col gap-6">
-      {onBack && <PageHeader title={listing.title} onBack={onBack} />}
-      <div className="grid items-start gap-6 @2xl:grid-cols-[minmax(0,1fr)_240px] @4xl:grid-cols-[minmax(0,1fr)_300px]">
+      {onBack && (
+        <Button variant="ghost" className="self-start" onClick={onBack}>
+          <ArrowLeft size={18} />
+          მარკეტი
+        </Button>
+      )}
+      <div className="grid gap-6 @xl:grid-cols-[minmax(0,3fr)_minmax(15rem,2fr)]">
         <CarPhotos car={car} alt={listing.title} />
-        <div className="space-y-4">
-          <ListingPriceCard
-            listing={listing}
-            isOwner={isOwner}
-            onEdit={() => setIsEditOpen(true)}
-            onSold={() => ask("sold")}
-            onDelete={() => ask("delete")}
-          />
-          <UserAvatarItem
-            user={listing.user}
-            variant="card"
-            isOnline={isUserOnline(listing.user.id)}
-          />
-        </div>
+        <ListingInfo
+          listing={listing}
+          isOwner={isOwner}
+          onEdit={() => setIsEditOpen(true)}
+          onSold={() => ask("sold")}
+          onDelete={() => ask("delete")}
+        />
       </div>
 
-      <CarSpecs car={car} description={listing.description} />
       {/* A hidden car's history is closed to buyers, even while it is for sale. */}
       {car && (car.isPublic || isOwner) && (
         <CarHistory

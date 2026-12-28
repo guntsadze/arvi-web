@@ -1,5 +1,4 @@
-"use client";
-
+import { Button } from "@/components/ui/Button";
 import { useOpenChat } from "@/hooks/messaging/useOpenChat";
 
 /** Opens the chat with the seller. */
@@ -8,15 +7,15 @@ export function ContactSellerButton({ sellerId }: { sellerId: string }) {
 
   return (
     <>
-      <button
-        type="button"
+      <Button
+        size="lg"
+        className="w-full"
+        isLoading={opening}
         onClick={() => openChatWith(sellerId)}
-        disabled={opening}
-        className="w-full py-4 bg-primary hover:bg-primary-hover text-primary-foreground font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-accent/20 disabled:opacity-60"
       >
         მიწერე გამყიდველს
-      </button>
-      {error && <p className="mt-2 text-sm text-error">{error}</p>}
+      </Button>
+      {error && <p className="text-sm text-error">{error}</p>}
     </>
   );
 }

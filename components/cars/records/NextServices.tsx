@@ -21,7 +21,7 @@ export function NextServices({ records, carMileage }: NextServicesProps) {
   if (!services.length) return null;
 
   return (
-    <div className="rounded-lg border border-border bg-surface-2 p-3 text-sm">
+    <div className="rounded-md bg-surface-2 p-3 text-sm">
       <h3 className="mb-2 flex items-center gap-2 font-semibold text-text-primary">
         <BellRing size={16} />
         შემდეგი სერვისი

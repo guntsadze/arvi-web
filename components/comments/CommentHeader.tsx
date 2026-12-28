@@ -22,12 +22,12 @@ export function CommentHeader(props: CommentHeaderProps) {
     <div className="flex min-h-7 items-center gap-2">
       <Link
         href={`/profile/${comment.user.username}`}
-        className="truncate text-sm font-semibold text-text-primary hover:underline"
+        className="truncate text-base font-semibold text-text-primary hover:underline"
       >
         {fullNameOf(comment.user)}
       </Link>
       {isPostAuthor && (
-        <span className="shrink-0 rounded border border-border px-1.5 text-[11px] text-text-primary">
+        <span className="shrink-0 rounded border border-border px-1.5 text-xs text-text-primary">
           ავტორი
         </span>
       )}

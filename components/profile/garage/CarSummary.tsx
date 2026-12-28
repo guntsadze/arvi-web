@@ -1,0 +1,26 @@
+import Link from "next/link";
+import type { Car } from "@/types/car.types";
+import { carTitle } from "./carTitle";
+
+/** The name and the main numbers of the car in the middle. */
+export function CarSummary({ car }: { car: Car }) {
+  const facts = [
+    car.nickname && `${car.make} ${car.model}`,
+    car.year,
+    car.horsepower && `${car.horsepower} ცხ.ძ.`,
+    car.mileage && `${car.mileage.toLocaleString()} კმ`,
+  ].filter(Boolean);
+
+  return (
+    <>
+      <h2 className="truncate text-2xl font-bold text-text-primary">
+        <Link href={`/cars/${car.id}`} className="hover:underline">
+          {carTitle(car)}
+        </Link>
+      </h2>
+      <p className="truncate text-sm text-text-secondary">
+        {facts.join(" · ")}
+      </p>
+    </>
+  );
+}

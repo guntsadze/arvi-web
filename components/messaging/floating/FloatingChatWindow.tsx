@@ -6,11 +6,13 @@ import { fullNameOf, shortNameOf } from "@/lib/personName";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { usePresence } from "@/context/PresenceContext";
 import { useChat } from "@/hooks/messaging/useChat";
-import { useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { closeChat, toggleMinimize } from "@/store/slices/floatingChatsSlice";
+import { selectCurrentUser } from "@/store/slices/userSlice";
 import type { FloatingChat } from "@/types/chat.types";
+import { MessageList } from "../MessageList";
+import { TypingIndicator } from "../TypingIndicator";
 import { FloatingInput } from "./FloatingInput";
-import { FloatingMessages } from "./FloatingMessages";
 
 export interface FloatingChatProps {
   chat: FloatingChat;
@@ -20,6 +22,7 @@ export interface FloatingChatProps {
 
 export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
   const dispatch = useAppDispatch();
+  const viewer = useAppSelector(selectCurrentUser);
   const { isUserOnline } = usePresence();
   const messaging = useChat(chat.conversationId);
 
@@ -39,7 +42,7 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
             showName={false}
             isOnline={isUserOnline(chat.user.id)}
           />
-          <h3 className="text-[11px] font-black text-accent uppercase tracking-widest leading-none">
+          <h3 className="text-base font-bold text-accent leading-none">
             {fullNameOf(chat.user)}
           </h3>
         </div>
@@ -64,14 +67,19 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
         </div>
       </div>
 
-      <FloatingMessages
+      <MessageList
         messages={messaging.messages}
-        partnerName={shortNameOf(chat.user)}
+        currentUserId={viewer?.id}
+        partnerAvatar={chat.user.avatar}
+        loading={messaging.loading}
         isTyping={messaging.isPartnerTyping}
         onLoadOlder={messaging.loadOlder}
       />
+      {messaging.isPartnerTyping && (
+        <TypingIndicator userName={shortNameOf(chat.user)} />
+      )}
       {messaging.error && (
-        <p className="px-3 py-1 text-[11px] text-error">{messaging.error}</p>
+        <p className="px-3 py-1 text-sm text-error">{messaging.error}</p>
       )}
       <FloatingInput
         onSend={messaging.send}

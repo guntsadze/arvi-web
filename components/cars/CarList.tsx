@@ -27,7 +27,7 @@ export function CarList({ cars, loading }: CarListProps) {
         <p className="mb-4 text-sm text-error">{unlisted.error}</p>
       )}
       {cars.length > 0 && (
-        <ul className="divide-y divide-border overflow-hidden rounded-md border border-border bg-surface-1">
+        <ul className="glass divide-y divide-border overflow-hidden rounded-md border border-border bg-surface-1">
           {cars.map((car) => (
             <CarRow key={car.id} car={car} onOpen={() => open(car.id)} />
           ))}

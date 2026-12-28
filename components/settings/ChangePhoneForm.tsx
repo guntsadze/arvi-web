@@ -72,7 +72,7 @@ export function ChangePhoneForm({ onChanged, onCancel }: ChangePhoneFormProps) {
         />
       )}
 
-      {error && <p className="text-xs text-error">{error}</p>}
+      {error && <p className="text-sm text-error">{error}</p>}
 
       <div className="flex flex-wrap justify-end gap-2">
         {isCodeStep && (

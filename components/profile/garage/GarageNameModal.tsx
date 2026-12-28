@@ -63,7 +63,7 @@ export function GarageNameModal(props: GarageNameModalProps) {
           <X size={16} />
         </button>
 
-        <h2 className="text-lg font-black text-text-primary">{title}</h2>
+        <h2 className="text-lg font-bold text-text-primary">{title}</h2>
 
         <Input
           label="სახელი"
@@ -73,7 +73,7 @@ export function GarageNameModal(props: GarageNameModalProps) {
           autoFocus
         />
 
-        {error && <p className="text-xs text-error">{error}</p>}
+        {error && <p className="text-sm text-error">{error}</p>}
 
         <Button
           type="submit"

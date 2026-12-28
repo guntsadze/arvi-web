@@ -8,7 +8,7 @@ import { z } from "zod";
 import { useMediaUpload } from "@/hooks/useMediaUpload";
 
 const postSchema = z.object({
-  content: z.string().min(1, "Required").max(5000),
+  content: z.string().min(1, "დაწერე ტექსტი").max(5000),
 });
 
 interface UnifiedPostFormProps {
@@ -85,7 +85,7 @@ export function UnifiedPostForm({
       <Icon size={16} />
       {count > 0 && (
         <span
-          className={`absolute -top-1 -right-1 w-4 h-4 text-[11px] text-background flex items-center justify-center font-bold rounded-sm border border-surface-1 ${
+          className={`absolute -top-1 -right-1 w-4 h-4 text-2xs text-background flex items-center justify-center font-bold rounded-sm border border-surface-1 ${
             type === "image" ? "bg-highlight" : "bg-info"
           }`}
         >
@@ -118,7 +118,7 @@ export function UnifiedPostForm({
                 </div>
               )}
               {item.status === "error" && (
-                <div className="absolute inset-0 flex items-center justify-center bg-error/80 text-background text-[11px] font-medium text-center px-1">
+                <div className="absolute inset-0 flex items-center justify-center bg-error/80 text-background text-2xs font-medium text-center px-1">
                   ვერ აიტვირთა
                 </div>
               )}
@@ -136,7 +136,7 @@ export function UnifiedPostForm({
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="relative flex items-end gap-2 bg-surface-1 border border-border p-2 min-h-[54px] shadow-2xl focus-within:border-border transition-all"
+        className="glass relative flex items-end gap-2 bg-surface-1 border border-border p-2 min-h-[54px] shadow-2xl focus-within:border-border transition-all"
       >
         <div className="absolute -top-px -left-px w-1 h-1 bg-accent/50" />
         <div className="absolute -bottom-px -right-px w-1 h-1 bg-accent/50" />
@@ -158,7 +158,7 @@ export function UnifiedPostForm({
           }}
           rows={1}
           placeholder={placeholder}
-          className="flex-1 bg-transparent border-none outline-none font-mono text-sm text-text-primary placeholder:text-text-secondary px-2 py-1.5 resize-none overflow-hidden max-h-[300px]"
+          className="flex-1 bg-transparent border-none outline-none text-base text-text-primary placeholder:text-text-secondary px-2 py-1.5 resize-none overflow-hidden max-h-[300px]"
           disabled={isSubmitting}
         />
 
@@ -206,7 +206,7 @@ export function UnifiedPostForm({
           <button
             type="submit"
             disabled={isSubmitting || isUploading || !content?.trim()}
-            className="ml-2 h-9 px-5 bg-primary hover:bg-primary-hover disabled:bg-surface-1 disabled:text-text-secondary text-background font-black text-[11px] tracking-widest uppercase transition-all flex items-center gap-2"
+            className="ml-2 h-9 px-5 bg-primary hover:bg-primary-hover disabled:bg-surface-1 disabled:text-text-secondary text-background font-bold text-sm transition-all flex items-center gap-2"
             style={{ clipPath: "polygon(10% 0, 100% 0, 100% 100%, 0 100%)" }}
           >
             {isSubmitting || isUploading ? (

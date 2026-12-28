@@ -165,7 +165,7 @@ export function ProfileCompletenessWidget({
         <p
           className={cn(
             "font-semibold text-text-primary",
-            isCompact ? "text-xs" : "text-sm",
+            "text-sm",
           )}
         >
           პროფილი შევსებულია {clampedPercentage}%-ით
@@ -179,22 +179,22 @@ export function ProfileCompletenessWidget({
         />
       </div>
 
-      <ul className={cn("mt-3 space-y-1.5", isCompact && "text-[11px]")}>
+      <ul className={cn("mt-3 space-y-1.5", isCompact && "text-sm")}>
         {visibleMissing.map((item) => (
           <li key={item.actionHref + item.label}>
             <Link
               href={item.actionHref}
-              className="group flex items-center justify-between gap-3 text-xs text-text-secondary transition-colors hover:text-primary"
+              className="group flex items-center justify-between gap-3 text-sm text-text-secondary transition-colors hover:text-primary"
             >
-              <span className="truncate">• {item.label}</span>
-              <span className="shrink-0 font-mono text-[11px] text-primary">
+              <span>• {item.label}</span>
+              <span className="shrink-0 text-sm text-primary">
                 +{item.points}%
               </span>
             </Link>
           </li>
         ))}
         {isCompact && hiddenCount > 0 && (
-          <li className="text-[11px] text-text-muted">+{hiddenCount} სხვა</li>
+          <li className="text-sm text-text-muted">+{hiddenCount} სხვა</li>
         )}
       </ul>
     </div>

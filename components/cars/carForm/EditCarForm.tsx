@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { carsService, type Car } from "@/services/cars/cars.service";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
+import { SidePanel } from "@/components/ui/SidePanel";
 import { CarForm } from "./CarForm";
 
 interface EditCarFormProps {
@@ -43,9 +44,9 @@ export function EditCarForm({ carId, onClose, onSaved }: EditCarFormProps) {
 
   if (!car) {
     return (
-      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-background/95">
-        <Loader2 size={28} className="animate-spin text-primary" />
-      </div>
+      <SidePanel title="ავტომობილის რედაქტირება" onClose={onClose}>
+        <Loader2 size={28} className="m-auto animate-spin text-primary" />
+      </SidePanel>
     );
   }
 

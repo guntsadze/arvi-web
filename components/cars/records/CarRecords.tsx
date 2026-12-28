@@ -13,7 +13,7 @@ export function CarRecords({ car }: { car: Car }) {
   const carName = `${car.make} ${car.model}`;
 
   return (
-    <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+    <div className="grid grid-cols-2 gap-2">
       <Button
         type="button"
         variant="secondary"

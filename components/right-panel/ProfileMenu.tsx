@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { UserPhoto } from "@/components/user/UserPhoto";
+import { useCloseOutside } from "@/hooks/useCloseOutside";
 import { fullNameOf } from "@/lib/personName";
 import { cn } from "@/lib/utils";
 import { authService } from "@/services/auth/auth.services";
@@ -14,25 +15,10 @@ export function ProfileMenu({ user }: { user: User }) {
   const username = user.username ?? "პროფილი";
   const name = fullNameOf({ ...user, username });
 
-  // A click anywhere else or Escape closes it.
-  useEffect(() => {
-    if (!isOpen) return;
-    const closeOutside = (event: PointerEvent) => {
-      if (!menu.current?.contains(event.target as Node)) setIsOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [isOpen]);
+  useCloseOutside(menu, isOpen, () => setIsOpen(false));
 
   return (
-    <div ref={menu} className="relative min-w-0 flex-1">
+    <div ref={menu} className="relative min-w-0">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -63,7 +49,7 @@ export function ProfileMenu({ user }: { user: User }) {
       </button>
 
       {isOpen && (
-        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-md border border-border bg-surface-1 shadow-lg">
+        <div className="glass-over absolute top-full right-0 mt-2 w-64 overflow-hidden rounded-md border border-border bg-surface-1 shadow-lg">
           <ProfileDropdown
             user={user}
             onLogout={() => authService.logout()}

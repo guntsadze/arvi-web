@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useForm } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
-import { ImageIcon, X, Save, AlertCircle, Loader2, Play } from "lucide-react";
+import { ImageIcon, X, Save, Loader2, Play } from "lucide-react";
 import { useMediaUpload } from "@/hooks/useMediaUpload";
 import Image from "next/image";
 
@@ -130,9 +130,8 @@ export function EditPostModal({
           className="relative w-full max-w-2xl bg-surface-1 border border-border shadow-2xl"
         >
           <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-surface-2">
-            <h2 className="text-[11px] font-mono uppercase tracking-widest text-text-secondary">
-              Update Protocol:{" "}
-              {/* <span className="text-accent">POST_{post.id.slice(-6)}</span> */}
+            <h2 className="text-sm text-text-secondary">
+              პოსტის რედაქტირება
             </h2>
             <button
               onClick={onClose}
@@ -146,8 +145,8 @@ export function EditPostModal({
             <div className="flex items-center justify-center py-20">
               <div className="flex flex-col items-center gap-3">
                 <Loader2 className="animate-spin text-accent" size={24} />
-                <span className="text-[11px] font-mono text-text-secondary uppercase tracking-widest">
-                  Fetching post data...
+                <span className="text-sm text-text-secondary">
+                  იტვირთება...
                 </span>
               </div>
             </div>
@@ -155,12 +154,12 @@ export function EditPostModal({
             <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
               <textarea
                 {...register("content")}
-                className="w-full bg-surface-1/50 border border-border p-4 font-mono text-sm text-text-primary focus:border-accent/50 outline-none resize-none min-h-[120px]"
+                className="w-full bg-surface-1/50 border border-border p-4 text-base text-text-primary focus:border-accent/50 outline-none resize-none min-h-[120px]"
               />
 
               <div className="space-y-3">
-                <label className="text-[11px] font-mono text-text-secondary uppercase flex justify-between">
-                  Media Assets <span>{items.length} / 10</span>
+                <label className="text-sm text-text-secondary flex justify-between">
+                  ფოტო და ვიდეო <span>{items.length} / 10</span>
                 </label>
 
                 <div className="grid grid-cols-4 gap-3">
@@ -185,37 +184,33 @@ export function EditPostModal({
                     className="w-full aspect-square flex flex-col items-center justify-center gap-2 border border-dashed border-border hover:border-border hover:bg-surface-1-hover/50 text-text-primary transition-all"
                   >
                     <ImageIcon size={20} />
-                    <span className="text-[11px] uppercase">
-                      Add Media
+                    <span className="text-sm">
+                      დამატება
                     </span>
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-6 border-t border-border">
-                <div className="flex items-center gap-2 text-text-primary text-[11px] font-mono uppercase">
-                  <AlertCircle size={14} />{" "}
-                  <span>Buffer modification active</span>
-                </div>
+              <div className="flex items-center justify-end pt-6 border-t border-border">
                 <div className="flex gap-4">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="text-[11px] font-mono uppercase text-text-secondary hover:text-text-secondary"
+                    className="text-sm text-text-secondary hover:text-text-secondary"
                   >
-                    Abort
+                    გაუქმება
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting || isUploading}
-                    className="flex items-center gap-2 px-6 py-2 bg-primary text-background text-[11px] font-bold uppercase hover:bg-primary-hover disabled:opacity-50 transition-all"
+                    className="flex items-center gap-2 px-6 py-2 bg-primary text-background text-sm font-bold hover:bg-primary-hover disabled:opacity-50 transition-all"
                   >
                     {isSubmitting || isUploading ? (
                       <Loader2 className="animate-spin" size={14} />
                     ) : (
                       <Save size={14} />
                     )}
-                    Execute Update
+                    შენახვა
                   </button>
                 </div>
               </div>

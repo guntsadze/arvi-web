@@ -32,7 +32,7 @@ export function CarRow({ car, onOpen }: CarRowProps) {
 
       <div className="min-w-0 flex-1 space-y-1 sm:flex sm:items-center sm:gap-4 sm:space-y-0">
         <div className="min-w-0 sm:flex-1">
-          <h2 className="flex text-sm font-semibold text-text-primary">
+          <h2 className="flex text-base font-semibold text-text-primary">
             {/* The link's ::after covers the row, so a click anywhere opens it. */}
             <Link
               href={`/cars/${car.id}`}
@@ -42,10 +42,10 @@ export function CarRow({ car, onOpen }: CarRowProps) {
               {car.make} {car.model}
             </Link>
           </h2>
-          <p className="text-xs text-text-secondary">{car.year}</p>
+          <p className="text-sm text-text-secondary">{car.year}</p>
         </div>
 
-        <div className="min-w-0 text-xs text-text-secondary sm:flex-1">
+        <div className="min-w-0 text-sm text-text-secondary sm:flex-1">
           {car.mileage != null && (
             <p className="truncate">{car.mileage.toLocaleString()} კმ</p>
           )}
@@ -54,7 +54,7 @@ export function CarRow({ car, onOpen }: CarRowProps) {
 
         <Link
           href={`/profile/${car.user.username || car.user.id}`}
-          className="relative z-10 flex w-fit max-w-full min-w-0 items-center gap-2 text-xs text-text-secondary hover:text-text-primary sm:w-40"
+          className="relative z-10 flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-text-secondary hover:text-text-primary sm:w-40"
         >
           <UserPhoto avatar={car.user.avatar} size="sm" />
           <span className="truncate">@{car.user.username || car.user.id}</span>

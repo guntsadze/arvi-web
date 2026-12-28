@@ -23,11 +23,11 @@ export const DataRow: React.FC<DataRowProps> = ({
             className="text-text-primary group-hover:text-accent transition-colors"
           />
         )}
-        <span className="text-xs font-mono text-text-secondary uppercase tracking-wider">
+        <span className="text-sm text-text-secondary">
           {label}
         </span>
       </div>
-      <span className="text-sm font-bold text-text-primary font-mono text-right">
+      <span className="text-sm font-bold text-text-primary text-right">
         {value}
       </span>
     </div>

@@ -21,6 +21,7 @@ export function PhotoPicker({ label, photos, single }: PhotoPickerProps) {
       <div className="grid grid-cols-4 gap-2">
         {photos.items.map((item) => (
           <PhotoTile
+            className="aspect-square"
             key={item.localId}
             item={item}
             onRemove={() => photos.removeItem(item.localId)}

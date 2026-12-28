@@ -11,7 +11,7 @@ interface CarPhotosProps {
 
 const isPhotoOrVideo = (file: File) => /^(image|video)\//.test(file.type);
 
-/** The car's gallery. The first photo is the cover; files can also be dropped here. */
+/** The car's gallery in one row. The first photo is the cover; files can also be dropped here. */
 export function CarPhotos({ photos, bodyType }: CarPhotosProps) {
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -27,11 +27,13 @@ export function CarPhotos({ photos, bodyType }: CarPhotosProps) {
     <div
       onDragOver={(event) => event.preventDefault()}
       onDrop={handleDrop}
-      className="grid grid-cols-3 gap-2 lg:grid-cols-2"
+      className="flex shrink-0 gap-2 overflow-x-auto"
     >
       {photos.items.length === 0 && (
-        <div className="col-span-full flex aspect-[2/1] items-center justify-center rounded-lg bg-surface-2 lg:aspect-[4/3]">
-          <CarSilhouette bodyType={bodyType} />
+        <div className="flex h-28 flex-1 items-center justify-center rounded-lg bg-surface-2">
+          <div className="flex w-44 justify-center">
+            <CarSilhouette bodyType={bodyType} />
+          </div>
         </div>
       )}
 
@@ -40,6 +42,7 @@ export function CarPhotos({ photos, bodyType }: CarPhotosProps) {
           key={item.localId}
           item={item}
           isCover={index === 0}
+          className={index === 0 ? "h-28 w-40" : "h-28 w-28"}
           onRemove={() => photos.removeItem(item.localId)}
         />
       ))}
@@ -47,7 +50,7 @@ export function CarPhotos({ photos, bodyType }: CarPhotosProps) {
       <button
         type="button"
         onClick={() => fileInput.current?.click()}
-        className="col-span-full flex h-14 items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border text-sm font-medium text-text-secondary transition-colors hover:border-primary hover:text-text-primary"
+        className="flex h-28 w-28 shrink-0 flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border text-sm font-medium text-text-secondary transition-colors hover:border-primary hover:text-text-primary"
       >
         <ImagePlus size={18} />
         ფოტოს დამატება

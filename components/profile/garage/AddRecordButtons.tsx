@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Wrench, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { RecordForm } from "@/components/cars/records/RecordForm";
 import { RecordsSection } from "@/components/cars/records/RecordsSection";
@@ -8,13 +8,18 @@ import {
   MODIFICATIONS,
   type RecordKind,
 } from "@/components/cars/records/recordKinds";
-import { Button } from "@/components/ui/Button";
 import { SidePanel } from "@/components/ui/SidePanel";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import type { Car } from "@/types/car.types";
 import type { RecordFiles, RecordFormValues } from "@/types/carRecord.types";
+import { carAction } from "./carAction";
 
-/** Adds a service visit or a modification to the car on stage. */
+const BUTTONS = [
+  { kind: MAINTENANCE, icon: Wrench },
+  { kind: MODIFICATIONS, icon: Zap },
+];
+
+/** Adds a service visit or a modification to the car in the middle. */
 export function AddRecordButtons({ car }: { car: Car }) {
   const [openKind, setOpenKind] = useState<RecordKind | null>(null);
   const [isSaved, setIsSaved] = useState(false);
@@ -34,17 +39,18 @@ export function AddRecordButtons({ car }: { car: Car }) {
   };
 
   return (
-    <div className="grid grid-cols-2 gap-2 border-t border-border p-3">
-      {[MAINTENANCE, MODIFICATIONS].map((kind) => (
-        <Button
+    <>
+      {BUTTONS.map(({ kind, icon: Icon }) => (
+        <button
           key={kind.single}
           type="button"
-          variant="secondary"
+          title={kind.single}
           onClick={() => openForm(kind)}
+          className={carAction}
         >
-          <Plus size={16} />
-          {kind.single}
-        </Button>
+          <Icon size={16} />
+          <span className="max-md:sr-only">{kind.single}</span>
+        </button>
       ))}
 
       {openKind && (
@@ -68,6 +74,6 @@ export function AddRecordButtons({ car }: { car: Car }) {
           )}
         </SidePanel>
       )}
-    </div>
+    </>
   );
 }

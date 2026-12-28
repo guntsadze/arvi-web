@@ -69,11 +69,11 @@ export default function FeedPage() {
         )}
 
         {!loading && activities.length === 0 && (
-          <div className="text-center py-24 border border-border bg-surface-1">
-            <p className="text-text-secondary font-mono text-sm uppercase tracking-wider">
+          <div className="glass text-center py-24 border border-border bg-surface-1">
+            <p className="text-text-secondary text-sm">
               // System Log Empty
             </p>
-            <p className="text-text-secondary text-xs mt-2">
+            <p className="text-text-secondary text-sm mt-2">
               No activity recorded in the sector.
             </p>
           </div>

@@ -85,7 +85,7 @@ export const FloatingInput = ({ onSend, onTyping }: FloatingInputProps) => {
             onTyping();
           }}
           placeholder="..."
-          className="min-w-0 flex-1 bg-transparent py-2 text-[11px] font-mono text-accent focus:outline-none placeholder:text-text-secondary"
+          className="min-w-0 flex-1 bg-transparent py-2 text-base text-accent focus:outline-none placeholder:text-text-secondary"
         />
         <button
           type="submit"

@@ -41,7 +41,7 @@ const SellButton = ({ onClick }: any) => (
         size={12}
         className="text-accent group-hover/sell:text-primary-foreground transition-colors"
       />
-      <span className="text-[11px]  font-black text-accent group-hover/sell:text-primary-foreground tracking-tighter">
+      <span className="text-sm  font-bold text-accent group-hover/sell:text-primary-foreground">
         გასაყიდად გატანა
       </span>
     </div>
@@ -60,7 +60,7 @@ const ViewListingButton = ({ listingId }: { listingId: string }) => (
       size={12}
       className="text-success group-hover/view:text-background transition-colors"
     />
-    <span className="text-[11px] font-mono font-black text-success group-hover/view:text-background uppercase tracking-tighter">
+    <span className="text-sm font-bold text-success group-hover/view:text-background">
       განცხადების ნახვა
     </span>
   </Link>
@@ -88,7 +88,7 @@ const InfoPortal = ({ title, isOpen, onClose, children }: any) => {
         <div className="flex items-center justify-between p-3 border-b border-border bg-background">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-highlight animate-pulse" />
-            <h3 className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-accent">
+            <h3 className="text-sm font-bold text-accent">
               {title}
             </h3>
           </div>
@@ -99,7 +99,7 @@ const InfoPortal = ({ title, isOpen, onClose, children }: any) => {
             <X size={16} />
           </button>
         </div>
-        <div className="p-4 max-h-[60vh] overflow-y-auto font-mono">
+        <div className="p-4 max-h-[60vh] overflow-y-auto">
           {children}
         </div>
       </motion.div>
@@ -120,7 +120,7 @@ const ActionButton = ({ icon: Icon, onClick, label }: any) => (
       size={14}
       className="text-text-muted group-hover/btn:text-accent"
     />
-    <span className="text-[11px] font-mono text-text-muted group-hover/btn:text-text-primary uppercase tracking-widest">
+    <span className="text-sm text-text-muted group-hover/btn:text-text-primary">
       {label}
     </span>
   </button>
@@ -196,7 +196,7 @@ export const ProfileCarCard = ({
           {/* License plate: the API sends it to the car's owner only */}
           {car.licensePlate && (
             <div className="absolute bottom-3 left-3 z-20">
-              <div className="bg-white/90 backdrop-blur text-black text-[11px] font-bold px-2 py-0.5 rounded-sm border-l-4 border-info">
+              <div className="bg-white/90 backdrop-blur text-black text-sm font-bold px-2 py-0.5 rounded-sm border-l-4 border-info">
                 {car.licensePlate}
               </div>
             </div>
@@ -211,7 +211,7 @@ export const ProfileCarCard = ({
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success" />
                 </span>
                 <Tag size={9} className="text-success" />
-                <span className="text-[11px]  text-success  tracking-wider">
+                <span className="text-sm  text-success">
                   გასულია გააყიდად
                 </span>
               </div>
@@ -250,10 +250,10 @@ export const ProfileCarCard = ({
           <div className="mb-4">
             <div className="flex items-center gap-2 mb-1">
               <div className="w-1 h-1 bg-text-muted" />
-              <span className="text-s  text-text-muted uppercase tracking-[0.3em]">
+              <span className="text-s  text-text-muted">
                 {car.make}
               </span>
-              <h3 className="text-xs  font-bold text-text-primary uppercase tracking-tight">
+              <h3 className="text-sm  font-bold text-text-primary">
                 {car.model}
               </h3>
             </div>
@@ -288,8 +288,8 @@ export const ProfileCarCard = ({
           </div>
 
           <div className="flex align-center items-center justify-between">
-            <div className="text-[13px] text-text-secondary">გარბენი</div>
-            <div className="text-[11px]">
+            <div className="text-sm text-text-secondary">გარბენი</div>
+            <div className="text-sm">
               {car.mileage?.toLocaleString() || 0}
             </div>
           </div>
@@ -297,17 +297,17 @@ export const ProfileCarCard = ({
           {/* ──── BOTTOM ACTION BAR ──── */}
           <div className="mt-auto pt-4 border-t border-border/50 flex flex-col gap-4">
             {/* Mods & Logs + mileage */}
-            <div className="flex items-center justify-between font-mono">
+            <div className="flex items-center justify-between">
               <div className="flex gap-4">
                 <button
                   onClick={() => setModalType("mods")}
-                  className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-text-muted hover:text-accent transition-colors"
+                  className="flex items-center gap-1.5 text-sm font-bold text-text-muted hover:text-accent transition-colors"
                 >
                   <Zap size={10} /> [მოდიფიკაციები]
                 </button>
                 <button
                   onClick={() => setModalType("logs")}
-                  className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-text-muted hover:text-text-secondary transition-colors"
+                  className="flex items-center gap-1.5 text-sm font-bold text-text-muted hover:text-text-secondary transition-colors"
                 >
                   <Database size={10} /> [სერვისები]
                 </button>
@@ -324,14 +324,14 @@ export const ProfileCarCard = ({
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
                       <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success" />
                     </span>
-                    <span className="text-[11px] text-success font-mono uppercase">
+                    <span className="text-sm text-success">
                       იყიდება
                     </span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-1">
                     <div className="w-1.5 h-1.5 rounded-full bg-success/50 animate-pulse" />
-                    {/* <span className="text-[11px] text-text-secondary font-mono uppercase">
+                    {/* <span className="text-sm text-text-secondary">
                     System_Active
                   </span> */}
                   </div>
@@ -365,21 +365,21 @@ export const ProfileCarCard = ({
                     className="p-3 bg-background border border-border/50 flex justify-between items-center hover:border-accent/30 transition-colors"
                   >
                     <div>
-                      <div className="text-[11px] font-bold text-text-secondary uppercase">
+                      <div className="text-sm font-bold text-text-secondary">
                         {mod.name}
                       </div>
-                      <div className="text-[11px] text-text-muted uppercase tracking-widest">
+                      <div className="text-sm text-text-muted">
                         {mod.brand}
                       </div>
                     </div>
-                    <div className="text-[11px] text-accent font-bold">
+                    <div className="text-sm text-accent font-bold">
                       +{mod.hpGain} HP
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-10 opacity-80 text-[11px] tracking-widest uppercase">
+              <div className="text-center py-10 opacity-80 text-sm">
                 No_Modifications_Found
               </div>
             )}
@@ -400,21 +400,21 @@ export const ProfileCarCard = ({
                     className="relative pl-4 border-l border-border"
                   >
                     <div className="absolute top-0 -left-[1px] w-1 h-2 bg-highlight" />
-                    <div className="text-[11px] text-text-secondary mb-1">
+                    <div className="text-sm text-text-secondary mb-1">
                       {new Date(log.serviceDate).toLocaleDateString()} //
                       SYSTEM_LOG
                     </div>
-                    <div className="text-[11px] font-bold text-text-secondary uppercase tracking-wider">
+                    <div className="text-sm font-bold text-text-secondary">
                       {log.type}
                     </div>
-                    <div className="text-[11px] text-text-muted italic mt-1 font-sans">
+                    <div className="text-sm text-text-muted mt-1">
                       {log.location}
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-10 opacity-80 text-[11px] tracking-widest uppercase">
+              <div className="text-center py-10 opacity-80 text-sm">
                 No_Records_Logged
               </div>
             )}
@@ -428,12 +428,12 @@ export const ProfileCarCard = ({
 function DataField({ label, value, icon, isOrange }: any) {
   return (
     <div className="flex flex-col gap-1 p-2 rounded-sm bg-background border-l border-border hover:border-border transition-colors">
-      <div className="flex items-center gap-1.5 text-[11px] text-text-muted uppercase tracking-tighter font-mono">
+      <div className="flex items-center gap-1.5 text-sm text-text-muted">
         {icon} <span>{label}</span>
       </div>
       <div
         className={cn(
-          "text-[11px] font-black font-mono leading-none",
+          "text-sm font-bold leading-none",
           isOrange ? "text-accent" : "text-text-secondary",
         )}
       >

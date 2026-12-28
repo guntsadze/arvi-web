@@ -40,17 +40,17 @@ export function PostMenu({ onEdit, onDelete, isOwner }: PostMenuProps) {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-surface-1 border border-border shadow-xl z-50 overflow-hidden">
+        <div className="glass-over absolute right-0 mt-2 w-48 bg-surface-1 border border-border shadow-xl z-50 overflow-hidden">
           <div className="flex flex-col">
             <button
               onClick={() => {
                 onEdit();
                 setIsOpen(false);
               }}
-              className="flex items-center gap-3 px-4 py-3 text-[11px] font-mono uppercase text-text-secondary hover:bg-surface-1-hover hover:text-accent transition-colors border-b border-border/50"
+              className="flex items-center gap-3 px-4 py-3 text-sm text-text-secondary hover:bg-surface-1-hover hover:text-accent transition-colors border-b border-border/50"
             >
               <Edit2 size={14} />
-              Edit Records
+              რედაქტირება
             </button>
 
             <button
@@ -58,16 +58,16 @@ export function PostMenu({ onEdit, onDelete, isOwner }: PostMenuProps) {
                 onDelete();
                 setIsOpen(false);
               }}
-              className="flex items-center gap-3 px-4 py-3 text-[11px] font-mono uppercase text-text-secondary hover:bg-error/10/30 hover:text-error transition-colors"
+              className="flex items-center gap-3 px-4 py-3 text-sm text-text-secondary hover:bg-error/10/30 hover:text-error transition-colors"
             >
               <Trash2 size={14} />
-              Delete Entry
+              წაშლა
             </button>
 
             {/* აქ შეგიძლიათ მომავალში დაამატოთ სხვა ღილაკებიც */}
-            <button className="flex items-center gap-3 px-4 py-3 text-[11px] font-mono uppercase text-text-primary hover:bg-surface-1-hover transition-colors">
+            <button className="flex items-center gap-3 px-4 py-3 text-sm text-text-primary hover:bg-surface-1-hover transition-colors">
               <AlertCircle size={14} />
-              Report
+              დარეპორტება
             </button>
           </div>
         </div>

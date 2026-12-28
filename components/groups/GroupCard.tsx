@@ -1,95 +1,70 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
-import { Users, Globe, Lock, ArrowUpRight, Loader2, Plus } from "lucide-react";
-import { Group } from "@/types/groups.types";
-import { GroupAvatarItem } from "../ui/GroupAvatarItem";
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { CoverPhoto } from "@/components/ui/CoverPhoto";
+import { UserPhoto } from "@/components/user/UserPhoto";
 import { useGroupMembership } from "@/hooks/useGroupMembership";
-import { GroupMembershipButton } from "./GroupMembershipButton";
-import { Card } from "../ui/Card";
+import type { ListedGroup } from "@/types/groups.types";
 
-export const GroupCard = ({ group }: { group: Group }) => {
-  const initialIsMemberStatus = Boolean(group.isMember);
-  const { isMember, isLoading, toggleMembership } = useGroupMembership(
-    group.id,
-    initialIsMemberStatus,
-  );
-
-  const handleAction = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    await toggleMembership();
-  };
+/** A group in the list. The whole card opens it. */
+export function GroupCard({ group }: { group: ListedGroup }) {
+  const membership = useGroupMembership(group.id, group.isMember);
+  const { isMember, isLoading, error, toggleMembership } = membership;
+  const hasJustJoined = isMember && !group.isMember;
 
   return (
-    <Card className="group relative p-5 shadow-2xl transition-all duration-500 overflow-hidden">
-      {/* Visual Accents */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-border to-transparent opacity-30" />
-      <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full bg-highlight transition-all duration-500" />
+    <Card className="group relative flex h-full flex-col overflow-hidden">
+      <CoverPhoto
+        photo={group.coverPhoto ?? group.avatar}
+        sizes="(max-width: 640px) 100vw, 360px"
+        className="h-36"
+      />
 
-      <Link href={`/groups/${group.slug}`} className="block space-y-5">
-        {/* Header Area */}
-        <div className="flex justify-between items-start">
-          <div className="relative">
-            <GroupAvatarItem group={group} size="sm" />
-            <div className="absolute -bottom-1 -right-1 w-14 h-14 border border-border/50 -z-0" />
-          </div>
+      <div className="flex flex-1 flex-col p-4">
+        <Link
+          href={`/groups/${group.slug}`}
+          className="truncate text-lg font-semibold text-text-primary after:absolute after:inset-0 group-hover:underline"
+        >
+          {group.name}
+        </Link>
+        <p className="mb-4 line-clamp-2 text-sm text-text-secondary">
+          {group.description}
+        </p>
 
-          <div className="text-right space-y-1">
-            <div className="flex items-center justify-end gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary">
-              {group.privacy === "PUBLIC" ? (
-                <Globe size={10} className="text-success" />
-              ) : (
-                <Lock size={10} className="text-accent" />
-              )}
-              {group.privacy}
-            </div>
-            <div className="text-[11px] font-mono text-text-secondary uppercase tracking-widest">
-              Sector_ID: {group.id.slice(-6)}
-            </div>
+        <div className="mt-auto flex h-8 items-center gap-2 text-sm">
+          <div className="flex pl-1.5">
+            {group.members.map(({ id, avatar }) => (
+              <span
+                key={id}
+                className="-ml-1.5 rounded-full ring-2 ring-surface-1"
+              >
+                <UserPhoto avatar={avatar} size="sm" />
+              </span>
+            ))}
           </div>
+          <span className="text-text-secondary">
+            {group.membersCount + (hasJustJoined ? 1 : 0)} წევრი
+          </span>
+          {isMember ? (
+            <span className="ml-auto flex items-center gap-1 font-medium text-success">
+              <Check size={15} />
+              წევრი ხარ
+            </span>
+          ) : (
+            <Button
+              size="sm"
+              isLoading={isLoading}
+              onClick={toggleMembership}
+              // Above the link that covers the card.
+              className="relative z-10 ml-auto"
+            >
+              გაწევრიანება
+            </Button>
+          )}
         </div>
-
-        {/* Content Area */}
-        <div className="space-y-2">
-          <h3 className="text-text-primary font-mono text-sm uppercase tracking-widest group-hover:text-accent transition-colors flex items-center gap-2">
-            {group.name}
-            <ArrowUpRight
-              size={12}
-              className="opacity-0 group-hover:opacity-100 transition-all text-text-primary"
-            />
-          </h3>
-        </div>
-
-        {/* Technical Stats */}
-        <div className="grid grid-cols-2 gap-4 py-3 border-y border-border/50">
-          <div className="flex flex-col">
-            <span className="text-[11px] font-mono text-text-muted uppercase">
-              Active_Members
-            </span>
-            <span className="text-text-secondary font-mono text-xs">
-              {group.membersCount ?? "—"}
-            </span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[11px] font-mono text-text-muted uppercase">
-              Data_Entries
-            </span>
-            <span className="text-text-secondary font-mono text-xs">
-              {group.postsCount ?? "—"}
-            </span>
-          </div>
-        </div>
-      </Link>
-
-      {/* Action Area */}
-      <div className="mt-5">
-        <GroupMembershipButton
-          groupId={group.id}
-          initialIsMember={initialIsMemberStatus}
-        />
+        {error && <p className="mt-2 text-sm text-error">{error}</p>}
       </div>
     </Card>
   );
-};
+}

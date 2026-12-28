@@ -7,46 +7,57 @@ interface PhotoTileProps {
   item: MediaUploadItem;
   isCover?: boolean;
   onRemove: () => void;
+  /** Sets the size. */
+  className: string;
 }
 
 /** One photo or video of the car, with its upload state. */
-export function PhotoTile({ item, isCover, onRemove }: PhotoTileProps) {
+export function PhotoTile({
+  item,
+  isCover,
+  onRemove,
+  className,
+}: PhotoTileProps) {
   const isLocalVideo =
     item.kind === "video" && item.previewUrl.startsWith("blob:");
 
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-lg border border-border bg-surface-2",
-        isCover ? "col-span-full aspect-[4/3]" : "aspect-square",
+        "relative shrink-0 overflow-hidden rounded-lg bg-surface-2",
+        className,
       )}
     >
       {isLocalVideo ? (
-        <video src={item.previewUrl} muted className="h-full w-full object-cover" />
+        <video
+          src={item.previewUrl}
+          muted
+          className="h-full w-full object-cover"
+        />
       ) : (
         <Image
           src={item.previewUrl}
           alt=""
           fill
-          sizes={isCover ? "(max-width: 1024px) 100vw, 320px" : "160px"}
+          sizes="160px"
           className="object-cover"
         />
       )}
 
       {item.status === "uploading" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/80 text-xs font-semibold text-text-primary">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/80 text-sm font-semibold text-text-primary">
           <Loader2 size={20} className="animate-spin" />
           {item.progress}%
         </div>
       )}
       {item.status === "error" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/90 p-2 text-center text-xs text-error">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/90 p-2 text-center text-sm text-error">
           <AlertCircle size={18} />
           ვერ აიტვირთა
         </div>
       )}
       {isCover && item.status === "done" && (
-        <span className="absolute bottom-2 left-2 rounded-md bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
+        <span className="absolute bottom-2 left-2 rounded-md bg-primary px-2 py-0.5 text-2xs font-semibold text-primary-foreground">
           ყდა
         </span>
       )}

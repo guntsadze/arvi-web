@@ -52,11 +52,11 @@ export const CarFullDetails: React.FC<CarFullDetailsProps> = ({
             <div>
               <div className="flex items-center gap-2 text-accent mb-2">
                 <FileText size={16} />
-                <span className="text-xs font-mono uppercase tracking-widest">
+                <span className="text-sm">
                   ავტომობილის სრული ინფორმაცია
                 </span>
               </div>
-              <h2 className="text-4xl font-black text-text-primary uppercase">
+              <h2 className="text-4xl font-bold text-text-primary">
                 {car.make} {car.model}
               </h2>
             </div>
@@ -66,7 +66,7 @@ export const CarFullDetails: React.FC<CarFullDetailsProps> = ({
                 <button
                   onClick={() => onEdit(car)}
                   className="flex items-center gap-2 px-6 py-3 bg-surface-2 hover:bg-primary-hover
-                             text-text-secondary hover:text-background font-bold uppercase tracking-wider
+                             text-text-secondary hover:text-background font-bold
                              transition-all border border-border"
                 >
                   <Settings className="w-4 h-4" />
@@ -78,7 +78,7 @@ export const CarFullDetails: React.FC<CarFullDetailsProps> = ({
                 onClick={onClose}
                 className="flex items-center gap-2 px-6 py-3 border border-border
                            text-text-secondary hover:text-error hover:border-error
-                           transition-all uppercase font-bold"
+                           transition-all font-bold"
               >
                 <X size={16} />
               </button>

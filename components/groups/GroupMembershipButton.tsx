@@ -1,43 +1,47 @@
-"use client";
-
 import { Check, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { useGroupMembership } from "@/hooks/useGroupMembership";
+
 interface GroupMembershipButtonProps {
   groupId: string;
   initialIsMember?: boolean;
 }
 
-export const GroupMembershipButton = ({
+/** Joins the group, or leaves it once inside. */
+export function GroupMembershipButton({
   groupId,
   initialIsMember,
-}: GroupMembershipButtonProps) => {
-  const { isMember, isLoading, toggleMembership } = useGroupMembership(
-    groupId,
-    initialIsMember,
-  );
+}: GroupMembershipButtonProps) {
+  const membership = useGroupMembership(groupId, initialIsMember);
+  const { isMember, isLoading, error, toggleMembership } = membership;
 
   return (
-    <button
-      onClick={toggleMembership}
-      disabled={isLoading}
-      className={`px-6 py-2 font-mono text-[11px] uppercase tracking-widest transition-all border flex items-center gap-2 group/btn ${
-        isMember
-          ? "bg-success/10/10 border-success/30 text-success hover:bg-error/10/20 hover:border-error/50 hover:text-error"
-          : "bg-accent/10 border-accent/30 text-accent hover:bg-primary-hover/20"
-      } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`} // isLoading სტილი
-    >
-      {isLoading ? (
-        "PROCESSING..."
-      ) : isMember ? (
-        <>
-          <Check size={12} className="group-hover/btn:hidden" />
-          <LogOut size={12} className="hidden group-hover/btn:block" />
-          <span className="group-hover/btn:hidden">Member_Active</span>
-          <span className="hidden group-hover/btn:block">Leave_Sector</span>
-        </>
-      ) : (
-        "Join_Sequence"
-      )}
-    </button>
+    <div>
+      <Button
+        variant={isMember ? "secondary" : "primary"}
+        isLoading={isLoading}
+        onClick={toggleMembership}
+        className="group/leave"
+      >
+        {isMember ? <MemberLabel /> : "გაწევრიანება"}
+      </Button>
+      {error && <p className="mt-1 text-sm text-error">{error}</p>}
+    </div>
   );
-};
+}
+
+/** Both texts share one place, so the button keeps its width on hover. */
+function MemberLabel() {
+  return (
+    <span className="grid *:col-start-1 *:row-start-1 *:flex *:items-center *:justify-center *:gap-2">
+      <span className="group-hover/leave:invisible">
+        <Check size={16} className="text-success" />
+        წევრი ხარ
+      </span>
+      <span className="invisible group-hover/leave:visible">
+        <LogOut size={16} />
+        დატოვება
+      </span>
+    </span>
+  );
+}

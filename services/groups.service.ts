@@ -4,7 +4,10 @@ import {
   Group,
   GroupPost,
   CreateGroupInput,
-  GroupMemberRole,
+  GroupInfoInput,
+  GroupPerson,
+  GroupPhotos,
+  ListedGroup,
 } from "@/types/groups.types";
 import { PaginationParams } from "@/types/pagination.types";
 
@@ -13,8 +16,15 @@ class GroupsService extends BaseApiService<Group> {
 
   // ჯგუფების ძებნა/ლისტინგი
   getGroups(page = 1, limit = 20, search?: string) {
-    let url = `${this.endpoint}?page=${page}&limit=${limit}`;
-    return apiClient.get(url);
+    return apiClient.get(this.endpoint, {
+      page,
+      limit,
+      ...(search && { search }),
+    });
+  }
+
+  getGroupsOf(memberId: string) {
+    return apiClient.get<ListedGroup[]>(this.endpoint, { memberId });
   }
 
   // კონკრეტული ჯგუფი Slug-ით
@@ -25,6 +35,17 @@ class GroupsService extends BaseApiService<Group> {
   // ჯგუფის შექმნა
   createGroup(data: CreateGroupInput) {
     return apiClient.post(this.endpoint, data);
+  }
+
+  updateInfo(groupId: string, info: GroupInfoInput) {
+    return apiClient.patch<GroupInfoInput>(`${this.endpoint}/${groupId}`, info);
+  }
+
+  getMembers(groupId: string, limit: number) {
+    return apiClient.get<{ user: GroupPerson }[]>(
+      `${this.endpoint}/${groupId}/members`,
+      { limit },
+    );
   }
 
   // წევრობის მართვა
@@ -57,11 +78,13 @@ class GroupsService extends BaseApiService<Group> {
   }
 
   setMedia(groupId: string, type: "avatar" | "cover", mediaId: string) {
-    return apiClient.put(`${this.endpoint}/${groupId}/${type}`, { mediaId });
+    return apiClient.put<GroupPhotos>(`${this.endpoint}/${groupId}/${type}`, {
+      mediaId,
+    });
   }
 
   deleteMedia(groupId: string, type: "avatar" | "cover") {
-    return apiClient.delete(`${this.endpoint}/${groupId}/${type}`);
+    return apiClient.delete<GroupPhotos>(`${this.endpoint}/${groupId}/${type}`);
   }
 
   joinToGroup(groupId: string) {

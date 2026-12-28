@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ka } from "date-fns/locale";
 import { UserPhoto } from "@/components/user/UserPhoto";
+import { usePresence } from "@/context/PresenceContext";
 import { fullNameOf } from "@/lib/personName";
 import type { PostUser } from "@/types/post.types";
 import { Card } from "../ui/Card";
@@ -17,15 +18,21 @@ interface FollowCardProps {
 /** One line in the feed: who followed whom. */
 export function FollowCard({ activity }: FollowCardProps) {
   const { user, targetUser, createdAt } = activity;
+  const { isUserOnline } = usePresence();
   if (!targetUser) return null;
 
   return (
-    <Card className="flex items-center gap-3 px-4 py-3 text-sm">
-      <div className="flex shrink-0 -space-x-1.5">
-        <UserPhoto avatar={user.avatar} size="sm" isSquare />
-        <div className="rounded-md ring-2 ring-surface-1">
-          <UserPhoto avatar={targetUser.avatar} size="sm" isSquare />
-        </div>
+    <Card className="flex items-center gap-3 px-4 py-3 text-base">
+      <div className="flex shrink-0 gap-1.5">
+        {[user, targetUser].map((person) => (
+          <UserPhoto
+            key={person.id}
+            avatar={person.avatar}
+            size="sm"
+            isSquare
+            isOnline={isUserOnline(person.id)}
+          />
+        ))}
       </div>
       <p className="min-w-0 flex-1 break-words text-text-secondary">
         <PersonLink person={user} /> გამოიწერა{" "}

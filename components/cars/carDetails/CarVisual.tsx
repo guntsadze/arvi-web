@@ -61,7 +61,7 @@ export const CarVisual: React.FC<CarVisualProps> = ({ car }) => {
         </button>
 
         {/* Counter */}
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 text-white/60 tracking-[0.3em] text-xs font-light">
+        <div className="absolute top-8 left-1/2 -translate-x-1/2 text-white/60 text-sm font-light">
           {currentIndex + 1} / {photos.length}
         </div>
 

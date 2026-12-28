@@ -42,8 +42,8 @@ export function ProfileDropdown(props: ProfileDropdownProps) {
 
   return (
     <>
-      {/* From `xl` the name is on the button that opens the menu. */}
-      <div className="border-b border-border p-4 xl:hidden">
+      {/* From `lg` the name is on the button that opens the menu. */}
+      <div className="border-b border-border p-4 lg:hidden">
         <h4 className="text-sm font-semibold text-text-primary">
           {user.firstName} {user.lastName}
         </h4>

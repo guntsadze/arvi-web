@@ -3,7 +3,7 @@ import { User } from "@/types/user";
 
 export const usersServerService = {
   getByUsername(username: string) {
-    return serverGet(`/Users/by-username/${username}`);
+    return serverGet<User>(`/Users/by-username/${username}`);
   },
 
   /**

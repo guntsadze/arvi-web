@@ -120,7 +120,7 @@ export const UserAvatarItem = ({
 
         {/* HEADLINE ჩამატება */}
         {user.headline && (
-          <p className="text-text-secondary text-sm italic line-clamp-1 mt-0.5 border-l border-accent/30 pl-2">
+          <p className="text-text-secondary text-sm line-clamp-1 mt-0.5 border-l border-accent/30 pl-2">
             {user.headline}
           </p>
         )}
@@ -145,12 +145,12 @@ export const UserAvatarItem = ({
       </div>
       {showName && (
         <div className="mt-1.5 text-center w-full">
-          <p className="text-[11px] font-mono text-text-secondary truncate uppercase">
+          <p className="text-2xs text-text-secondary truncate">
             {user.username || "Anonymous"}
           </p>
           {/* აქაც შეიძლება პატარა headline-ის ჩამატება თუ საჭიროა */}
           {user.headline && size === "lg" && (
-            <p className="text-[11px] text-text-muted truncate italic">
+            <p className="text-xs text-text-muted truncate">
               {user.headline}
             </p>
           )}

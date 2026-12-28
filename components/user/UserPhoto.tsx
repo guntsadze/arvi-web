@@ -3,9 +3,11 @@ import { User as UserIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SIZES = {
-  sm: { box: "h-6 w-6", icon: 14 },
-  base: { box: "h-9 w-9", icon: 18 },
-  md: { box: "h-11 w-11", icon: 20 },
+  sm: { box: "h-6 w-6", icon: 14, dot: "h-2.5 w-2.5" },
+  base: { box: "h-9 w-9", icon: 18, dot: "h-3 w-3" },
+  row: { box: "h-10 w-10", icon: 18, dot: "h-3 w-3" },
+  md: { box: "h-11 w-11", icon: 20, dot: "h-3 w-3" },
+  xl: { box: "h-28 w-28", icon: 48, dot: "right-1.5 bottom-1.5 h-5 w-5" },
 };
 
 interface UserPhotoProps {
@@ -34,13 +36,26 @@ export function UserPhoto({
         )}
       >
         {url ? (
-          <Image src={url} alt="" fill sizes="44px" className="object-cover" />
+          <Image
+            src={url}
+            alt=""
+            fill
+            sizes={size === "xl" ? "112px" : "44px"}
+            className="object-cover"
+          />
         ) : (
           <UserIcon size={SIZES[size].icon} />
         )}
       </div>
       {isOnline && (
-        <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-surface-1 bg-success" />
+        <span
+          className={cn(
+            "absolute rounded-full border-2 border-surface-1 bg-success",
+            // A square corner reaches further out than a round one.
+            isSquare ? "-right-0.5 -bottom-0.5" : "right-0 bottom-0",
+            SIZES[size].dot,
+          )}
+        />
       )}
     </div>
   );

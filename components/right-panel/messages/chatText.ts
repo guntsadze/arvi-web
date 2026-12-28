@@ -1,6 +1,5 @@
-import { format, isToday, isYesterday } from "date-fns";
-import { ka } from "date-fns/locale";
 import { fullNameOf } from "@/lib/personName";
+import { shortTime } from "@/lib/shortTime";
 import type { Conversation } from "@/types/messaging.types";
 
 /** The other person in the chat; the API leaves the viewer out. */
@@ -14,14 +13,8 @@ export function lastMessageText({ messages, participants }: Conversation) {
   return isTheirs ? last.content : `შენ: ${last.content}`;
 }
 
-/** "17:34" today, "გუშინ", then "21 დეკ". */
-export function lastMessageTime({ messages }: Conversation) {
-  if (!messages?.[0]) return "";
-  const date = new Date(messages[0].createdAt);
-  if (isToday(date)) return format(date, "HH:mm");
-  if (isYesterday(date)) return "გუშინ";
-  return format(date, "d MMM", { locale: ka });
-}
+export const lastMessageTime = ({ messages }: Conversation) =>
+  messages?.[0] ? shortTime(messages[0].createdAt) : "";
 
 export function matchesSearch(chat: Conversation, query: string) {
   const partner = partnerOf(chat);

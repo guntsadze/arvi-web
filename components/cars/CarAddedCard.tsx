@@ -12,6 +12,7 @@ import {
   labelOf,
   TRANSMISSION_TYPES,
 } from "@/constants/carOptions";
+import { usePresence } from "@/context/PresenceContext";
 import { useLikeAction } from "@/hooks/useLikeAction";
 import { useOpenItem } from "@/hooks/useOpenItem";
 import { fullNameOf } from "@/lib/personName";
@@ -33,6 +34,7 @@ export interface CarActivity {
 export function CarAddedCard({ activity }: { activity: CarActivity }) {
   const { car, user, type, createdAt } = activity;
   const viewer = useAppSelector(selectCurrentUser);
+  const { isUserOnline } = usePresence();
   const { open } = useOpenItem("car");
   const { isLiked, likesCount, handleLike } = useLikeAction({
     id: car.id,
@@ -58,9 +60,14 @@ export function CarAddedCard({ activity }: { activity: CarActivity }) {
   return (
     <Card hoverable className="relative space-y-3 p-4">
       <div className="flex items-center gap-3">
-        <UserPhoto avatar={user.avatar} size="base" isSquare />
+        <UserPhoto
+          avatar={user.avatar}
+          size="base"
+          isSquare
+          isOnline={isUserOnline(user.id)}
+        />
         <div className="min-w-0 flex-1">
-          <p className="text-sm break-words text-text-secondary">
+          <p className="text-base break-words text-text-secondary">
             <Link
               href={`/profile/${user.username}`}
               className="relative z-10 font-semibold text-text-primary hover:underline"
@@ -77,7 +84,7 @@ export function CarAddedCard({ activity }: { activity: CarActivity }) {
               {car.make} {car.model}
             </Link>
           </p>
-          <p className="text-xs text-text-secondary">
+          <p className="text-sm text-text-secondary">
             {facts.filter(Boolean).join(" · ")}
           </p>
         </div>

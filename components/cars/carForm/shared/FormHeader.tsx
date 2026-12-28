@@ -18,7 +18,7 @@ export const FormHeader: React.FC<FormHeaderProps> = ({
       {!title && (
         <div className="flex items-center gap-2 mb-2">
           <Sparkles className="w-4 h-4 text-accent animate-pulse" />
-          <span className="text-xs text-accent font-mono uppercase tracking-wider">
+          <span className="text-sm text-accent">
             წარმოადგინე შენი ავტომობილი - შენი ხასიათის ანარეკლი.
           </span>
         </div>

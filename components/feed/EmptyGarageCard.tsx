@@ -36,7 +36,7 @@ export function EmptyGarageCard() {
   return (
     <Link
       href="/onboarding/garage"
-      className="group flex items-center gap-4 rounded-xl border border-border bg-surface-1 p-5 transition-colors hover:border-accent/50"
+      className="glass group flex items-center gap-4 rounded-xl border border-border bg-surface-1 p-5 transition-colors hover:border-accent/50"
     >
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-accent/10 text-accent">
         <Car size={22} />
@@ -46,12 +46,12 @@ export function EmptyGarageCard() {
         <p className="text-sm font-semibold text-text-primary">
           დაამატე შენი პირველი ავტომობილი
         </p>
-        <p className="mt-0.5 text-xs text-text-secondary">
+        <p className="mt-0.5 text-sm text-text-secondary">
           დაამატე მანქანა გარაჟში და გაუზიარე საზოგადოებას
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-xs font-semibold text-text-primary transition-opacity group-hover:opacity-90">
+      <div className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-text-primary transition-opacity group-hover:opacity-90">
         <Plus size={14} />
         დამატება
       </div>

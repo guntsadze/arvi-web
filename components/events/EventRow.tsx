@@ -36,7 +36,7 @@ export function EventRow(props: EventRowProps) {
         )}
       </div>
       <div className="min-w-0 flex-1 text-sm text-text-secondary">
-        <h3 className="text-base font-semibold break-words text-text-primary">
+        <h3 className="text-lg font-semibold break-words text-text-primary">
           <button
             type="button"
             onClick={onToggle}

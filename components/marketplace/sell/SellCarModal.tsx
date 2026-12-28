@@ -58,7 +58,7 @@ export function SellCarModal({ car, onClose }: SellCarModalProps) {
 
         <h2
           id="sell-car-title"
-          className="mb-1 text-lg font-black uppercase tracking-tight text-text-primary"
+          className="mb-1 text-lg font-bold text-text-primary"
         >
           მანქანის გაყიდვა
         </h2>

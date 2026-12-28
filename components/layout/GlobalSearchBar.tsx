@@ -20,7 +20,7 @@ import { FoundCar } from "./FoundCar";
 
 interface GlobalSearchBarProps {
   /** A result was opened. */
-  onLeave: () => void;
+  onLeave?: () => void;
 }
 
 export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
@@ -80,7 +80,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
 
   const leave = () => {
     setIsOpen(false);
-    onLeave();
+    onLeave?.();
   };
 
   // Clear search
@@ -116,7 +116,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="ძებნა..."
-          className="w-full pl-10 pr-10 py-2 bg-surface-2 text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none transition-colors font-mono text-xs rounded-md"
+          className="w-full pl-10 pr-10 py-2 bg-surface-2 text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none transition-colors text-sm rounded-md"
         />
 
         {/* Loading / Clear */}
@@ -139,14 +139,14 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
 
       {/* Dropdown - ყოველთვის ჩანს, როცა isOpen = true */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-72 bg-surface-1 border-2 border-border shadow-2xl z-50 max-h-[500px] overflow-y-auto custom-scrollbar rounded-md">
+        <div className="glass-over absolute right-0 top-full mt-2 w-72 bg-surface-1 border-2 border-border shadow-2xl z-50 max-h-[500px] overflow-y-auto custom-scrollbar rounded-md">
           {/* თუ არის შედეგები */}
           {hasResults && (
             <>
               {/* Users */}
               {results.users.length > 0 && (
                 <div className="border-b border-border">
-                  <div className="px-4 py-2 bg-surface-1 text-accent text-xs font-mono uppercase flex items-center gap-2">
+                  <div className="px-4 py-2 text-accent text-sm flex items-center gap-2">
                     <Users size={14} />
                     <span>მომხმარებლები</span>
                   </div>
@@ -176,14 +176,14 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
                             {user.firstName} {user.lastName}
                           </span>
                           {user.isVerified && (
-                            <span className="text-accent text-xs">✓</span>
+                            <span className="text-accent text-sm">✓</span>
                           )}
                         </div>
                         <div className="text-text-secondary text-sm">
                           @{user.username}
                         </div>
                       </div>
-                      <div className="text-text-secondary text-xs">
+                      <div className="text-text-secondary text-sm">
                         {user.followersCount} followers
                       </div>
                     </Link>
@@ -194,7 +194,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
               {/* Cars */}
               {results.cars.length > 0 && (
                 <div className="border-b border-border">
-                  <div className="px-4 py-2 bg-surface-1 text-accent text-xs font-mono uppercase flex items-center gap-2">
+                  <div className="px-4 py-2 text-accent text-sm flex items-center gap-2">
                     <Car size={14} />
                     <span>მანქანები</span>
                   </div>
@@ -209,7 +209,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
 
               {results.posts.length > 0 && (
                 <div className="border-b border-border">
-                  <div className="px-4 py-2 bg-surface-1 text-accent text-xs font-mono uppercase flex items-center gap-2">
+                  <div className="px-4 py-2 text-accent text-sm flex items-center gap-2">
                     <FileText size={14} />
                     <span>პოსტები</span>
                   </div>
@@ -224,7 +224,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
                         <div className="text-text-primary text-sm line-clamp-2 mb-1">
                           {post.content}
                         </div>
-                        <div className="flex items-center gap-3 text-text-secondary text-xs">
+                        <div className="flex items-center gap-3 text-text-secondary text-sm">
                           <span>by @{post.user.username}</span>
                           <span>❤️ {post._count.likes}</span>
                           <span>💬 {post._count.comments}</span>
@@ -237,7 +237,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
 
               {results.groups.length > 0 && (
                 <div className="border-b border-border">
-                  <div className="px-4 py-2 bg-surface-1 text-accent text-xs font-mono uppercase flex items-center gap-2">
+                  <div className="px-4 py-2 text-accent text-sm flex items-center gap-2">
                     <Users2 size={14} />
                     <span>ჯგუფები</span>
                   </div>
@@ -258,7 +258,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
                             {group.description}
                           </div>
                         )}
-                        <div className="text-text-secondary text-xs">
+                        <div className="text-text-secondary text-sm">
                           by @{group.owner.username}
                         </div>
                       </div>
@@ -269,7 +269,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
 
               {results.events.length > 0 && (
                 <div className="border-b border-border">
-                  <div className="px-4 py-2 bg-surface-1 text-accent text-xs font-mono uppercase flex items-center gap-2">
+                  <div className="px-4 py-2 text-accent text-sm flex items-center gap-2">
                     <Calendar size={14} />
                     <span>ივენთები</span>
                   </div>
@@ -290,7 +290,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
                             {event.location}
                           </div>
                         )}
-                        <div className="text-text-secondary text-xs">
+                        <div className="text-text-secondary text-sm">
                           {new Date(event.startDate).toLocaleDateString(
                             "ka-GE",
                           )}
@@ -303,7 +303,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
 
               {results.listings.length > 0 && (
                 <div>
-                  <div className="px-4 py-2 bg-surface-1 text-accent text-xs font-mono uppercase flex items-center gap-2">
+                  <div className="px-4 py-2 text-accent text-sm flex items-center gap-2">
                     <ShoppingBag size={14} />
                     <span>გაყიდვები</span>
                   </div>
@@ -339,7 +339,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
           {!hasResults && results !== null && (
             <div className="p-8 text-center">
               <Search className="mx-auto mb-3 text-text-primary" size={40} />
-              <p className="text-text-secondary font-mono">
+              <p className="text-text-secondary">
                 შედეგი ვერ მოიძებნა "{query}"-ზე
               </p>
             </div>

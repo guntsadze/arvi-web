@@ -47,10 +47,10 @@ const sections = [
 export default function TermsOfServicePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <p className="mb-2 text-xs font-medium uppercase tracking-widest text-accent">
+      <p className="mb-2 text-sm font-medium text-accent">
         Legal
       </p>
-      <h1 className="text-3xl font-semibold tracking-tight text-text-primary">
+      <h1 className="text-3xl font-semibold text-text-primary">
         Terms of Service
       </h1>
       <p className="mt-3 text-sm text-text-secondary">

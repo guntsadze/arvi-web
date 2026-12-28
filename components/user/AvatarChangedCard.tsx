@@ -24,7 +24,7 @@ export function AvatarChangedCard({
 
   return (
     <div className="relative group/card">
-      <div className="bg-surface-1 border border-border hover:border-border transition-colors duration-300 overflow-hidden">
+      <div className="glass bg-surface-1 border border-border hover:border-border transition-colors duration-300 overflow-hidden">
         {/* Top accent */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-50 z-10" />
         {/* Bottom accent */}
@@ -65,8 +65,8 @@ export function AvatarChangedCard({
         </div>
 
         {/* Info */}
-        <div className="p-4 bg-surface-1">
-          <p className="text-text-secondary text-[11px] font-mono uppercase tracking-widest text-center">
+        <div className="p-4">
+          <p className="text-text-secondary text-sm text-center">
             Profile photo updated
           </p>
         </div>

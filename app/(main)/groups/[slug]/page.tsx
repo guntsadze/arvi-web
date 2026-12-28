@@ -3,12 +3,18 @@
 import { use, useEffect, useState } from "react";
 import { Loader2, Lock } from "lucide-react";
 import { GroupHeader } from "@/components/groups/GroupHeader";
+import { GroupInfo } from "@/components/groups/GroupInfo";
+import { GroupInfoForm } from "@/components/groups/GroupInfoForm";
 import { GroupPosts } from "@/components/groups/GroupPosts";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import { groupsService } from "@/services/groups.service";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
-import { GroupPrivacy, type Group } from "@/types/groups.types";
+import {
+  GroupMemberRole,
+  GroupPrivacy,
+  type Group,
+} from "@/types/groups.types";
 
 export default function GroupPage({
   params,
@@ -19,6 +25,7 @@ export default function GroupPage({
   const currentUser = useAppSelector(selectCurrentUser);
   const [group, setGroup] = useState<Group | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     groupsService
@@ -41,24 +48,46 @@ export default function GroupPage({
     );
 
   const canRead = group.privacy === GroupPrivacy.PUBLIC || group.isMember;
+  const canEdit =
+    group.memberRole === GroupMemberRole.OWNER ||
+    group.memberRole === GroupMemberRole.ADMIN;
 
   return (
-    <div className="min-h-screen bg-background relative">
-      {/* BACKGROUND DECORATIONS */}
-      <div className="fixed top-0 left-0 w-full h-1 bg-accent/20 shadow-[0_0_20px_rgba(245,158,11,0.3)] animate-scan opacity-20 pointer-events-none z-50" />
+    <div className="mx-auto min-h-screen max-w-6xl px-4 py-4">
+      <GroupHeader
+        group={group}
+        isOwner={currentUser?.id === group.ownerId}
+        canRead={!!canRead}
+        onPhotosChanged={
+          canEdit ? (photos) => setGroup({ ...group, ...photos }) : undefined
+        }
+      />
 
-      <GroupHeader group={group} isOwner={currentUser?.id === group.ownerId} />
-
-      <div className="max-w-3xl mx-auto px-4 py-12 flex justify-center">
+      {/* On a phone the information comes before the posts. */}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <aside className="lg:sticky lg:top-20 lg:order-last">
+          <GroupInfo
+            group={group}
+            onEdit={canEdit ? () => setIsEditing(true) : undefined}
+          />
+        </aside>
         {canRead ? (
           <GroupPosts group={group} />
         ) : (
-          <div className="flex items-center gap-3 text-text-primary">
+          <div className="flex items-center justify-center gap-3 py-8 text-text-primary">
             <Lock size={18} className="text-text-muted" />
             ეს ჯგუფი დახურულია
           </div>
         )}
       </div>
+
+      {isEditing && (
+        <GroupInfoForm
+          group={group}
+          onClose={() => setIsEditing(false)}
+          onSaved={(info) => setGroup({ ...group, ...info })}
+        />
+      )}
     </div>
   );
 }

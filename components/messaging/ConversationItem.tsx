@@ -49,7 +49,7 @@ export const ConversationItem = ({
           </div>
         </div>
         {!!conversation.unreadCount && (
-          <div className="bg-accent text-text-primary text-xs rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0">
+          <div className="bg-accent text-text-primary text-2xs rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0">
             {conversation.unreadCount}
           </div>
         )}

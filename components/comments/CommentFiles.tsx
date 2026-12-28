@@ -28,7 +28,7 @@ export function CommentFiles({ items, onRemove }: CommentFilesProps) {
             />
           )}
           {status !== "done" && (
-            <span className="absolute inset-x-0 bottom-0 bg-background/90 text-center text-[11px] text-text-primary">
+            <span className="absolute inset-x-0 bottom-0 bg-background/90 text-center text-2xs text-text-primary">
               {status === "error" ? "ვერ აიტვირთა" : `${progress}%`}
             </span>
           )}

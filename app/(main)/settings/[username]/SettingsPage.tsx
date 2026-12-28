@@ -119,18 +119,19 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 pb-10">
+    <div className="space-y-6 pb-10">
       {/* ── HEADER AREA ── */}
-      <div className="relative h-44 w-full overflow-hidden rounded-2xl group/cover bg-surface-1">
+      {/* Nothing is cut off here: the photo hangs over the lower edge. */}
+      <div className="relative h-44 w-full rounded-2xl group/cover bg-surface-1">
         {profile.cover ? (
           <Image
             src={profile.cover}
             alt="Cover"
             fill
-            className="object-cover opacity-60 transition-opacity duration-500 group-hover/cover:opacity-80"
+            className="rounded-2xl object-cover opacity-60 transition-opacity duration-500 group-hover/cover:opacity-80"
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-surface-2 to-background" />
+          <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-surface-2 to-background" />
         )}
 
         <button
@@ -138,13 +139,13 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
           onClick={() =>
             setLightbox({ src: profile.cover || null, type: "cover" })
           }
-          className="dark absolute top-4 right-4 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-3 py-1.5 text-[11px] uppercase tracking-widest text-white backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-primary-hover"
+          className="dark absolute top-4 right-4 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-black/60 px-3 py-1.5 text-sm text-white backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-primary-hover"
         >
           <Camera size={14} />
           ქოვერის განახლება
         </button>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-background to-transparent" />
 
         <div className="absolute -bottom-10 left-8 z-20">
           <div className="relative group/avatar">
@@ -192,7 +193,7 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
 
         {isAutoUsername && !usernamePromptDismissed && (
           <div className="mb-4 flex items-start justify-between gap-3 rounded-md border border-primary/30 bg-primary/5 px-3 py-2.5">
-            <p className="text-xs text-text-secondary">
+            <p className="text-sm text-text-secondary">
               დააკასტომიზირე შენი username გასაზიარებლად
             </p>
             <button
@@ -245,12 +246,12 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
                 {...register("bio")}
               />
               <div className="flex items-center justify-between px-1">
-                <span className="text-[11px] text-text-muted">
+                <span className="text-sm text-text-muted">
                   მოკლე აღწერა შენს შესახებ
                 </span>
                 <span
                   className={cn(
-                    "text-[11px] font-mono",
+                    "text-sm",
                     bioLength > 150 ? "text-error" : "text-text-muted",
                   )}
                 >
@@ -331,7 +332,7 @@ export default function ProfileSettingsPage({ user }: { user: User }) {
 function ProfileRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-border/60 pb-2.5 last:border-0 last:pb-0">
-      <dt className="shrink-0 text-xs text-text-secondary">{label}</dt>
+      <dt className="shrink-0 text-sm text-text-secondary">{label}</dt>
       <dd className="text-right text-text-primary">{value}</dd>
     </div>
   );
@@ -377,14 +378,14 @@ function GarageSummaryCard({ userId }: { userId: string }) {
           <p className="text-sm font-semibold text-text-primary">
             ჩემი გარაჟი
           </p>
-          <p className="text-xs text-text-secondary">
+          <p className="text-sm text-text-secondary">
             {carCount === 0
               ? "მანქანა ჯერ არ დამატებულა"
               : `${carCount} ავტომობილი გარაჟში`}
           </p>
         </div>
       </div>
-      <span className="text-xs font-mono text-text-muted">→</span>
+      <span className="text-sm text-text-muted">→</span>
     </Link>
   );
 }

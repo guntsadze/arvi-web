@@ -69,7 +69,7 @@ export function EventDetails(props: EventDetailsProps) {
           </div>
 
           {event.description && (
-            <p className="text-sm break-words whitespace-pre-wrap text-text-secondary">
+            <p className="text-base break-words whitespace-pre-wrap text-text-secondary">
               {event.description}
             </p>
           )}

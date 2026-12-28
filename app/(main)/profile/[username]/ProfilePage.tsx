@@ -1,57 +1,30 @@
 "use client";
 
-import ProfileContent from "./UserProfileContent";
-import { ImageLightbox } from "@/components/ui/ImageLightbox";
-import { ProfileMiniHeader } from "@/components/profile/ProfileMiniHeader";
-import { useState } from "react";
+import { ProfileHeader } from "@/components/profile/ProfileHeader";
+import { UserGarages } from "@/components/profile/garage/UserGarages";
+import { ProfileNews } from "@/components/profile/news/ProfileNews";
+import { ProfilePeople } from "@/components/profile/people/ProfilePeople";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
-import { usePresence } from "@/context/PresenceContext";
+import type { User } from "@/types/user";
 
-export default function ProfilePage({ user }: { user: any }) {
-  const currentUser = useAppSelector(selectCurrentUser);
-  const { isUserOnline } = usePresence();
-
-  const isOwner = currentUser?.id === user.id;
-
-  const [lightbox, setLightbox] = useState<{
-    src: string | null;
-    type: "avatar" | "cover";
-  } | null>(null);
+/** Who the person is, then the garages, then the news with the people beside it. */
+export default function ProfilePage({ user }: { user: User }) {
+  const isOwner = useAppSelector(selectCurrentUser)?.id === user.id;
 
   return (
-    <div className="min-h-screen bg-background text-text-primary selection:bg-accent/30 scrollbar-hide">
-      {/* ── COMPACT HEADER — the garage grid below is the real hero now ── */}
-      <ProfileMiniHeader
-        user={user}
+    <div className="mx-auto min-h-screen max-w-6xl space-y-10 px-4 pt-4 pb-10">
+      {/* A key, so another person's page starts with their own counts. */}
+      <ProfileHeader key={user.id} user={user} />
+      <UserGarages
+        userId={user.id}
+        initialGarages={user.garages ?? []}
         isOwner={isOwner}
-        isOnline={isUserOnline(user.id)}
-        onAvatarClick={() =>
-          setLightbox({ src: user.avatar || null, type: "avatar" })
-        }
-        onCoverClick={() =>
-          setLightbox({ src: user.cover || null, type: "cover" })
-        }
       />
-
-      {/* ── CONTENT ── */}
-      <ProfileContent user={user} isOwner={isOwner} />
-
-      {/* ── LIGHTBOX — still owner-editable, just reached via the mini header now ── */}
-      <ImageLightbox
-        src={lightbox?.src ?? null}
-        alt={
-          lightbox?.type === "avatar"
-            ? `${user.username} avatar`
-            : `${user.username} cover`
-        }
-        isOpen={!!lightbox}
-        onClose={() => setLightbox(null)}
-        editable={isOwner}
-        id={user.id}
-        type={lightbox?.type}
-        context="user"
-      />
+      <div key={user.id} className="flex flex-col gap-6 lg:flex-row">
+        <ProfilePeople user={user} />
+        <ProfileNews userId={user.id} />
+      </div>
     </div>
   );
 }

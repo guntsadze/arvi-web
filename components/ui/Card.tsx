@@ -17,7 +17,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "rounded-lg border border-border bg-surface-1",
+        "glass rounded-lg border border-border bg-surface-1",
         hoverable && "transition-colors hover:bg-surface-1-hover",
         className,
       )}

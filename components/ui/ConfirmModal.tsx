@@ -62,13 +62,13 @@ export const ConfirmModal = ({
               <div className="flex-1 min-w-0">
                 <p
                   className={cn(
-                    "text-[11px] font-mono uppercase tracking-[0.2em]",
+                    "text-sm",
                     danger ? "text-error" : "text-text-primary",
                   )}
                 >
                   {heading}
                 </p>
-                <p className="text-[11px] font-mono text-text-secondary mt-0.5 truncate">
+                <p className="text-sm text-text-secondary mt-0.5 truncate">
                   {subject}
                 </p>
               </div>
@@ -81,7 +81,7 @@ export const ConfirmModal = ({
               </button>
             </div>
 
-            <p className="text-text-secondary text-xs font-mono leading-relaxed mb-6 border-l-2 border-border pl-3">
+            <p className="text-text-secondary text-sm leading-relaxed mb-6 border-l-2 border-border pl-3">
               {message}
             </p>
             {error && <p className="mb-4 text-sm text-error">{error}</p>}
@@ -89,7 +89,7 @@ export const ConfirmModal = ({
             <div className="flex gap-3">
               <button
                 onClick={onCancel}
-                className="flex-1 py-2.5 border border-border text-text-secondary font-mono text-[11px] uppercase tracking-wider hover:border-border hover:text-text-primary transition-all"
+                className="flex-1 py-2.5 border border-border text-text-secondary text-sm hover:border-border hover:text-text-primary transition-all"
               >
                 გაუქმება
               </button>
@@ -97,7 +97,7 @@ export const ConfirmModal = ({
                 onClick={onConfirm}
                 disabled={loading}
                 className={cn(
-                  "flex-1 py-2.5 border font-mono text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-2 disabled:opacity-60",
+                  "flex-1 py-2.5 border text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60",
                   danger
                     ? "bg-error/10 border-error/50 text-error hover:bg-error hover:text-background"
                     : "bg-primary border-primary text-primary-foreground hover:bg-primary-hover",

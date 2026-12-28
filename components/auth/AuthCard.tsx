@@ -210,7 +210,7 @@ export function AuthCard({ initialError }: AuthCardProps) {
               disabled={isVerifying}
               autoFocus
             />
-            {otpError && <p className="text-xs text-error">{otpError}</p>}
+            {otpError && <p className="text-sm text-error">{otpError}</p>}
 
             <button
               type="button"

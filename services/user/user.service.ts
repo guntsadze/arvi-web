@@ -1,17 +1,24 @@
 import { apiClient } from "@/lib/api";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { PaginationParams } from "@/types/pagination.types";
+import type { ListedPerson } from "@/types/person.types";
 import { User } from "@/types/user";
 
 class UsersService extends BaseApiService<User> {
   protected endpoint = "/users";
 
   getFollowers(userId: string, params?: PaginationParams) {
-    return apiClient.get(`${this.endpoint}/${userId}/followers`, params);
+    return apiClient.get<{ data: ListedPerson[] }>(
+      `${this.endpoint}/${userId}/followers`,
+      params,
+    );
   }
 
   getFollowing(userId: string, params?: PaginationParams) {
-    return apiClient.get(`${this.endpoint}/${userId}/following`, params);
+    return apiClient.get<{ data: ListedPerson[] }>(
+      `${this.endpoint}/${userId}/following`,
+      params,
+    );
   }
 
   findAll(params: PaginationParams) {

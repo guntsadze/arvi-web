@@ -20,27 +20,27 @@ export const CarOverview: React.FC<CarOverviewProps> = ({
     <div className="flex-none text-center mb-2 md:mb-4">
       <div className="inline-flex items-center gap-2 mb-2 px-4 py-2 border border-accent/30 bg-accent/10 rounded-md">
         <Sparkles className="w-4 h-4 text-accent animate-pulse" />
-        <span className="text-xs md:text-sm text-accent font-mono uppercase tracking-wider">
+        <span className="text-sm md:text-sm text-accent">
           System Overview
         </span>
       </div>
 
-      <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-text-primary mb-1 tracking-tight">
+      <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-text-primary mb-1">
         {car.make} {car.model}
       </h1>
 
       {car.nickname && (
         <div className="text-center mt-1 mb-2">
-          <span className="text-xl md:text-2xl font-black text-accent italic tracking-widest uppercase relative px-4">
+          <span className="text-xl md:text-2xl font-bold text-accent relative px-4">
             "{car.nickname}"
-            <span className="absolute -top-1 -right-2 text-[11px] text-text-secondary not-italic">
+            <span className="absolute -top-1 -right-2 text-sm text-text-secondary">
               CODENAME
             </span>
           </span>
         </div>
       )}
 
-      <p className="text-xs md:text-sm text-text-secondary font-mono">
+      <p className="text-sm md:text-sm text-text-secondary">
         Year: <span className="text-accent">{car.year}</span>
         {car.engine && (
           <>
@@ -107,7 +107,7 @@ export const CarOverview: React.FC<CarOverviewProps> = ({
         className="group relative px-6 py-3 md:px-8 md:py-4 bg-transparent border-2 border-border hover:border-accent transition-colors overflow-hidden mt-2 shrink-0"
       >
         <div className="absolute inset-0 bg-surface-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-        <span className="relative z-10 flex items-center gap-3 text-text-secondary group-hover:text-accent font-black uppercase tracking-[0.2em] text-xs md:text-sm">
+        <span className="relative z-10 flex items-center gap-3 text-text-secondary group-hover:text-accent font-bold text-sm md:text-sm">
           <List className="w-4 h-4" />
           Access Full Manifest
         </span>
@@ -117,7 +117,7 @@ export const CarOverview: React.FC<CarOverviewProps> = ({
     {/* Vehicle ID Badge (Absolute positioned, ignores flow) */}
     <div className="absolute top-4 right-4 md:top-10 md:right-10 border-2 border-accent p-2 rotate-[-5deg] opacity-80 mix-blend-screen hidden md:block pointer-events-none">
       <div className="border border-accent px-4 py-1">
-        <span className="text-accent font-black text-xl tracking-widest uppercase">
+        <span className="text-accent font-bold text-xl">
           ID: {car.id.toString().slice(-6)}
         </span>
       </div>

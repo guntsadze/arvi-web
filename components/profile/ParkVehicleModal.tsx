@@ -88,19 +88,19 @@ export function ParkVehicleModal({
               <X size={16} />
             </button>
 
-            <h2 className="mb-1 text-lg font-black uppercase tracking-tight text-text-primary">
+            <h2 className="mb-1 text-lg font-bold text-text-primary">
               მანქანის შემოყვანა
             </h2>
-            <p className="mb-5 text-xs text-text-secondary">
+            <p className="mb-5 text-sm text-text-secondary">
               აირჩიე რომელი მანქანა გადმოიტანო{" "}
               <span className="text-primary font-semibold">{targetGarageName}</span>
               -ში
             </p>
 
-            {error && <p className="mb-3 text-xs text-error">{error}</p>}
+            {error && <p className="mb-3 text-sm text-error">{error}</p>}
 
             {eligibleCars.length === 0 ? (
-              <p className="py-6 text-center text-xs uppercase tracking-widest text-text-muted">
+              <p className="py-6 text-center text-sm text-text-muted">
                 აღარ არის გადმოსატანი მანქანა
               </p>
             ) : (
@@ -123,11 +123,11 @@ export function ParkVehicleModal({
                         <CarIcon size={16} className="text-text-secondary" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-text-primary">
+                        <p className="truncate text-base font-semibold text-text-primary">
                           {title}
                         </p>
                         {currentGarage && (
-                          <p className="truncate text-[11px] uppercase tracking-widest text-text-muted">
+                          <p className="truncate text-sm text-text-muted">
                             ამჟამად: {currentGarage}
                           </p>
                         )}

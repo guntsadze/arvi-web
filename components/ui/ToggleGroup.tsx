@@ -78,7 +78,7 @@ export function ToggleGroup<
           );
         })}
       </div>
-      {error && <p className="mt-1.5 text-xs text-error">{error.message}</p>}
+      {error && <p className="mt-1.5 text-sm text-error">{error.message}</p>}
     </div>
   );
 }

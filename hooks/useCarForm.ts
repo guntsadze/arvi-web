@@ -54,7 +54,12 @@ export function useCarForm({ car, garageId, onSaved }: UseCarFormOptions) {
     }
   });
 
+  const savedPhotos = photosCoverFirst(car).map((photo) => photo.id);
+  const photosChanged =
+    photos.isUploading || photos.mediaIds.join() !== savedPhotos.join();
+
   return {
+    hasChanges: formState.isDirty || photosChanged,
     control,
     register,
     setValue,

@@ -25,7 +25,7 @@ export function FoundCar({ car, onOpen }: FoundCarProps) {
         {car.nickname && (
           <div className="text-text-secondary text-sm">„{car.nickname}“</div>
         )}
-        <div className="text-text-secondary text-xs">
+        <div className="text-text-secondary text-sm">
           by @{car.user.username}
         </div>
       </div>

@@ -30,7 +30,7 @@ export function UserRow({ user }: { user: User }) {
 
       <div className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-4">
         <div className="min-w-0 sm:flex-1">
-          <h2 className="flex items-center gap-1 text-sm font-semibold text-text-primary">
+          <h2 className="flex items-center gap-1 text-base font-semibold text-text-primary">
             {/* The link's ::after covers the row, so a click anywhere opens it. */}
             <Link
               href={`/profile/${handle}`}
@@ -45,7 +45,7 @@ export function UserRow({ user }: { user: User }) {
           <p className="truncate text-xs text-text-secondary">@{handle}</p>
         </div>
 
-        <div className="min-w-0 text-xs text-text-secondary sm:flex-1">
+        <div className="min-w-0 text-sm text-text-secondary sm:flex-1">
           <p className="truncate">
             {followersCount} გამომწერი · {user.postsCount} პოსტი
           </p>

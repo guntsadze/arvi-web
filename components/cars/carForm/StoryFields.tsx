@@ -3,6 +3,7 @@ import { Textarea } from "@/components/ui/Textarea";
 import { ToggleGroup } from "@/components/ui/ToggleGroup";
 import { CAR_CHARACTER_TAGS } from "@/constants/carOptions";
 import type { CarFormValues } from "@/types/carForm.types";
+import { TextField } from "./TextField";
 
 interface StoryFieldsProps {
   control: Control<CarFormValues>;
@@ -12,14 +13,15 @@ interface StoryFieldsProps {
 /** What this car is to its owner. */
 export function StoryFields({ control, register }: StoryFieldsProps) {
   return (
-    <section className="glass-card space-y-3 p-4">
+    <div className="space-y-3">
+      <TextField control={control} name="nickname" label="ზედმეტსახელი" />
       <ToggleGroup
         control={control}
         name="characterTag"
         label="ხასიათი"
         options={CAR_CHARACTER_TAGS}
       />
-      <Textarea label="ისტორია" rows={2} {...register("description")} />
-    </section>
+      <Textarea label="ისტორია" rows={4} {...register("description")} />
+    </div>
   );
 }

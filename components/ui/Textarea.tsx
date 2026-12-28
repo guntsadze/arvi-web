@@ -37,9 +37,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
         {error ? (
-          <p className="mt-1.5 text-xs text-error">{error}</p>
+          <p className="mt-1.5 text-sm text-error">{error}</p>
         ) : helperText ? (
-          <p className="mt-1.5 text-xs text-text-muted">{helperText}</p>
+          <p className="mt-1.5 text-sm text-text-muted">{helperText}</p>
         ) : null}
       </div>
     );

@@ -74,7 +74,7 @@ export function MediaSlider({
     const CountBadge = () => (
       <div className="dark absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-2 py-1 border border-white/10 rounded-sm pointer-events-none">
         <Layers size={12} className="text-accent" />
-        <span className="text-[11px] font-mono font-bold text-white tracking-wider">
+        <span className="text-xs font-bold text-white">
           {count} ITEMS
         </span>
       </div>
@@ -115,7 +115,7 @@ export function MediaSlider({
               src={item.url}
               alt={`Media ${index}`}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="(max-width: 1152px) 100vw, 1120px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               priority={index === 0}
             />
@@ -185,7 +185,7 @@ export function MediaSlider({
 
           <div className="dark absolute inset-0 bg-surface-1/90 flex flex-col items-center justify-center text-white border-l border-border">
             <span className="text-lg font-bold">+{count - 3}</span>
-            <span className="text-[11px] uppercase tracking-tighter opacity-80">
+            <span className="text-xs opacity-80">
               More
             </span>
           </div>

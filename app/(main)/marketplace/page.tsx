@@ -1,67 +1,54 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { Loader2, SlidersHorizontal } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Suspense, useEffect, useState } from "react";
+import { MarketMap } from "@/components/marketplace/map/MarketMap";
+import { FoundListings } from "@/components/marketplace/search/FoundListings";
 import { ListingFilterBar } from "@/components/marketplace/search/ListingFilterBar";
-import { ListingGrid } from "@/components/marketplace/search/ListingGrid";
-import { NO_FILTERS } from "@/components/marketplace/search/listingFilters";
+import { SwitchRow } from "@/components/ui/SwitchRow";
 import { useDebounce } from "@/hooks/useDebounce";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
-import { marketplaceService } from "@/services/marketplace.service";
-import type { ListingSummary } from "@/types/listing.types";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { clearFilters } from "@/store/slices/listingFiltersSlice";
 
-const PAGE_SIZE = 24;
+const VIEWS = [
+  { value: "map", label: "რუკა" },
+  { value: "grid", label: "ბადე" },
+];
 
 export default function MarketplacePage() {
-  const [filters, setFilters] = useState(NO_FILTERS);
+  const dispatch = useAppDispatch();
+  const filters = useAppSelector((state) => state.listingFilters);
   const search = useDebounce(filters, 400);
-  const {
-    data: listings,
-    loading,
-    error,
-    refresh,
-  } = useInfiniteScroll<ListingSummary>(
-    (page) => marketplaceService.searchListings(page, search, PAGE_SIZE),
-    [search],
-  );
-  const nothingFound = !loading && !error && listings.length === 0;
+  const [view, setView] = useState("map");
+  // On a phone the cars of a map would lie on top of each other.
+  const hasRoomForMap = useMediaQuery("(min-width: 64rem)");
+
+  // The next visit starts with everything that is for sale.
+  useEffect(() => () => void dispatch(clearFilters()), [dispatch]);
 
   return (
-    <div className="min-h-screen bg-background text-text-primary">
-      <div className="mx-auto max-w-7xl px-4 py-10">
-        <h1 className="sr-only">მარკეტი</h1>
-        <ListingFilterBar filters={filters} onChange={setFilters} />
+    <div className="bg-background px-4 py-10 text-text-primary lg:py-4">
+      <h1 className="sr-only">მარკეტი</h1>
+      <ListingFilterBar />
+      {hasRoomForMap && (
+        <div className="mb-4 ml-auto w-44">
+          <SwitchRow
+            label="ხედი"
+            options={VIEWS}
+            value={view}
+            onChange={setView}
+          />
+        </div>
+      )}
 
-        {/* The grid reads the address, which a prebuilt page doesn't have yet. */}
-        <Suspense>
-          <ListingGrid listings={listings} loading={loading} />
-        </Suspense>
-
-        {nothingFound && (
-          <div className="flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface-1/20 py-20">
-            <SlidersHorizontal size={48} className="mb-4 text-text-muted" />
-            <p className="text-xl font-medium text-text-secondary">
-              განცხადება ვერ მოიძებნა
-            </p>
-          </div>
+      {/* Both read the address, which a prebuilt page doesn't have yet. */}
+      <Suspense>
+        {hasRoomForMap && view === "map" ? (
+          <MarketMap filters={search} />
+        ) : (
+          <FoundListings filters={search} />
         )}
-
-        {error && (
-          <div className="flex flex-col items-center gap-4 py-12">
-            <p className="text-sm text-error">{error}</p>
-            <Button variant="secondary" onClick={refresh}>
-              თავიდან ცდა
-            </Button>
-          </div>
-        )}
-
-        {loading && (
-          <div className="flex justify-center py-12">
-            <Loader2 className="animate-spin" aria-label="იტვირთება" />
-          </div>
-        )}
-      </div>
+      </Suspense>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export function CommentBody({ comment }: { comment: Comment }) {
   return (
     <>
       {comment.content && (
-        <p className="text-sm break-words whitespace-pre-wrap text-text-primary">
+        <p className="text-base break-words whitespace-pre-wrap text-text-primary">
           {comment.content}
         </p>
       )}

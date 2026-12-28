@@ -10,14 +10,14 @@ const LINKS = [
   { href: "/garage", icon: Warehouse, label: "ჩემი გარაჟი" },
 ];
 
-/** The site's main sections, on top of the middle column. */
+/** The site's main sections, in the middle of the top bar. */
 export function MainNav() {
   const pathname = usePathname();
 
   return (
     <nav
       aria-label="მთავარი"
-      className="z-40 flex h-12 items-stretch justify-center gap-2 bg-surface-1 lg:sticky lg:top-0"
+      className="flex h-full items-stretch justify-center gap-2"
     >
       {LINKS.map(({ href, icon: Icon, label }) => {
         const isActive = pathname.startsWith(href);

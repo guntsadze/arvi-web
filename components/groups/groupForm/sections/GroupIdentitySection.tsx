@@ -21,13 +21,13 @@ export const GroupIdentitySection = ({
 }: GroupIdentitySectionProps) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
     <Input
-      label="Community Name"
-      placeholder="E30_OWNERS_CLUB"
+      label="ჯგუფის სახელი"
+      placeholder="E30-ის მფლობელები"
       error={errors.name?.message}
       {...register("name")}
     />
     <Input
-      label="URL Identifier (Slug)"
+      label="მისამართი ბმულში"
       placeholder="e30-owners"
       error={errors.slug?.message}
       {...register("slug")}

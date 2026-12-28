@@ -14,7 +14,7 @@ export default function AccountSettingsPage({ user }: { user: User }) {
   const [isEditingPhone, setIsEditingPhone] = useState(false);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 py-10">
+    <div className="space-y-6 pb-10">
       <div>
         <h1 className="text-lg font-semibold text-text-primary">
           ანგარიშის პარამეტრები

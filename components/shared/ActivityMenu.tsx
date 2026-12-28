@@ -50,7 +50,7 @@ export function ActivityMenu({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-surface-1 border border-border shadow-xl z-50 overflow-hidden">
+        <div className="glass-over absolute right-0 mt-2 w-48 bg-surface-1 border border-border shadow-xl z-50 overflow-hidden">
           <div className="flex flex-col">
             {/* Owner-only actions */}
             {isOwner && onEdit && (
@@ -59,7 +59,7 @@ export function ActivityMenu({
                   onEdit();
                   setIsOpen(false);
                 }}
-                className="flex items-center gap-3 px-4 py-3 text-[11px] font-mono uppercase text-text-secondary hover:bg-surface-1-hover hover:text-accent transition-colors border-b border-border/50"
+                className="flex items-center gap-3 px-4 py-3 text-sm text-text-secondary hover:bg-surface-1-hover hover:text-accent transition-colors border-b border-border/50"
               >
                 <Edit2 size={14} />
                 რედაქტირება
@@ -72,7 +72,7 @@ export function ActivityMenu({
                   onDelete();
                   setIsOpen(false);
                 }}
-                className="flex items-center gap-3 px-4 py-3 text-[11px] font-mono uppercase text-text-secondary hover:bg-error/10/30 hover:text-error transition-colors border-b border-border/50"
+                className="flex items-center gap-3 px-4 py-3 text-sm text-text-secondary hover:bg-error/10/30 hover:text-error transition-colors border-b border-border/50"
               >
                 <Trash2 size={14} />
                 წაშლა
@@ -85,7 +85,7 @@ export function ActivityMenu({
                 onReport?.();
                 setIsOpen(false);
               }}
-              className="flex items-center gap-3 px-4 py-3 text-[11px] font-mono uppercase text-text-primary hover:bg-surface-1-hover hover:text-accent transition-colors"
+              className="flex items-center gap-3 px-4 py-3 text-sm text-text-primary hover:bg-surface-1-hover hover:text-accent transition-colors"
             >
               <Flag size={14} />
               დარეპორტება

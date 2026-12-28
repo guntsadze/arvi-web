@@ -118,11 +118,11 @@ export const EditListingPanel = ({
             <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-background shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 bg-highlight animate-pulse" />
-                <span className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-accent">
+                <span className="text-sm font-bold text-accent">
                   რედაქტირება
                 </span>
                 <ChevronRight size={12} className="text-text-muted" />
-                <span className="text-[11px] font-mono text-text-secondary uppercase truncate max-w-[150px]">
+                <span className="text-sm text-text-secondary truncate max-w-[150px]">
                   {listing?.title}
                 </span>
               </div>
@@ -141,7 +141,7 @@ export const EditListingPanel = ({
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "flex-1 flex items-center justify-center gap-2 py-3 text-[11px] font-mono uppercase tracking-widest transition-all",
+                    "flex-1 flex items-center justify-center gap-2 py-3 text-sm transition-all",
                     activeTab === tab.id
                       ? "text-accent border-b-2 border-accent bg-accent/5"
                       : "text-text-primary hover:text-text-secondary border-b-2 border-transparent",
@@ -247,7 +247,7 @@ export const EditListingPanel = ({
                 form="edit-form"
                 disabled={saving}
                 className={cn(
-                  "w-full flex items-center justify-center gap-2 py-3 font-mono font-black text-[11px] uppercase tracking-[0.15em] transition-all",
+                  "w-full flex items-center justify-center gap-2 py-3 font-bold text-sm transition-all",
                   saved
                     ? "bg-success text-background"
                     : "bg-primary hover:bg-primary-hover text-primary-foreground active:scale-[0.98]",
@@ -279,7 +279,7 @@ export const EditListingPanel = ({
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
   <div className="flex items-center gap-2">
     <div className="h-px flex-1 bg-surface-2" />
-    <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-text-primary px-2">
+    <span className="text-sm text-text-primary px-2">
       {children}
     </span>
     <div className="h-px flex-1 bg-surface-2" />
@@ -300,7 +300,7 @@ const Toggle = ({
   <label className="flex items-center justify-between w-full p-3 bg-background border border-border hover:border-border transition-colors cursor-pointer group">
     {/* დამალული ინპუტი, რომელიც მართავს ფორმის მნიშვნელობას */}
     <input type="checkbox" {...register(name)} className="hidden" />
-    <span className="text-[11px] font-mono text-text-secondary uppercase tracking-wider">
+    <span className="text-sm text-text-secondary">
       {label}
     </span>
     <div

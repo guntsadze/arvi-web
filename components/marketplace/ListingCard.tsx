@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { MessageButton } from "@/components/messaging/MessageButton";
 import { CarPhoto, coverOf } from "@/components/profile/garage/CarPhoto";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
   FUEL_TYPES,
@@ -55,7 +55,7 @@ export function ListingCard({ activity }: { activity: ListingActivity }) {
 
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <h3 className="min-w-0 text-base font-bold break-words text-text-primary">
+            <h3 className="min-w-0 text-lg font-bold break-words text-text-primary">
               {/* The link's ::after covers the card, so a click anywhere opens it. */}
               <Link
                 href={`/marketplace?listing=${listing.id}`}
@@ -70,7 +70,7 @@ export function ListingCard({ activity }: { activity: ListingActivity }) {
           </div>
 
           <div className="flex flex-1 flex-wrap justify-between gap-x-4 gap-y-2">
-            <p className="text-sm text-text-secondary">
+            <p className="text-base text-text-secondary">
               {facts.filter(Boolean).join(" · ")}
             </p>
             {status === "SOLD" && (
@@ -79,20 +79,16 @@ export function ListingCard({ activity }: { activity: ListingActivity }) {
               </div>
             )}
             {status !== "SOLD" && viewer?.id !== user.id && (
-              <Button
-                type="button"
-                size="sm"
+              <MessageButton
                 isLoading={opening}
                 onClick={() =>
                   viewer ? openChatWith(user.id) : requireLogin()
                 }
                 className="relative z-10 ml-auto self-end"
-              >
-                მიწერა
-              </Button>
+              />
             )}
           </div>
-          {error && <p className="text-xs text-error">{error}</p>}
+          {error && <p className="text-sm text-error">{error}</p>}
         </div>
       </div>
     </Card>

@@ -1,14 +1,8 @@
-import { Inter } from "next/font/google";
 import { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/providers";
 import { Toaster } from "@/components/ui/Toaster";
 import { ThemeProvider } from "next-themes";
-
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -72,7 +66,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ka" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>
+      <body className="font-sans antialiased">
         <ThemeProvider attribute="class">
           <Providers>{children}</Providers>
           <Toaster />

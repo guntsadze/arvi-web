@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@100..900&display=swap");
 @import "tw-animate-css";
 @import "tailwindcss";
 
@@ -7,15 +6,12 @@
 /* The two palettes, as HSL triplets so that hsl(var(--x) / 0.5) works too.
    next-themes puts `light` or `dark` on <html>. Either class also works on any
    element: what lies over a photo or a black backdrop is `dark` in both themes. */
-:root {
-  --font-georgian: "Noto Sans Georgian", sans-serif;
-}
-
 :root,
 .light {
   --background: 135 14% 95%; /* #eff3f0 */
   --card: 0 0% 100%; /* #ffffff */
   --surface-2: 137 14% 90%; /* #e3eae5 */
+  --bar: 140 15% 92%; /* #e8eeea */
   --surface-1-hover: 132 16% 94%; /* #edf2ee */
   --foreground: 150 23% 10%; /* #14201a */
   --text-secondary: 144 9% 33%; /* #4c5b52 */
@@ -39,25 +35,26 @@
 }
 
 .dark {
-  --background: 0 0% 10%; /* #1a1a1a */
-  --card: 0 0% 9%; /* #171717 */
-  --surface-2: 210.0 5.3% 14.9%; /* #242628 */
-  --surface-1-hover: 210.0 5.3% 14.9%; /* #242628 */
+  --background: 0 0% 0%; /* #000000 */
+  --card: 0 0% 8%; /* #141414 */
+  --surface-2: 0 0% 14%; /* #242424 */
+  --bar: 0 0% 14%; /* #242424 */
+  --surface-1-hover: 0 0% 12%; /* #1f1f1f */
   --foreground: 0 0% 100%; /* #ffffff */
   --text-secondary: 210 14% 72%; /* #aeb8c2 */
-  --text-muted: 214.3 7.0% 60.8%; /* #949aa2 */
+  --text-muted: 214.3 7% 60.8%; /* #949aa2 */
   --border: 0 0% 18%; /* #2e2e2e */
   --primary: 112 100% 33%; /* #16a800 */
   --primary-hover: 112 90% 42%; /* #24cb0b */
   --primary-foreground: 0 0% 10%; /* #1a1a1a */
-  --accent: 0 0% 14%; /* #242424 */
+  --accent: 0 0% 16%; /* #292929 */
   --accent-hover: 0 0% 20%; /* #333333 */
   --highlight: 210 12% 91%; /* #e5e8eb */
   --link: 208.1 64.4% 57.1%; /* #4b96d8 */
   --link-hover: 207.5 50.8% 47.1%; /* #3b7db5 */
   --success: 142.1 70.6% 45.3%; /* #22c55e */
   --warning: 37.7 92.1% 50.2%; /* #f59e0b */
-  --error: 0.0 90.6% 70.8%; /* #f87171 */
+  --error: 0 90.6% 70.8%; /* #f87171 */
   --info: 213.1 93.9% 67.8%; /* #60a5fa */
   --gold-rgb: 212 168 67;
   --gold-mid-rgb: 184 134 11;
@@ -67,13 +64,31 @@
 /* `inline` makes a class read the variable where it is used, which is what lets
    a nested `.dark` change the colours inside it. */
 @theme inline {
-  --font-sans: "Noto Sans Georgian", sans-serif;
-  --font-georgian: "Noto Sans Georgian", sans-serif;
+  /* The device's own font, as on Facebook: San Francisco on Apple devices,
+     Segoe UI on Windows, Roboto on Android. All of them have Georgian. */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Text sizes, small to large: 2xs for a number on a badge, xs for a time or
+     a short label, sm for buttons, menus and car data, base for posts, comments
+     and messages, lg for a card's title. xl and up are Tailwind's own. */
+  --text-2xs: 0.75rem; /* 12px */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.8125rem; /* 13px */
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem; /* 14px */
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem; /* 15px */
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1.0625rem; /* 17px */
+  --text-lg--line-height: 1.5rem;
 
   --color-background: hsl(var(--background));
   --color-surface-1: hsl(var(--card));
   --color-surface-1-hover: hsl(var(--surface-1-hover));
   --color-surface-2: hsl(var(--surface-2));
+  /* Always see-through: over the page it has the tone of the side cards. */
+  --color-bar: hsl(var(--bar));
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--foreground));
   --color-border: hsl(var(--border));
@@ -133,22 +148,30 @@
   }
 }
 
-html,
-body {
-  font-family: "Noto Sans Georgian", sans-serif !important;
-}
-
-* {
-  font-family: "Noto Sans Georgian", sans-serif;
-}
-
 @layer base {
   body {
-    @apply bg-background text-text-primary;
+    @apply bg-background text-base text-text-primary;
   }
   .light,
   .dark {
     @apply text-text-primary;
+  }
+}
+
+/* An iPhone zooms the page into any field with text under 16px. */
+@media (max-width: 1023px) {
+  :is(input, textarea, select):not(.text-xl) {
+    font-size: 1rem;
+  }
+}
+
+/* A narrow scrollbar that shows only while the mouse is over the list. */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  &:hover {
+    scrollbar-color: color-mix(in srgb, currentColor 25%, transparent)
+      transparent;
   }
 }
 
@@ -164,13 +187,34 @@ body {
   }
 }
 
+/* A card in the dark theme: frosted glass, a fine grain with the same faint line
+   on all four sides. The line is an outline, because some cards have no border
+   and many already have a shadow. */
+@utility glass {
+  .dark & {
+    border-color: transparent;
+    outline: 1px solid rgb(255 255 255 / 0.09);
+    outline-offset: -1px;
+    background-image: url("/frost.svg");
+  }
+}
+
+/* A menu that opens over the page in the dark theme: what is under it shows
+   through, blurred. Not for cards: the blur would lock their menus inside. */
+@utility glass-over {
+  .dark & {
+    background-color: hsl(var(--bar) / 0.65);
+    backdrop-filter: blur(20px) saturate(1.5);
+  }
+}
+
 /* Registered via @utility rather than plain @layer components — Tailwind
    v4's @apply can only target actual registered utilities (built-ins or
    @utility-declared ones), not another custom class defined via a plain
    CSS rule. glass-card-hover's `@apply glass-card` requires glass-card to
    be a real utility for that to compile at all. */
 @utility glass-card {
-  @apply bg-card text-card-foreground border border-border rounded-2xl shadow-[0_2px_24px_-4px_rgba(45,45,45,0.06)];
+  @apply glass bg-card text-card-foreground border border-border rounded-2xl shadow-[0_2px_24px_-4px_rgba(45,45,45,0.06)];
 }
 
 @layer components {

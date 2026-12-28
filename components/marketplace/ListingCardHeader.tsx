@@ -24,7 +24,7 @@ export function ListingCardHeader({ activity }: { activity: ListingActivity }) {
         isOnline={isUserOnline(user.id)}
       />
       <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold text-text-primary group-hover:underline">
+        <span className="block truncate text-base font-semibold text-text-primary group-hover:underline">
           {fullNameOf({ ...user, username })}
         </span>
         <span className="block text-xs text-text-secondary">

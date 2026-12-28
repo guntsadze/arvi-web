@@ -14,13 +14,13 @@ export const MessagesDropdown = ({
 }: MessagesDropdownProps) => (
   <>
     <div className="p-3 border-b-2 border-border bg-surface-1/50">
-      <h3 className="font-black uppercase text-xs text-text-secondary flex items-center gap-2">
+      <h3 className="font-bold text-sm text-text-secondary flex items-center gap-2">
         <MessageCircle size={14} className="text-accent" /> Messages
       </h3>
     </div>
     <div className="max-h-[300px] overflow-y-auto custom-scrollbar">
       {conversations.length === 0 ? (
-        <div className="p-6 text-center text-text-primary text-[11px] font-mono italic">
+        <div className="p-6 text-center text-text-primary text-sm">
           NO ACTIVE FREQUENCIES
         </div>
       ) : (
@@ -39,10 +39,10 @@ export const MessagesDropdown = ({
                 showName={false}
               />
               <div className="min-w-0">
-                <h4 className="text-[11px] font-bold text-text-primary truncate uppercase">
+                <h4 className="text-sm font-bold text-text-primary truncate">
                   {other?.username}
                 </h4>
-                <p className="text-[11px] text-text-secondary truncate italic font-mono">
+                <p className="text-sm text-text-secondary truncate">
                   {conv.messages?.[0]?.content || "No messages..."}
                 </p>
               </div>
@@ -53,7 +53,7 @@ export const MessagesDropdown = ({
     </div>
     <a
       href="/messages"
-      className="p-3 text-center text-[11px] font-black text-accent bg-surface-1/50 hover:bg-surface-1-hover transition-all uppercase"
+      className="p-3 text-center text-sm font-bold text-accent bg-surface-1/50 hover:bg-surface-1-hover transition-all"
     >
       Open Comms Center
     </a>

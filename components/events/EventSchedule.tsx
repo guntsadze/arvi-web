@@ -35,7 +35,7 @@ export function EventSchedule({ events }: { events: CarEvent[] }) {
                 key={id}
                 className={cn(
                   "overflow-hidden rounded-md border bg-card",
-                  isOpen ? "border-highlight/60" : "border-border",
+                  isOpen ? "border-highlight/60" : "glass border-border",
                 )}
               >
                 <EventRow

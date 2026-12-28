@@ -54,7 +54,7 @@ export function CommentForm({ onSubmit, autoFocus = false }: CommentFormProps) {
           placeholder="დაწერე კომენტარი..."
           aria-label="კომენტარი"
           autoFocus={autoFocus}
-          className="field-sizing-content max-h-52 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none"
+          className="field-sizing-content max-h-52 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-base text-text-primary placeholder:text-text-secondary focus:outline-none"
         />
         <FileButton
           label="ფოტო"

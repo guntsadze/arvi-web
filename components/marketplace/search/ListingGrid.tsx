@@ -48,7 +48,7 @@ export function ListingGrid({ listings, loading }: ListingGridProps) {
     // fill that row up.
     <div
       ref={grid}
-      className="grid grid-flow-row-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      className="grid grid-flow-row-dense grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-6"
     >
       {unlisted.error && (
         <p className="col-span-full text-sm text-error">{unlisted.error}</p>
@@ -68,7 +68,8 @@ export function ListingGrid({ listings, loading }: ListingGridProps) {
               />
               {isOpen && (
                 <OpenListing
-                  listing={listing}
+                  id={id}
+                  title={listing.title}
                   onClose={close}
                   onChange={(change) =>
                     setChanges((all) => ({

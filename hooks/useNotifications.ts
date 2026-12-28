@@ -50,7 +50,7 @@ export const useNotifications = () => {
   useEffect(() => {
     if (!isAuthenticated) return;
     fetchNotifications();
-  }, []);
+  }, [isAuthenticated, fetchNotifications]);
 
   useEffect(() => {
     if (!socket || !currentUser?.id) return;
@@ -127,7 +127,8 @@ export const useNotifications = () => {
           router.push(`/profile/${notification.sender.username}`);
         break;
       case "EVENT_INVITE":
-        if (notification.eventId) router.push(`/events/${notification.eventId}`);
+        if (notification.eventId)
+          router.push(`/events/${notification.eventId}`);
         break;
       case "LISTING":
         if (notification.listingId)

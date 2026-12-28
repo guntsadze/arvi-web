@@ -21,16 +21,16 @@ export const SpecBox: React.FC<SpecBoxProps> = ({
         <div className="mb-2 opacity-70 group-hover:opacity-100 transition-opacity text-accent/80 group-hover:text-accent">
           {icon}
         </div>
-        <span className="text-[11px] text-text-secondary font-mono uppercase tracking-widest mb-1 block">
+        <span className="text-sm text-text-secondary mb-1 block">
           {label}
         </span>
       </div>
       <div>
-        <span className="text-lg md:text-xl font-black text-text-primary group-hover:text-accent transition-colors break-words leading-none block">
+        <span className="text-lg md:text-xl font-bold text-text-primary group-hover:text-accent transition-colors break-words leading-none block">
           {value}
         </span>
         {sub && (
-          <span className="text-[11px] text-text-primary font-mono mt-1 group-hover:text-text-secondary transition-colors block">
+          <span className="text-sm text-text-primary mt-1 group-hover:text-text-secondary transition-colors block">
             {sub}
           </span>
         )}

@@ -33,7 +33,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           />
           {label}
         </label>
-        {error && <p className="mt-1.5 text-xs text-error">{error}</p>}
+        {error && <p className="mt-1.5 text-sm text-error">{error}</p>}
       </div>
     );
   },

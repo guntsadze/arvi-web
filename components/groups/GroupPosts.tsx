@@ -48,7 +48,7 @@ export function GroupPosts({ group }: { group: Group }) {
         )}
 
         {!loading && posts.length === 0 && (
-          <div className="border border-border bg-surface-1 p-20 text-center">
+          <div className="glass border border-border bg-surface-1 p-20 text-center">
             <Terminal className="mx-auto mb-4 text-text-secondary" size={30} />
             <p className="text-sm text-text-primary">პოსტები ჯერ არ არის</p>
           </div>

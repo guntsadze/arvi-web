@@ -2,6 +2,10 @@ import { apiClient } from "@/lib/api";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { Marketplace, MarketplaceInput } from "@/types/groups.types";
 import type { ListingFilters, SellCarInput } from "@/types/listing.types";
+import type { MapListing } from "@/types/listingMap.types";
+
+const chosenOnly = (filters: Partial<ListingFilters>) =>
+  Object.entries(filters).filter(([, value]) => value.trim());
 
 class MarketplaceService extends BaseApiService<Marketplace> {
   protected endpoint = "/marketplace";
@@ -15,13 +19,17 @@ class MarketplaceService extends BaseApiService<Marketplace> {
   }
 
   searchListings(page: number, filters: Partial<ListingFilters>, limit = 10) {
-    const chosen = Object.entries(filters).filter(([, value]) => value.trim());
     const query = new URLSearchParams([
       ["page", String(page)],
       ["limit", String(limit)],
-      ...chosen,
+      ...chosenOnly(filters),
     ]);
     return apiClient.get(`${this.endpoint}/search?${query}`);
+  }
+
+  getMap(filters: Partial<ListingFilters>) {
+    const query = new URLSearchParams(chosenOnly(filters));
+    return apiClient.get<MapListing[]>(`${this.endpoint}/map?${query}`);
   }
 
   getListingById(id: string) {
