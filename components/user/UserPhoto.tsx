@@ -7,6 +7,8 @@ const SIZES = {
   base: { box: "h-9 w-9", icon: 18, dot: "h-3 w-3" },
   row: { box: "h-10 w-10", icon: 18, dot: "h-3 w-3" },
   md: { box: "h-11 w-11", icon: 20, dot: "h-3 w-3" },
+  /** As large as its parent. */
+  fluid: { box: "h-full w-full", icon: 20, dot: "h-1/4 w-1/4" },
   xl: { box: "h-28 w-28", icon: 48, dot: "right-1.5 bottom-1.5 h-5 w-5" },
 };
 
@@ -40,7 +42,7 @@ export function UserPhoto({
             src={url}
             alt=""
             fill
-            sizes={size === "xl" ? "112px" : "44px"}
+            sizes={size === "xl" ? "112px" : size === "fluid" ? "56px" : "44px"}
             className="object-cover"
           />
         ) : (

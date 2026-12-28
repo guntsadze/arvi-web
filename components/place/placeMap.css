@@ -1,0 +1,20 @@
+/* The library's own buttons and texts are white in every theme. */
+.place-map .maplibregl-map {
+  font-family: inherit;
+}
+.place-map .maplibregl-ctrl-group,
+.place-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: hsl(var(--surface-2));
+  box-shadow: none;
+}
+.place-map .maplibregl-ctrl-group button + button {
+  border-color: hsl(var(--border));
+}
+.place-map .maplibregl-ctrl-attrib,
+.place-map .maplibregl-ctrl-attrib a {
+  color: hsl(var(--text-secondary));
+}
+.dark .place-map .maplibregl-ctrl button .maplibregl-ctrl-icon,
+.dark .place-map .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}

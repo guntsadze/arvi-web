@@ -1,5 +1,6 @@
-/** A person's page, the inside of one group, and the settings. */
-const FOCUSED_PAGES = /^\/(profile|groups|settings)\/[^/]+/;
+/** The map of cars, the people, one's own garage, a person's page, the inside of one group, the settings. */
+const FOCUSED_PAGES =
+  /^\/((cars|garage|user)$|(profile|groups|settings)\/[^/]+)/;
 
 /** Pages that take the whole width, without the columns on the sides. */
 export const isFocusedPage = (pathname: string) => FOCUSED_PAGES.test(pathname);

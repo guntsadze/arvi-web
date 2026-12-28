@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { GarageShowroom } from "@/components/profile/garage/GarageShowroom";
 import { ParkVehicleModal } from "@/components/profile/ParkVehicleModal";
 import { SellCarModal } from "@/components/marketplace/sell/SellCarModal";
@@ -66,44 +67,52 @@ export function UserGarages(props: UserGaragesProps) {
         onGarageSaved={handleGarageSaved}
       />
 
-      {addingCarToGarage && (
-        <CarForm
-          garageId={addingCarToGarage}
-          onClose={() => setAddingCarToGarage(null)}
-          onSaved={() => {
-            refreshCars();
-            setAddingCarToGarage(null);
-          }}
-        />
-      )}
+      <AnimatePresence>
+        {addingCarToGarage && (
+          <CarForm
+            key="add"
+            garageId={addingCarToGarage}
+            onClose={() => setAddingCarToGarage(null)}
+            onSaved={() => {
+              refreshCars();
+              setAddingCarToGarage(null);
+            }}
+          />
+        )}
 
-      {parkingIntoGarage && (
-        <ParkVehicleModal
-          isOpen
-          onClose={() => setParkingIntoGarage(null)}
-          targetGarageId={parkingIntoGarage}
-          targetGarageName={parkingIntoGarageName ?? ""}
-          cars={allCars}
-          garages={garages}
-          onParked={() => refreshCars()}
-        />
-      )}
+        {parkingIntoGarage && (
+          <ParkVehicleModal
+            key="park"
+            isOpen
+            onClose={() => setParkingIntoGarage(null)}
+            targetGarageId={parkingIntoGarage}
+            targetGarageName={parkingIntoGarageName ?? ""}
+            cars={allCars}
+            garages={garages}
+            onParked={() => refreshCars()}
+          />
+        )}
 
-      {editingCar && (
-        <EditCarForm
-          key={editingCar.id}
-          carId={String(editingCar.id)}
-          onClose={() => setEditingCar(null)}
-          onSaved={() => {
-            refreshCars();
-            setEditingCar(null);
-          }}
-        />
-      )}
+        {editingCar && (
+          <EditCarForm
+            key={`edit-${editingCar.id}`}
+            carId={String(editingCar.id)}
+            onClose={() => setEditingCar(null)}
+            onSaved={() => {
+              refreshCars();
+              setEditingCar(null);
+            }}
+          />
+        )}
 
-      {sellingCar && (
-        <SellCarModal car={sellingCar} onClose={() => setSellingCar(null)} />
-      )}
+        {sellingCar && (
+          <SellCarModal
+            key="sell"
+            car={sellingCar}
+            onClose={() => setSellingCar(null)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

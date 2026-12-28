@@ -1,7 +1,15 @@
+import { cn } from "@/lib/utils";
 import { carShape } from "./carShapes";
 
+interface CarSilhouetteProps {
+  bodyType: string;
+  /** Draws itself over and over, while the photo is on its way. */
+  isDrawing?: boolean;
+}
+
 /** Stands in for the photo until there is one, in the shape of the chosen body. */
-export function CarSilhouette({ bodyType }: { bodyType: string }) {
+export function CarSilhouette(props: CarSilhouetteProps) {
+  const { bodyType, isDrawing = false } = props;
   const { body, wheels } = carShape(bodyType);
 
   return (
@@ -14,14 +22,19 @@ export function CarSilhouette({ bodyType }: { bodyType: string }) {
       strokeLinejoin="round"
       className="w-3/4 text-text-muted"
     >
-      <path d={body} />
+      <path
+        d={body}
+        pathLength={1}
+        className={cn(isDrawing && "draw-outline")}
+      />
       {[wheels.front, wheels.rear].map((x) => (
         <circle
           key={x}
           cx={x}
           cy={wheels.y}
           r={wheels.radius}
-          className="fill-surface-2"
+          pathLength={1}
+          className={cn("fill-surface-2", isDrawing && "draw-outline")}
         />
       ))}
     </svg>

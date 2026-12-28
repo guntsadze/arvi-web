@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import { MarketSkeleton } from "@/components/loaders/MarketSkeleton";
 import { MarketMap } from "@/components/marketplace/map/MarketMap";
 import { FoundListings } from "@/components/marketplace/search/FoundListings";
 import { ListingFilterBar } from "@/components/marketplace/search/ListingFilterBar";
@@ -42,7 +43,7 @@ export default function MarketplacePage() {
       )}
 
       {/* Both read the address, which a prebuilt page doesn't have yet. */}
-      <Suspense>
+      <Suspense fallback={<MarketSkeleton />}>
         {hasRoomForMap && view === "map" ? (
           <MarketMap filters={search} />
         ) : (

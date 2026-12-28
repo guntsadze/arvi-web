@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
+import { fromBottom } from "@/lib/windowMotion";
 import { groupsService } from "@/services/groups.service";
 import { useRouter } from "next/navigation";
 import { GroupPrivacy } from "@/types/groups.types";
@@ -66,12 +68,12 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-background z-[60] overflow-y-auto">
+    <motion.div
+      {...fromBottom}
+      className="fixed inset-0 bg-background z-[60] overflow-y-auto"
+    >
       <div className="relative z-10 max-w-5xl mx-auto py-10 px-4 min-h-screen">
-        <FormHeader
-          onClose={onClose}
-          title="ახალი ჯგუფი"
-        />
+        <FormHeader onClose={onClose} title="ახალი ჯგუფი" />
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-16 pb-24">
           {/* Section 1: Identity */}
@@ -100,10 +102,9 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onClose, onSuccess }) => {
               onCancel={onClose}
               submitLabel="ჯგუფის შექმნა"
             />
-
           </div>
         </form>
       </div>
-    </div>
+    </motion.div>
   );
 };

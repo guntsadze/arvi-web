@@ -1,6 +1,8 @@
 import { useEffect, useEffectEvent } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import { X } from "lucide-react";
+import { fade } from "@/lib/windowMotion";
 import type { AttachedMedia } from "@/services/media.service";
 import { PhotoStage } from "./PhotoStage";
 import { PhotoStrip } from "./PhotoStrip";
@@ -30,7 +32,8 @@ export function PhotoViewer(props: PhotoViewerProps) {
   }, []);
 
   return createPortal(
-    <div
+    <motion.div
+      {...fade}
       role="dialog"
       aria-modal
       aria-label={alt}
@@ -58,7 +61,7 @@ export function PhotoViewer(props: PhotoViewerProps) {
       {photos.length > 1 && (
         <PhotoStrip photos={photos} index={index} onChange={onChange} />
       )}
-    </div>,
+    </motion.div>,
     document.body,
   );
 }

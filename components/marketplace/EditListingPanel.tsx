@@ -20,6 +20,7 @@ import { Select, toSelectOptions } from "../ui/Select";
 import { Input } from "../ui/Input";
 import { Textarea } from "../ui/Textarea";
 import { Checkbox } from "../ui/Checkbox";
+import { PlaceField } from "../place/PlaceField";
 import { InspectionFields } from "./inspection/InspectionFields";
 import {
   INSPECTION_DEFAULTS,
@@ -61,7 +62,7 @@ export const EditListingPanel = ({
     values: listing
       ? {
           ...listing,
-          price: listing.price,
+          place: listing.ownPlace ?? null,
           withInspection: hadInspection,
           inspection: savedInspection ?? INSPECTION_DEFAULTS,
         }
@@ -187,7 +188,7 @@ export const EditListingPanel = ({
                           {...register("currency")}
                         />
                       </div>
-                      <Input label="ქალაქი" {...register("location")} />
+                      <PlaceField />
                     </motion.div>
                   )}
 

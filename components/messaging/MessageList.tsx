@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { MessagesSkeleton } from "@/components/loaders/ListSkeletons";
 import { Button } from "@/components/ui/Button";
 import { useChatScroll } from "@/hooks/messaging/useChatScroll";
 import type {
@@ -29,10 +30,11 @@ export const MessageList = ({
   const listRef = useChatScroll(messages, isTyping);
   const lastMine = messages.findLast((m) => m.senderId === currentUserId);
 
-  if (loading || messages.length === 0) {
+  if (loading) return <MessagesSkeleton />;
+  if (messages.length === 0) {
     return (
       <div className="flex flex-1 items-center justify-center text-text-secondary">
-        {loading ? "იტვირთება..." : "შეტყობინებები ჯერ არ არის"}
+        შეტყობინებები ჯერ არ არის
       </div>
     );
   }

@@ -1,6 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Car as CarIcon } from "lucide-react";
 import { formatPrice } from "@/components/marketplace/listing/formatPrice";
+import { Fold } from "@/components/ui/Fold";
+import { useKeepOnTop } from "@/hooks/useKeepOnTop";
 import type { ListingSummary } from "@/types/listing.types";
 import { ListingDetails } from "./ListingDetails";
 import { SidePhoto } from "./SidePhoto";
@@ -17,16 +19,7 @@ export function ListingRow({ listing, isOpen, onToggle }: ListingRowProps) {
   const row = useRef<HTMLDivElement>(null);
   const photo = listing.car?.coverPhoto ?? listing.car?.photos?.[0];
 
-  // Unfolded it is about as tall as the list, so it goes to the top of it.
-  useEffect(() => {
-    const list = row.current?.closest("[data-side-list]");
-    if (!isOpen || !row.current || !list) return;
-    list.scrollTop +=
-      row.current.getBoundingClientRect().top -
-      list.getBoundingClientRect().top;
-    // On a low screen the list itself may be out of sight.
-    row.current.scrollIntoView({ block: "nearest" });
-  }, [isOpen]);
+  useKeepOnTop(row, isOpen);
 
   return (
     <div ref={row}>
@@ -37,14 +30,15 @@ export function ListingRow({ listing, isOpen, onToggle }: ListingRowProps) {
         className="group block w-full text-left"
       >
         <SideRow
-          // The unfolded part has the same photo, only larger.
-          picture={!isOpen && <SidePhoto url={photo?.url} icon={CarIcon} />}
+          picture={<SidePhoto url={photo?.url} icon={CarIcon} />}
           title={listing.title}
           details={[formatPrice(listing), listing.location]}
           isOpen={isOpen}
         />
       </button>
-      {isOpen && <ListingDetails listing={listing} />}
+      <Fold isOpen={isOpen}>
+        <ListingDetails listing={listing} />
+      </Fold>
     </div>
   );
 }

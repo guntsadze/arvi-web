@@ -1,5 +1,5 @@
 import React from "react";
-import { Save } from "lucide-react";
+import { Loader2, Save } from "lucide-react";
 
 interface FormActionsProps {
   isSubmitting: boolean;
@@ -22,9 +22,12 @@ export const FormActions: React.FC<FormActionsProps> = ({
         disabled={isSubmitting}
         className="flex-1 bg-primary text-background py-4 font-bold hover:bg-primary-hover transition-all shadow-[0_0_20px_rgba(180,83,9,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] active:scale-[0.99] flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <Save className="w-5 h-5" />
+        {isSubmitting ? (
+          <Loader2 className="w-5 h-5 animate-spin" />
+        ) : (
+          <Save className="w-5 h-5" />
+        )}
         {submitLabel}
-        {isSubmitting && "..."}
       </button>
       <button
         type="button"

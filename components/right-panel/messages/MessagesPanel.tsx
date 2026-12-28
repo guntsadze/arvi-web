@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MessageCircle, Search, X } from "lucide-react";
+import { RowsSkeleton } from "@/components/loaders/ListSkeletons";
 import { useMessaging } from "@/context/MessagingContext";
 import { usePresence } from "@/context/PresenceContext";
 import { useOpenChat } from "@/hooks/messaging/useOpenChat";
@@ -20,7 +21,7 @@ export function MessagesPanel({ onLeave }: MessagesPanelProps) {
   // Null while the search is closed.
   const [query, setQuery] = useState<string | null>(null);
   const isSearching = query !== null;
-  const { conversations } = useMessaging();
+  const { conversations, loading } = useMessaging();
   const { isUserOnline } = usePresence();
   const { openConversation } = useOpenChat();
 
@@ -76,6 +77,8 @@ export function MessagesPanel({ onLeave }: MessagesPanelProps) {
               <ChatRow key={chat.id} chat={chat} onOpen={() => open(chat)} />
             ))}
           </ul>
+        ) : loading ? (
+          <RowsSkeleton count={5} isSquare className="px-3" />
         ) : (
           <p className="px-3 py-2 text-sm text-text-secondary">
             {query ? "ვერ მოიძებნა" : "მესიჯი ჯერ არ არის"}

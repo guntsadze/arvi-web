@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Plus, Search } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import { Plus, Search } from "lucide-react";
 import { GroupCard } from "@/components/groups/GroupCard";
 import { GroupForm } from "@/components/groups/groupForm/GroupForm";
+import { GroupCardsSkeleton } from "@/components/loaders/GroupSkeletons";
 import { Button } from "@/components/ui/Button";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+import { cn } from "@/lib/utils";
 import { groupsService } from "@/services/groups.service";
 import type { ListedGroup } from "@/types/groups.types";
 
@@ -53,7 +56,9 @@ export default function GroupsPage() {
       </div>
 
       {loading && (
-        <Loader2 className="mx-auto my-16 animate-spin text-accent" size={32} />
+        <div className={cn(data.length > 0 && "mt-4")}>
+          <GroupCardsSkeleton count={data.length > 0 ? 2 : 4} />
+        </div>
       )}
       {error && <p className="py-16 text-center text-error">{error}</p>}
       {!loading && !error && data.length === 0 && (
@@ -62,9 +67,11 @@ export default function GroupsPage() {
         </p>
       )}
 
-      {isCreating && (
-        <GroupForm onClose={() => setIsCreating(false)} onSuccess={refresh} />
-      )}
+      <AnimatePresence>
+        {isCreating && (
+          <GroupForm onClose={() => setIsCreating(false)} onSuccess={refresh} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

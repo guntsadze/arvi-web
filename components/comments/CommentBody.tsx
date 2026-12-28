@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Image from "next/image";
+import { AnimatePresence } from "framer-motion";
 import { Play } from "lucide-react";
 import { PhotoViewer } from "@/components/ui/gallery/PhotoViewer";
 import type { AttachedMedia } from "@/services/media.service";
@@ -35,15 +36,17 @@ export function CommentBody({ comment }: { comment: Comment }) {
         </div>
       )}
 
-      {openIndex !== null && (
-        <PhotoViewer
-          photos={media}
-          index={openIndex}
-          onChange={setOpenIndex}
-          onClose={() => setOpenIndex(null)}
-          alt={fullNameOf(comment.user)}
-        />
-      )}
+      <AnimatePresence>
+        {openIndex !== null && (
+          <PhotoViewer
+            photos={media}
+            index={openIndex}
+            onChange={setOpenIndex}
+            onClose={() => setOpenIndex(null)}
+            alt={fullNameOf(comment.user)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

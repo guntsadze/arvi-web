@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { useTileTrail } from "@/hooks/useTileTrail";
 import type { floorTiles } from "@/lib/floorTiles";

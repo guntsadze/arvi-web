@@ -1,8 +1,12 @@
-import type { MouseEvent } from "react";
 import Link from "next/link";
 import { CarPhoto } from "@/components/profile/garage/CarPhoto";
 import { UserPhoto } from "@/components/user/UserPhoto";
-import { FUEL_TYPES, labelOf, TRANSMISSION_TYPES } from "@/constants/carOptions";
+import {
+  FUEL_TYPES,
+  labelOf,
+  TRANSMISSION_TYPES,
+} from "@/constants/carOptions";
+import { openHere } from "@/lib/openHere";
 import type { CarWithOwner } from "@/services/cars/cars.service";
 
 interface CarRowProps {
@@ -17,15 +21,8 @@ export function CarRow({ car, onOpen }: CarRowProps) {
     labelOf(FUEL_TYPES, car.fuelType),
   ];
 
-  // Still a link: it can be copied or opened in a new tab.
-  const handleClick = (event: MouseEvent) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    onOpen();
-  };
-
   return (
-    <li className="relative flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-1-hover">
+    <li className="rise-in relative flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-1-hover">
       <div className="relative aspect-[16/10] w-28 shrink-0 overflow-hidden rounded-md sm:w-36">
         <CarPhoto car={car} sizes="144px" iconSize={32} />
       </div>
@@ -36,7 +33,7 @@ export function CarRow({ car, onOpen }: CarRowProps) {
             {/* The link's ::after covers the row, so a click anywhere opens it. */}
             <Link
               href={`/cars/${car.id}`}
-              onClick={handleClick}
+              onClick={(event) => openHere(event, onOpen)}
               className="truncate after:absolute after:inset-0"
             >
               {car.make} {car.model}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { Wrench, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { RecordForm } from "@/components/cars/records/RecordForm";
@@ -53,27 +54,31 @@ export function AddRecordButtons({ car }: { car: Car }) {
         </button>
       ))}
 
-      {openKind && (
-        <SidePanel
-          title={`${car.make} ${car.model}`}
-          onClose={() => setOpenKind(null)}
-        >
-          {/* The saved record shows among the car's others. */}
-          {isSaved ? (
-            <RecordsSection
-              carId={car.id}
-              carMileage={car.mileage}
-              kind={openKind}
-              canEdit
-            />
-          ) : (
-            <>
-              <h3 className="font-bold text-text-primary">{openKind.single}</h3>
-              <RecordForm kind={openKind} onSave={save} />
-            </>
-          )}
-        </SidePanel>
-      )}
+      <AnimatePresence>
+        {openKind && (
+          <SidePanel
+            title={`${car.make} ${car.model}`}
+            onClose={() => setOpenKind(null)}
+          >
+            {/* The saved record shows among the car's others. */}
+            {isSaved ? (
+              <RecordsSection
+                carId={car.id}
+                carMileage={car.mileage}
+                kind={openKind}
+                canEdit
+              />
+            ) : (
+              <>
+                <h3 className="font-bold text-text-primary">
+                  {openKind.single}
+                </h3>
+                <RecordForm kind={openKind} onSave={save} />
+              </>
+            )}
+          </SidePanel>
+        )}
+      </AnimatePresence>
     </>
   );
 }

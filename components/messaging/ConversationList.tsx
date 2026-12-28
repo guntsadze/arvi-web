@@ -1,4 +1,5 @@
 import { Conversation } from "@/types/messaging.types";
+import { RowsSkeleton } from "@/components/loaders/ListSkeletons";
 import { ConversationItem } from "./ConversationItem";
 import { Hash } from "lucide-react";
 
@@ -16,11 +17,7 @@ export const ConversationList = ({
   loading = false,
 }: ConversationListProps) => {
   if (loading) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <div className="text-text-secondary">იტვირთება...</div>
-      </div>
-    );
+    return <RowsSkeleton count={7} className="p-3" />;
   }
 
   if (conversations.length === 0) {

@@ -1,4 +1,5 @@
 import { Bell, CheckCheck } from "lucide-react";
+import { RowsSkeleton } from "@/components/loaders/ListSkeletons";
 import type { useNotifications } from "@/hooks/useNotifications";
 import type { NotificationItem } from "@/types/notification.types";
 import { PanelButton } from "../PanelButton";
@@ -36,9 +37,12 @@ export function NotificationsPanel({
       {source.error && (
         <p className="px-3 py-2 text-sm text-error">{source.error}</p>
       )}
-      {!source.error && notifications.length === 0 && (
+      {source.isLoading && notifications.length === 0 && (
+        <RowsSkeleton count={4} isSquare className="px-3" />
+      )}
+      {!source.isLoading && !source.error && notifications.length === 0 && (
         <p className="px-3 py-2 text-sm text-text-secondary">
-          {source.isLoading ? "იტვირთება" : "შეტყობინება ჯერ არ არის"}
+          შეტყობინება ჯერ არ არის
         </p>
       )}
       <ul className="thin-scrollbar min-h-0 overflow-y-auto">

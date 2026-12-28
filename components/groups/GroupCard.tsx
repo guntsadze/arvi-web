@@ -14,7 +14,7 @@ export function GroupCard({ group }: { group: ListedGroup }) {
   const hasJustJoined = isMember && !group.isMember;
 
   return (
-    <Card className="group relative flex h-full flex-col overflow-hidden">
+    <Card className="rise-in group relative flex h-full flex-col overflow-hidden">
       <CoverPhoto
         photo={group.coverPhoto ?? group.avatar}
         sizes="(max-width: 640px) 100vw, 360px"

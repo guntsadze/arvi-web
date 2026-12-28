@@ -34,7 +34,7 @@ export function EventSchedule({ events }: { events: CarEvent[] }) {
               <article
                 key={id}
                 className={cn(
-                  "overflow-hidden rounded-md border bg-card",
+                  "rise-in overflow-hidden rounded-md border bg-card",
                   isOpen ? "border-highlight/60" : "glass border-border",
                 )}
               >
@@ -45,7 +45,7 @@ export function EventSchedule({ events }: { events: CarEvent[] }) {
                   onAnswered={(answer) => change(id, answer)}
                 />
                 {isOpen && (
-                  <div className="border-t border-border p-4">
+                  <div className="animate-in fade-in border-t border-border p-4 duration-300">
                     <EventDetails
                       event={event}
                       onChange={(changed) => change(id, changed)}

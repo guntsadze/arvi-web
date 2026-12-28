@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
@@ -91,17 +92,19 @@ export function EventDetails(props: EventDetailsProps) {
         </div>
       </div>
 
-      {isEditing && (
-        <SidePanel title="ივენთის შეცვლა" onClose={() => setIsEditing(false)}>
-          <EventForm
-            event={event}
-            onSaved={(saved) => {
-              onChange(saved);
-              setIsEditing(false);
-            }}
-          />
-        </SidePanel>
-      )}
+      <AnimatePresence>
+        {isEditing && (
+          <SidePanel title="ივენთის შეცვლა" onClose={() => setIsEditing(false)}>
+            <EventForm
+              event={event}
+              onSaved={(saved) => {
+                onChange(saved);
+                setIsEditing(false);
+              }}
+            />
+          </SidePanel>
+        )}
+      </AnimatePresence>
       <ConfirmModal
         isOpen={isAsking}
         heading="ივენთის წაშლა"

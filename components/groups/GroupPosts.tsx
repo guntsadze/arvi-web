@@ -1,7 +1,8 @@
 "use client";
 
-import { Loader2, Terminal } from "lucide-react";
+import { Terminal } from "lucide-react";
 import { GroupPostCard } from "@/components/groups/GroupPostCard";
+import { PostsSkeleton } from "@/components/loaders/ListSkeletons";
 import { UnifiedPostForm } from "@/components/shared/forms/UnifiedPostForm";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { groupsService } from "@/services/groups.service";
@@ -33,19 +34,16 @@ export function GroupPosts({ group }: { group: Group }) {
         {[...posts]
           .sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
           .map((post) => (
-            <GroupPostCard
-              key={post.id}
-              post={post}
-              refresh={refresh}
-              myRole={group.memberRole}
-            />
+            <div key={post.id} className="rise-in">
+              <GroupPostCard
+                post={post}
+                refresh={refresh}
+                myRole={group.memberRole}
+              />
+            </div>
           ))}
 
-        {loading && (
-          <div className="flex justify-center py-10">
-            <Loader2 className="animate-spin text-accent" size={30} />
-          </div>
-        )}
+        {loading && <PostsSkeleton count={posts.length > 0 ? 1 : 3} />}
 
         {!loading && posts.length === 0 && (
           <div className="glass border border-border bg-surface-1 p-20 text-center">

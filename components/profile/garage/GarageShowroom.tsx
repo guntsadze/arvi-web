@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import { GarageSkeleton } from "@/components/loaders/GarageSkeleton";
 import { Button } from "@/components/ui/Button";
 import type { Car } from "@/types/car.types";
 import type { GarageSummary } from "@/types/user";
@@ -54,7 +55,8 @@ export function GarageShowroom({
   };
 
   return (
-    <section className="space-y-4">
+    // Where the page gives it more height, the cars take all of it.
+    <section className="flex flex-1 flex-col gap-4">
       <GarageMenu
         garages={garages}
         selected={garage}
@@ -68,47 +70,42 @@ export function GarageShowroom({
           <GarageView
             key={garage.id}
             cars={carsByGarage[garage.id] ?? []}
-            isOwner={isOwner}
-            onAddCar={() => onAddCar(garage.id)}
-            onParkVehicle={
-              carsElsewhere ? () => onParkVehicle(garage.id) : undefined
+            owner={
+              isOwner
+                ? {
+                    ...carActions,
+                    onAddCar: () => onAddCar(garage.id),
+                    onParkVehicle: carsElsewhere
+                      ? () => onParkVehicle(garage.id)
+                      : undefined,
+                  }
+                : undefined
             }
-            {...carActions}
           />
+        ) : loadFailed ? (
+          <CarsFailed onRetry={onRetry} />
         ) : (
-          <CarsPending failed={loadFailed} onRetry={onRetry} />
+          <GarageSkeleton />
         ))}
 
-      {naming && (
-        <GarageNameModal
-          garage={naming === "new" ? undefined : naming}
-          onClose={() => setNaming(null)}
-          onSaved={handleSaved}
-        />
-      )}
+      <AnimatePresence>
+        {naming && (
+          <GarageNameModal
+            garage={naming === "new" ? undefined : naming}
+            onClose={() => setNaming(null)}
+            onSaved={handleSaved}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
 
-function CarsPending({
-  failed,
-  onRetry,
-}: {
-  failed: boolean;
-  onRetry: () => void;
-}) {
-  return (
-    <div className="flex aspect-[2/1] flex-col items-center justify-center gap-4 text-sm text-text-secondary md:aspect-[3/1]">
-      {failed ? (
-        <>
-          <p>მანქანები ვერ ჩაიტვირთა</p>
-          <Button variant="secondary" onClick={onRetry}>
-            თავიდან ცდა
-          </Button>
-        </>
-      ) : (
-        <Loader2 className="animate-spin" aria-label="იტვირთება" />
-      )}
-    </div>
-  );
-}
+const CarsFailed = ({ onRetry }: { onRetry: () => void }) => (
+  <div className="flex aspect-[2/1] flex-col items-center justify-center gap-4 text-sm text-text-secondary md:aspect-[3/1]">
+    <p>მანქანები ვერ ჩაიტვირთა</p>
+    <Button variant="secondary" onClick={onRetry}>
+      თავიდან ცდა
+    </Button>
+  </div>
+);

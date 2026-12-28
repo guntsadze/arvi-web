@@ -1,0 +1,97 @@
+/* The site's own movements. Windows open and close with framer-motion, see
+   lib/windowMotion.ts. Someone who asked their device for less motion gets none
+   of these. */
+
+/* A card that has just come: it rises into its place. Neighbours follow one
+   another; in a long list the wait starts again every sixth. */
+@utility rise-in {
+  animation: rise-in 0.4s ease-out backwards;
+
+  &:nth-child(6n + 2) {
+    animation-delay: 60ms;
+  }
+  &:nth-child(6n + 3) {
+    animation-delay: 120ms;
+  }
+  &:nth-child(6n + 4) {
+    animation-delay: 180ms;
+  }
+  &:nth-child(6n + 5) {
+    animation-delay: 240ms;
+  }
+  &:nth-child(6n + 6) {
+    animation-delay: 300ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A menu that drops from its button. */
+@utility drop-in {
+  transform-origin: top;
+  animation: drop-in 0.16s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A heart or a photo on a map: small first, then a little too large. */
+@utility pop-in {
+  animation: pop-in 0.35s ease-out backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* An outline that draws itself over and over. Its shapes need pathLength={1}. */
+@utility draw-outline {
+  stroke-dasharray: 1;
+  animation: draw-outline 2.4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes draw-outline {
+  from {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}

@@ -1,5 +1,6 @@
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { PhotoGallery } from "@/components/ui/gallery/PhotoGallery";
+import { coverFirst } from "./coverFirst";
 import type { Car } from "@/types/car.types";
 
 interface CarPhotosProps {
@@ -10,10 +11,7 @@ interface CarPhotosProps {
 
 /** The car's photos, the cover first. Without any, the outline of its body. */
 export function CarPhotos({ car, alt }: CarPhotosProps) {
-  const isCover = (photo: { id: string }) => photo.id === car?.coverPhotoId;
-  const photos = (car?.photos ?? []).toSorted(
-    (a, b) => Number(isCover(b)) - Number(isCover(a)),
-  );
+  const photos = coverFirst(car);
 
   if (!photos.length) {
     return (
@@ -22,5 +20,7 @@ export function CarPhotos({ car, alt }: CarPhotosProps) {
       </div>
     );
   }
-  return <PhotoGallery photos={photos} alt={alt} />;
+  return (
+    <PhotoGallery photos={photos} alt={alt} bodyType={car?.bodyType ?? ""} />
+  );
 }

@@ -1,9 +1,12 @@
-import { MapPin, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
+import { cn } from "@/lib/utils";
 import type { ListingDetails } from "@/types/listing.types";
 import { carFacts } from "./carFacts";
 import { ContactSellerButton } from "./ContactSellerButton";
 import { formatPrice } from "./formatPrice";
+import { ListingPlace } from "./ListingPlace";
 import { ListingSeller } from "./ListingSeller";
 import { SoldBadge } from "./SoldBadge";
 
@@ -18,7 +21,7 @@ interface ListingInfoProps {
 /** Everything a buyer asks first, beside the photo. */
 export function ListingInfo(props: ListingInfoProps) {
   const { listing, isOwner, onEdit, onSold, onDelete } = props;
-  const { title, location, description, user } = listing;
+  const { title, location, place, description, user } = listing;
   const isSold = listing.status === "SOLD";
   // The title usually has the make, the model and the year already.
   const facts = carFacts(listing.car).filter(
@@ -26,27 +29,33 @@ export function ListingInfo(props: ListingInfoProps) {
   );
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <div className="space-y-1">
+    <div
+      className={cn(
+        "flex min-w-0 flex-col gap-5 rounded-md bg-surface-2/60 p-4 @xl:row-span-2",
+        // Only the map can fill the height of the other column.
+        !place && "@xl:self-start",
+      )}
+    >
+      <div>
         {/* Leaves room for the button that closes the listing. */}
-        <h2 className="text-xl font-bold break-words @xl:pr-10">{title}</h2>
-        <p className="text-2xl font-bold">{formatPrice(listing)}</p>
-        {location && (
-          <p className="flex items-center gap-1.5 text-sm text-text-secondary">
-            <MapPin size={15} />
-            {location}
-          </p>
-        )}
+        <h2 className="text-lg font-bold break-words @xl:pr-8">{title}</h2>
+        <div className="flex min-h-9 items-center gap-2">
+          <p className="mr-auto text-2xl font-bold">{formatPrice(listing)}</p>
+          {isOwner && (
+            <>
+              <IconButton icon={Pencil} label="შეცვლა" onClick={onEdit} />
+              <IconButton icon={Trash2} label="წაშლა" onClick={onDelete} />
+            </>
+          )}
+        </div>
         {isSold && <SoldBadge />}
       </div>
 
-      <dl className="space-y-2 text-sm">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
         {facts.map(({ label, value }) => (
-          <div key={label} className="flex justify-between gap-4">
+          <div key={label} className="min-w-0">
             <dt className="text-text-secondary">{label}</dt>
-            <dd className="min-w-0 text-right font-medium break-words">
-              {value}
-            </dd>
+            <dd className="font-medium break-words">{value}</dd>
           </div>
         ))}
       </dl>
@@ -57,6 +66,8 @@ export function ListingInfo(props: ListingInfoProps) {
         </p>
       )}
 
+      <ListingPlace city={location} place={place} />
+
       <div className="mt-auto space-y-3">
         <ListingSeller user={user} />
         {!isSold && !isOwner && <ContactSellerButton sellerId={user.id} />}
@@ -64,18 +75,6 @@ export function ListingInfo(props: ListingInfoProps) {
           <Button size="lg" className="w-full" onClick={onSold}>
             გაყიდულია
           </Button>
-        )}
-        {isOwner && (
-          <div className="flex gap-2">
-            <Button variant="secondary" className="flex-1" onClick={onEdit}>
-              <Pencil size={15} />
-              შეცვლა
-            </Button>
-            <Button variant="secondary" className="flex-1" onClick={onDelete}>
-              <Trash2 size={15} />
-              წაშლა
-            </Button>
-          </div>
         )}
       </div>
     </div>

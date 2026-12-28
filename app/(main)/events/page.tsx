@@ -1,14 +1,17 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { CalendarDays, Loader2, Plus } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import { CalendarDays, Plus } from "lucide-react";
 import { EventFilterBar } from "@/components/events/EventFilterBar";
 import { EventForm } from "@/components/events/EventForm";
 import { EventSchedule } from "@/components/events/EventSchedule";
+import { EventRowsSkeleton } from "@/components/loaders/EventSkeletons";
 import { Button } from "@/components/ui/Button";
 import { SidePanel } from "@/components/ui/SidePanel";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { requireLogin } from "@/lib/requireLogin";
+import { cn } from "@/lib/utils";
 import { eventsService } from "@/services/events.service";
 import { useAppSelector } from "@/store/hooks";
 import { selectIsAuthenticated } from "@/store/slices/userSlice";
@@ -65,22 +68,24 @@ export default function EventsPage() {
           </div>
         )}
         {loading && (
-          <div className="flex justify-center py-12">
-            <Loader2 className="animate-spin" aria-label="იტვირთება" />
+          <div className={cn(events.length > 0 && "mt-3")}>
+            <EventRowsSkeleton count={events.length > 0 ? 1 : 5} />
           </div>
         )}
       </div>
 
-      {isAdding && (
-        <SidePanel title="ახალი ივენთი" onClose={() => setIsAdding(false)}>
-          <EventForm
-            onSaved={() => {
-              setIsAdding(false);
-              refresh();
-            }}
-          />
-        </SidePanel>
-      )}
+      <AnimatePresence>
+        {isAdding && (
+          <SidePanel title="ახალი ივენთი" onClose={() => setIsAdding(false)}>
+            <EventForm
+              onSaved={() => {
+                setIsAdding(false);
+                refresh();
+              }}
+            />
+          </SidePanel>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

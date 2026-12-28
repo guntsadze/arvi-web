@@ -19,16 +19,18 @@ export function ProfileActions({
 }: ProfileActionsProps) {
   const { openChatWith, opening, error } = useOpenChat();
 
+  const FollowIcon = isFollowing ? UserCheck : UserPlus;
+
   return (
     <div className="mt-4">
       <div className="flex justify-center gap-2">
         <Button
           variant={isFollowing ? "secondary" : "primary"}
           aria-pressed={isFollowing}
-          disabled={isChanging}
+          isLoading={isChanging}
           onClick={onToggleFollow}
         >
-          {isFollowing ? <UserCheck size={16} /> : <UserPlus size={16} />}
+          {!isChanging && <FollowIcon size={16} />}
           {isFollowing ? "გამოწერილია" : "გამოწერა"}
         </Button>
         <MessageButton

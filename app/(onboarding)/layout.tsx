@@ -1,12 +1,12 @@
 "use client";
 
 import { CenteredShell } from "@/components/layout/CenteredShell";
-import { GlobalLoader } from "@/components/loaders/GlobalLoader";
 import { useAppSelector } from "@/store/hooks";
 import {
   selectIsAuthenticated,
   selectIsInitialized,
 } from "@/store/slices/userSlice";
+import OnboardingLoading from "./loading";
 
 /**
  * Requires authentication. proxy.ts already redirects unauthenticated
@@ -23,7 +23,11 @@ export default function OnboardingLayout({
   const isInitialized = useAppSelector(selectIsInitialized);
 
   if (!isInitialized) {
-    return <GlobalLoader />;
+    return (
+      <CenteredShell>
+        <OnboardingLoading />
+      </CenteredShell>
+    );
   }
 
   if (!isAuthenticated) {

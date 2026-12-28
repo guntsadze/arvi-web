@@ -1,11 +1,13 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { motion } from "framer-motion";
 import { Minus, X } from "lucide-react";
 import { fullNameOf, shortNameOf } from "@/lib/personName";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { usePresence } from "@/context/PresenceContext";
 import { useChat } from "@/hooks/messaging/useChat";
+import { fromBottom } from "@/lib/windowMotion";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { closeChat, toggleMinimize } from "@/store/slices/floatingChatsSlice";
 import { selectCurrentUser } from "@/store/slices/userSlice";
@@ -27,9 +29,10 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
   const messaging = useChat(chat.conversationId);
 
   return (
-    <div
+    <motion.div
+      {...fromBottom}
       // A phone has room for one, so there the last one covers the others.
-      className="fixed bottom-0 right-0 z-50 w-full h-[450px] max-h-dvh sm:right-(--right) sm:w-[320px] bg-background flex flex-col transition-all duration-300 border-x border-t border-border shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+      className="fixed bottom-0 right-0 z-50 w-full h-[450px] max-h-dvh sm:right-(--right) sm:w-[320px] bg-background flex flex-col transition-[right] duration-300 border-x border-t border-border shadow-[0_0_50px_rgba(0,0,0,0.8)]"
       style={{ "--right": `${24 + index * 340}px` } as CSSProperties}
     >
       <div className="h-1 w-full bg-highlight shadow-[0_0_10px_rgba(217,119,6,0.5)]" />
@@ -85,6 +88,6 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
         onSend={messaging.send}
         onTyping={messaging.notifyTyping}
       />
-    </div>
+    </motion.div>
   );
 };

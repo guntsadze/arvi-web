@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { useOpenItem } from "@/hooks/useOpenItem";
 import { useUnlistedItem } from "@/hooks/useUnlistedItem";
@@ -18,6 +19,9 @@ export function OpenCarPanel() {
     if (error) toast.error(error);
   }, [error]);
 
-  if (!openId || item?.id !== openId) return null;
-  return <CarPanel car={item} onClose={close} />;
+  return (
+    <AnimatePresence>
+      {openId && item?.id === openId && <CarPanel car={item} onClose={close} />}
+    </AnimatePresence>
+  );
 }

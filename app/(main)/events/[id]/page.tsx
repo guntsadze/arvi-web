@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
 import { EventDetails } from "@/components/events/EventDetails";
+import { EventSkeleton } from "@/components/loaders/EventSkeletons";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import { eventsService } from "@/services/events.service";
@@ -37,11 +37,7 @@ export default function EventPage() {
       <div className="mx-auto max-w-3xl px-4 py-10">
         <PageHeader title={event?.title ?? "ივენთი"} onBack={goToSchedule} />
         {error && <p className="py-20 text-center text-error">{error}</p>}
-        {!event && !error && (
-          <div className="flex justify-center py-20">
-            <Loader2 className="animate-spin" aria-label="იტვირთება" />
-          </div>
-        )}
+        {!event && !error && <EventSkeleton />}
         {event && (
           <EventDetails
             event={event}

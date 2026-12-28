@@ -3,6 +3,7 @@ import { apiClient } from "@/lib/api";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { PaginationParams } from "@/types/pagination.types";
 import { MediaDto } from "@/services/media.service";
+import type { MapCar } from "@/types/carMap.types";
 
 export interface Car {
   id: string;
@@ -49,6 +50,7 @@ export interface Car {
   garageId?: string | null;
   /** The open listing, if the car is for sale. Only the garage endpoint sends it. */
   listings?: { id: string }[];
+  _count?: { modifications: number; maintenanceRecords: number };
 
   createdAt: string;
   updatedAt: string;
@@ -102,6 +104,10 @@ class CarsService extends BaseApiService<Car, CarInput> {
 
   search(params: PaginationParams = {}) {
     return apiClient.get(`${this.endpoint}/search`, params);
+  }
+
+  getMap() {
+    return apiClient.get<MapCar[]>(`${this.endpoint}/map`);
   }
 
   getUserGarage(userId: string, params: PaginationParams) {

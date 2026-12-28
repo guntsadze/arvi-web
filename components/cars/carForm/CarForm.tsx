@@ -32,6 +32,8 @@ export function CarForm({ car, garageId, onClose, onSaved }: CarFormProps) {
     <SidePanel
       title={car ? `${car.make} ${car.model}` : "ავტომობილის დამატება"}
       onClose={close}
+      // A car to edit has been loaded in the same panel.
+      isInPlace={!!car}
     >
       <form onSubmit={save} noValidate className="flex flex-1 flex-col gap-4">
         <CarPhotos photos={photos} bodyType={bodyType} />

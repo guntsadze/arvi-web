@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { SidePanel } from "@/components/ui/SidePanel";
@@ -51,11 +52,13 @@ export function PeopleCard({ title, count, load }: PeopleCardProps) {
       </button>
       <PeopleRow label={title} people={people} count={count} />
 
-      {isListOpen && (
-        <SidePanel title={title} onClose={() => setIsListOpen(false)}>
-          <PeopleList load={load} />
-        </SidePanel>
-      )}
+      <AnimatePresence>
+        {isListOpen && (
+          <SidePanel title={title} onClose={() => setIsListOpen(false)}>
+            <PeopleList load={load} />
+          </SidePanel>
+        )}
+      </AnimatePresence>
     </Card>
   );
 }

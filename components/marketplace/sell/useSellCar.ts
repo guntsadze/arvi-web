@@ -12,7 +12,7 @@ import {
 
 export type SellCarForm = Pick<
   Required<SellCarInput>,
-  "price" | "currency" | "location" | "description" | "inspection"
+  "price" | "currency" | "location" | "place" | "description" | "inspection"
 > & { withInspection: boolean };
 
 export const carTitle = (car: Car) => `${car.year} ${car.make} ${car.model}`;
@@ -24,6 +24,8 @@ export function useSellCar(car: Car) {
   const form = useForm<SellCarForm>({
     defaultValues: {
       currency: "GEL",
+      location: "",
+      place: null,
       withInspection: false,
       inspection: INSPECTION_DEFAULTS,
     },

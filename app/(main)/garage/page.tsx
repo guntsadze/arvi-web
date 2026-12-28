@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { GaragePageSkeleton } from "@/components/loaders/GarageSkeleton";
+import { GarageRoom } from "@/components/profile/garage/GarageRoom";
 import { UserGarages } from "@/components/profile/garage/UserGarages";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import { usersService } from "@/services/user/user.service";
@@ -22,17 +23,13 @@ export default function MyGaragePage() {
   }, []);
 
   return (
-    <div className="mx-auto min-h-screen max-w-3xl px-4 py-10 text-text-primary">
+    <GarageRoom>
       <h1 className="sr-only">ჩემი გარაჟი</h1>
       {error && <p className="py-20 text-center text-error">{error}</p>}
-      {!me && !error && (
-        <div className="flex justify-center py-20">
-          <Loader2 className="animate-spin" aria-label="იტვირთება" />
-        </div>
-      )}
+      {!me && !error && <GaragePageSkeleton />}
       {me && (
         <UserGarages userId={me.id} initialGarages={me.garages ?? []} isOwner />
       )}
-    </div>
+    </GarageRoom>
   );
 }

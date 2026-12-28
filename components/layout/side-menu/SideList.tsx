@@ -34,9 +34,13 @@ export function SideList<T extends { id: string }>(props: SideListProps<T>) {
     <section
       aria-label={title}
       className={cn(
-        "max-h-max min-h-24 flex-1 flex-col rounded-md glass bg-surface-2/40 dark:bg-white/8 py-2 has-aria-expanded:min-h-88",
-        isHidden ? "hidden" : "flex",
-        isAboveFilter && "max-h-60 flex-none",
+        "flex flex-col overflow-hidden rounded-md glass bg-surface-2/40 transition-all duration-300 motion-reduce:transition-none dark:bg-white/8",
+        isAboveFilter ? "flex-none" : "flex-1",
+        isHidden
+          ? // The negative margin takes away the gap as well.
+            "invisible -mb-2 max-h-0 min-h-0 opacity-0"
+          : "min-h-24 py-2 has-aria-expanded:min-h-104",
+        !isHidden && (isAboveFilter ? "max-h-60" : "max-h-max"),
       )}
     >
       <h2 className="text-base font-semibold text-text-primary">

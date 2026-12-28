@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
+import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import { useMessaging } from "@/context/MessagingContext";
 import { usePresence } from "@/context/PresenceContext";
 import { shortNameOf } from "@/lib/personName";
 import { cn } from "@/lib/utils";
+import { fromBottom } from "@/lib/windowMotion";
 import { useAppDispatch } from "@/store/hooks";
 import { closeChat, toggleMinimize } from "@/store/slices/floatingChatsSlice";
 import type { FloatingChatProps } from "./FloatingChatWindow";
@@ -18,8 +20,9 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
   )?.unreadCount;
 
   return (
-    <div
-      className="fixed bottom-0 right-(--phone-right) z-50 sm:right-(--right) transition-all duration-300 group"
+    <motion.div
+      {...fromBottom}
+      className="fixed bottom-0 right-(--phone-right) z-50 sm:right-(--right) transition-[right] duration-300 group"
       style={
         {
           "--right": `${24 + index * 180}px`,
@@ -62,6 +65,6 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
           )}
         />
       </button>
-    </div>
+    </motion.div>
   );
 };

@@ -139,7 +139,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
 
       {/* Dropdown - ყოველთვის ჩანს, როცა isOpen = true */}
       {isOpen && (
-        <div className="glass-over absolute right-0 top-full mt-2 w-72 bg-surface-1 border-2 border-border shadow-2xl z-50 max-h-[500px] overflow-y-auto custom-scrollbar rounded-md">
+        <div className="drop-in glass-over absolute right-0 top-full mt-2 w-72 bg-surface-1 border-2 border-border shadow-2xl z-50 max-h-[500px] overflow-y-auto custom-scrollbar rounded-md">
           {/* თუ არის შედეგები */}
           {hasResults && (
             <>

@@ -49,7 +49,7 @@ export function ProfileMenu({ user }: { user: User }) {
       </button>
 
       {isOpen && (
-        <div className="glass-over absolute top-full right-0 mt-2 w-64 overflow-hidden rounded-md border border-border bg-surface-1 shadow-lg">
+        <div className="drop-in glass-over absolute top-full right-0 mt-2 w-64 overflow-hidden rounded-md border border-border bg-surface-1 shadow-lg">
           <ProfileDropdown
             user={user}
             onLogout={() => authService.logout()}

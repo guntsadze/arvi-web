@@ -33,8 +33,14 @@ export function EditPostModal({
 
   // Files upload to POST /media the moment they're picked — editing a post
   // just diffs the resulting Media ids against what's already attached.
-  const { items, addFiles, removeItem, mediaIds, isUploading, reset: resetMedia } =
-    useMediaUpload("posts");
+  const {
+    items,
+    addFiles,
+    removeItem,
+    mediaIds,
+    isUploading,
+    reset: resetMedia,
+  } = useMediaUpload("posts");
 
   useEffect(() => {
     setMounted(true);
@@ -49,7 +55,7 @@ export function EditPostModal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, post, reset]);
 
-  if (!mounted || !isOpen) return null;
+  if (!mounted) return null;
 
   const onSubmit = async (data: { content: string }) => {
     setIsSubmitting(true);
@@ -97,7 +103,10 @@ export function EditPostModal({
             />
           )}
           {item.status === "uploading" && (
-            <Loader2 size={16} className="animate-spin text-text-primary pointer-events-none" />
+            <Loader2
+              size={16}
+              className="animate-spin text-text-primary pointer-events-none"
+            />
           )}
         </div>
 
@@ -114,110 +123,111 @@ export function EditPostModal({
 
   const modalContent = (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="absolute inset-0 bg-black/90 backdrop-blur-md"
-        />
+      {isOpen && (
+        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/90 backdrop-blur-md"
+          />
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          className="relative w-full max-w-2xl bg-surface-1 border border-border shadow-2xl"
-        >
-          <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-surface-2">
-            <h2 className="text-sm text-text-secondary">
-              პოსტის რედაქტირება
-            </h2>
-            <button
-              onClick={onClose}
-              className="text-text-secondary hover:text-text-primary"
-            >
-              <X size={20} />
-            </button>
-          </div>
-
-          {isLoading ? (
-            <div className="flex items-center justify-center py-20">
-              <div className="flex flex-col items-center gap-3">
-                <Loader2 className="animate-spin text-accent" size={24} />
-                <span className="text-sm text-text-secondary">
-                  იტვირთება...
-                </span>
-              </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="relative w-full max-w-2xl bg-surface-1 border border-border shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-surface-2">
+              <h2 className="text-sm text-text-secondary">
+                პოსტის რედაქტირება
+              </h2>
+              <button
+                onClick={onClose}
+                className="text-text-secondary hover:text-text-primary"
+              >
+                <X size={20} />
+              </button>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
-              <textarea
-                {...register("content")}
-                className="w-full bg-surface-1/50 border border-border p-4 text-base text-text-primary focus:border-accent/50 outline-none resize-none min-h-[120px]"
-              />
 
-              <div className="space-y-3">
-                <label className="text-sm text-text-secondary flex justify-between">
-                  ფოტო და ვიდეო <span>{items.length} / 10</span>
-                </label>
-
-                <div className="grid grid-cols-4 gap-3">
-                  {items.map((item) => (
-                    <MediaItem key={item.localId} item={item} />
-                  ))}
-
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*,video/*"
-                    multiple
-                    className="hidden"
-                    onChange={(e) => {
-                      if (e.target.files?.length) addFiles(Array.from(e.target.files));
-                      e.target.value = "";
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="w-full aspect-square flex flex-col items-center justify-center gap-2 border border-dashed border-border hover:border-border hover:bg-surface-1-hover/50 text-text-primary transition-all"
-                  >
-                    <ImageIcon size={20} />
-                    <span className="text-sm">
-                      დამატება
-                    </span>
-                  </button>
+            {isLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="flex flex-col items-center gap-3">
+                  <Loader2 className="animate-spin text-accent" size={24} />
+                  <span className="text-sm text-text-secondary">
+                    იტვირთება...
+                  </span>
                 </div>
               </div>
+            ) : (
+              <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
+                <textarea
+                  {...register("content")}
+                  className="w-full bg-surface-1/50 border border-border p-4 text-base text-text-primary focus:border-accent/50 outline-none resize-none min-h-[120px]"
+                />
 
-              <div className="flex items-center justify-end pt-6 border-t border-border">
-                <div className="flex gap-4">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="text-sm text-text-secondary hover:text-text-secondary"
-                  >
-                    გაუქმება
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting || isUploading}
-                    className="flex items-center gap-2 px-6 py-2 bg-primary text-background text-sm font-bold hover:bg-primary-hover disabled:opacity-50 transition-all"
-                  >
-                    {isSubmitting || isUploading ? (
-                      <Loader2 className="animate-spin" size={14} />
-                    ) : (
-                      <Save size={14} />
-                    )}
-                    შენახვა
-                  </button>
+                <div className="space-y-3">
+                  <label className="text-sm text-text-secondary flex justify-between">
+                    ფოტო და ვიდეო <span>{items.length} / 10</span>
+                  </label>
+
+                  <div className="grid grid-cols-4 gap-3">
+                    {items.map((item) => (
+                      <MediaItem key={item.localId} item={item} />
+                    ))}
+
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*,video/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length)
+                          addFiles(Array.from(e.target.files));
+                        e.target.value = "";
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full aspect-square flex flex-col items-center justify-center gap-2 border border-dashed border-border hover:border-border hover:bg-surface-1-hover/50 text-text-primary transition-all"
+                    >
+                      <ImageIcon size={20} />
+                      <span className="text-sm">დამატება</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </form>
-          )}
-        </motion.div>
-      </div>
+
+                <div className="flex items-center justify-end pt-6 border-t border-border">
+                  <div className="flex gap-4">
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="text-sm text-text-secondary hover:text-text-secondary"
+                    >
+                      გაუქმება
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting || isUploading}
+                      className="flex items-center gap-2 px-6 py-2 bg-primary text-background text-sm font-bold hover:bg-primary-hover disabled:opacity-50 transition-all"
+                    >
+                      {isSubmitting || isUploading ? (
+                        <Loader2 className="animate-spin" size={14} />
+                      ) : (
+                        <Save size={14} />
+                      )}
+                      შენახვა
+                    </button>
+                  </div>
+                </div>
+              </form>
+            )}
+          </motion.div>
+        </div>
+      )}
     </AnimatePresence>
   );
 

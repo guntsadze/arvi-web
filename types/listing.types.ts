@@ -1,5 +1,6 @@
 import type { Car } from "@/services/cars/cars.service";
 import type { Inspection } from "./inspection.types";
+import type { ListingPlace } from "./place.types";
 
 export const CURRENCIES = ["GEL", "USD", "EUR"] as const;
 
@@ -26,6 +27,9 @@ export interface ListingDetails extends ListingSummary {
     avatar?: { url: string } | null;
   };
   vehicleInspections?: Inspection[];
+  place?: ListingPlace | null;
+  /** The exact place, only for the seller. */
+  ownPlace?: ListingPlace | null;
 }
 
 /** The marketplace search form. An empty string means "any". */
@@ -50,6 +54,7 @@ export interface SellCarInput {
   price: number;
   currency: string;
   location: string;
+  place: ListingPlace | null;
   description?: string;
   inspection?: Inspection;
 }

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { fade, fromRight } from "@/lib/windowMotion";
 
 interface SidePanelProps {
   title: string;
@@ -9,17 +11,27 @@ interface SidePanelProps {
   children: ReactNode;
   /** For a panel with photos in it. */
   wide?: boolean;
+  /** Takes the place of a panel that is already there, so it does not slide in. */
+  isInPlace?: boolean;
 }
 
-/** A panel over the right side of the page. */
+/** A panel over the right side of the page. It needs `<AnimatePresence>` around it. */
 export function SidePanel(props: SidePanelProps) {
   const { title, onClose, children, wide = false } = props;
+  const { isInPlace = false } = props;
 
   // Outside the page, because it may be a form, which can't hold another one.
   return createPortal(
-    <div className="fixed inset-0 z-[220] flex justify-end">
-      <div onClick={onClose} className="absolute inset-0 bg-background/80" />
-      <div
+    <div className="fixed inset-0 z-[220] flex justify-end overflow-hidden">
+      <motion.div
+        {...fade}
+        initial={isInPlace ? false : fade.initial}
+        onClick={onClose}
+        className="absolute inset-0 bg-background/80"
+      />
+      <motion.div
+        {...fromRight}
+        initial={isInPlace ? false : fromRight.initial}
         role="dialog"
         aria-modal
         aria-label={title}
@@ -42,7 +54,7 @@ export function SidePanel(props: SidePanelProps) {
           </button>
         </div>
         {children}
-      </div>
+      </motion.div>
     </div>,
     document.body,
   );

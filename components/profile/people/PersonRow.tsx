@@ -16,7 +16,7 @@ export function PersonRow({ person }: { person: ListedPerson }) {
   const follow = useToggleFollow(person.id, person.isFollowing);
 
   return (
-    <li className="flex items-center gap-3 py-1.5">
+    <li className="rise-in flex items-center gap-3 py-1.5">
       <Link
         href={getProfileHref(person.username)}
         className="flex min-w-0 flex-1 items-center gap-3 font-medium text-text-primary hover:underline"
@@ -33,7 +33,7 @@ export function PersonRow({ person }: { person: ListedPerson }) {
           size="sm"
           variant={follow.isFollowing ? "secondary" : "primary"}
           aria-pressed={follow.isFollowing}
-          disabled={follow.isLoading}
+          isLoading={follow.isLoading}
           onClick={() => void follow.toggleFollow()}
         >
           {follow.isFollowing ? "გამოწერილია" : "გამოწერა"}

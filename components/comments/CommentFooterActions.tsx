@@ -1,4 +1,5 @@
-import { Heart, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+import { LikeHeart } from "@/components/ui/LikeHeart";
 import { cn } from "@/lib/utils";
 import type { Comment } from "@/types/post.types";
 
@@ -25,10 +26,7 @@ export function CommentFooterActions(props: CommentFooterActionsProps) {
           aria-pressed={!!comment.isLiked}
           className={cn(action, comment.isLiked && "text-text-primary")}
         >
-          <Heart
-            size={15}
-            className={cn(comment.isLiked && "fill-highlight text-highlight")}
-          />
+          <LikeHeart isLiked={!!comment.isLiked} size={15} />
           {!!comment.likesCount && comment.likesCount}
         </button>
       )}

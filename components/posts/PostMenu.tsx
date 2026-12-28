@@ -40,7 +40,7 @@ export function PostMenu({ onEdit, onDelete, isOwner }: PostMenuProps) {
       </button>
 
       {isOpen && (
-        <div className="glass-over absolute right-0 mt-2 w-48 bg-surface-1 border border-border shadow-xl z-50 overflow-hidden">
+        <div className="drop-in glass-over absolute right-0 mt-2 w-48 bg-surface-1 border border-border shadow-xl z-50 overflow-hidden">
           <div className="flex flex-col">
             <button
               onClick={() => {

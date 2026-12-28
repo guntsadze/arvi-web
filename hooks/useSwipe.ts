@@ -59,6 +59,8 @@ export function useSwipe<T extends HTMLElement>(
 
   const handlers = {
     onPointerDown: (event: PointerEvent) => {
+      // React also reports what happens in a panel opened from inside.
+      if (!event.currentTarget.contains(event.target as Node)) return;
       hasDragged.current = false;
       if (event.button === 0) startX.current = event.clientX;
     },

@@ -1,11 +1,13 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import { Loader2, Lock } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
+import { Lock } from "lucide-react";
 import { GroupHeader } from "@/components/groups/GroupHeader";
 import { GroupInfo } from "@/components/groups/GroupInfo";
 import { GroupInfoForm } from "@/components/groups/GroupInfoForm";
 import { GroupPosts } from "@/components/groups/GroupPosts";
+import { GroupSkeleton } from "@/components/loaders/GroupSkeletons";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 import { groupsService } from "@/services/groups.service";
 import { useAppSelector } from "@/store/hooks";
@@ -36,16 +38,8 @@ export default function GroupPage({
       );
   }, [slug]);
 
-  if (!group)
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        {error ? (
-          <p className="text-text-primary">{error}</p>
-        ) : (
-          <Loader2 className="animate-spin text-accent" size={40} />
-        )}
-      </div>
-    );
+  if (error) return <p className="py-20 text-center text-error">{error}</p>;
+  if (!group) return <GroupSkeleton />;
 
   const canRead = group.privacy === GroupPrivacy.PUBLIC || group.isMember;
   const canEdit =
@@ -81,13 +75,15 @@ export default function GroupPage({
         )}
       </div>
 
-      {isEditing && (
-        <GroupInfoForm
-          group={group}
-          onClose={() => setIsEditing(false)}
-          onSaved={(info) => setGroup({ ...group, ...info })}
-        />
-      )}
+      <AnimatePresence>
+        {isEditing && (
+          <GroupInfoForm
+            group={group}
+            onClose={() => setIsEditing(false)}
+            onSaved={(info) => setGroup({ ...group, ...info })}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

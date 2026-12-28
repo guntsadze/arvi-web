@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CarImage } from "@/components/cars/CarImage";
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { cn } from "@/lib/utils";
 
@@ -27,12 +27,12 @@ export function CoverPhoto({
       )}
     >
       {photo ? (
-        <Image
+        // Another photo starts with the outline again.
+        <CarImage
+          key={photo.url}
           src={photo.url}
-          alt=""
-          fill
           sizes={sizes}
-          className="object-cover"
+          bodyType={bodyType}
         />
       ) : (
         <div className="flex w-52 justify-center">

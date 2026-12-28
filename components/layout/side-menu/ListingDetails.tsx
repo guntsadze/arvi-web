@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { CarImage } from "@/components/cars/CarImage";
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { DetailItem } from "@/components/marketplace/listing/DetailItem";
 import { Button } from "@/components/ui/Button";
@@ -17,7 +17,7 @@ import type { ListingSummary } from "@/types/listing.types";
 
 /** The main facts of an unfolded listing. The rest of it is in the market. */
 export function ListingDetails({ listing }: { listing: ListingSummary }) {
-  const { car, title, userId } = listing;
+  const { car, userId } = listing;
   const { openChatWith, opening, error } = useOpenChat();
   const isOwner = useAppSelector(selectCurrentUser)?.id === userId;
   const photo = car?.coverPhoto ?? car?.photos?.[0];
@@ -26,13 +26,7 @@ export function ListingDetails({ listing }: { listing: ListingSummary }) {
     <div className="space-y-3 px-3 pb-3">
       <div className="relative flex aspect-[2/1] items-center justify-center overflow-hidden rounded-md bg-surface-2">
         {photo ? (
-          <Image
-            src={photo.url}
-            alt={title}
-            fill
-            sizes="320px"
-            className="object-cover"
-          />
+          <CarImage src={photo.url} sizes="320px" bodyType={car?.bodyType} />
         ) : (
           <CarSilhouette bodyType={car?.bodyType ?? ""} />
         )}

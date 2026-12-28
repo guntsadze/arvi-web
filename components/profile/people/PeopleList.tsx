@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Loader2 } from "lucide-react";
+import { RowsSkeleton } from "@/components/loaders/ListSkeletons";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import type { ListedPerson } from "@/types/person.types";
 import type { LoadPeople } from "./PeopleCard";
@@ -26,8 +26,8 @@ export function PeopleList({ load }: { load: LoadPeople }) {
         <PersonRow key={person.id} person={person} />
       ))}
       {loading && (
-        <li className="flex justify-center py-6">
-          <Loader2 className="animate-spin" aria-label="იტვირთება" />
+        <li>
+          <RowsSkeleton count={people.length > 0 ? 1 : 6} />
         </li>
       )}
       {error && (

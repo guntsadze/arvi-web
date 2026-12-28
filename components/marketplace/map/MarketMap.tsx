@@ -1,34 +1,33 @@
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { MapSkeleton } from "@/components/loaders/MapSkeleton";
 import { LoadFailed } from "@/components/marketplace/search/LoadFailed";
 import { NothingFound } from "@/components/marketplace/search/NothingFound";
 import { OpenListing } from "@/components/marketplace/search/OpenListing";
+import { ItemMenu } from "@/components/photo-map/ItemMenu";
+import { ItemRow } from "@/components/photo-map/ItemRow";
+import { MARKET_MAP_HEIGHT } from "@/components/photo-map/mapHeights";
 import { useMapListings } from "@/hooks/useMapListings";
 import { useOpenItem } from "@/hooks/useOpenItem";
 import type { ListingFilters } from "@/types/listing.types";
-import type { MapListing } from "@/types/listingMap.types";
-import { ListingRow } from "./ListingRow";
-import { splitByPlace } from "./mapView";
+import { sortByPlace, type PlacedListing } from "./listingItem";
 import { PriceMap } from "./PriceMap";
 
 /** The market as a map of prices. A chosen car unfolds under it. */
 export function MarketMap({ filters }: { filters: ListingFilters }) {
   const { listings, error, reload } = useMapListings(filters);
   const { openId, open, close } = useOpenItem("listing");
-  const [samePlace, setSamePlace] = useState<MapListing[]>([]);
+  const [samePlace, setSamePlace] = useState<PlacedListing[]>([]);
 
   if (error) return <LoadFailed message={error} onRetry={reload} />;
-  if (!listings) {
-    return (
-      <div className="flex justify-center py-20">
-        <Loader2 className="animate-spin" aria-label="იტვირთება" />
-      </div>
-    );
-  }
+  if (!listings) return <MapSkeleton className={MARKET_MAP_HEIGHT} />;
 
-  const { placed, unplaced } = splitByPlace(listings);
-  const toAgree = unplaced.filter(({ price }) => price <= 0);
-  const others = unplaced.filter(({ price }) => price > 0);
+  const { placed, toAgree, others } = sortByPlace(listings);
+
+  // What has no place on the map.
+  const unplaced = [
+    { title: "ფასი შეთანხმებით", items: toAgree },
+    { title: "სხვა განცხადებები", items: others },
+  ];
 
   return (
     <div>
@@ -43,6 +42,29 @@ export function MarketMap({ filters }: { filters: ListingFilters }) {
             onOpen={open}
             onSamePlace={setSamePlace}
           />
+          {!openId && (
+            // Old and dear: the emptiest corner. The prices stay readable.
+            <div className="absolute top-2 left-24 z-20 flex gap-2">
+              {unplaced.map((list) => (
+                <ItemMenu
+                  key={list.title}
+                  {...list}
+                  align="left"
+                  onOpen={open}
+                />
+              ))}
+              {samePlace.length > 0 && (
+                <ItemMenu
+                  title="ერთი წელი და ფასი"
+                  items={samePlace}
+                  align="left"
+                  startsOpen
+                  onOpen={open}
+                  onClose={() => setSamePlace([])}
+                />
+              )}
+            </div>
+          )}
         </div>
       )}
       {listings.length === 0 && !openId && <NothingFound />}
@@ -63,24 +85,10 @@ export function MarketMap({ filters }: { filters: ListingFilters }) {
           />
         </div>
       ) : (
-        <div className="space-y-6 pt-4">
-          <ListingRow
-            title="ერთი წელი და ფასი"
-            listings={samePlace}
-            scrollsIntoView
-            onOpen={open}
-          />
-          <ListingRow
-            title="ფასი შეთანხმებით"
-            listings={toAgree}
-            onOpen={open}
-          />
-          <ListingRow
-            title="სხვა განცხადებები"
-            listings={others}
-            onOpen={open}
-          />
-        </div>
+        placed.length === 0 &&
+        unplaced.map((list) => (
+          <ItemRow key={list.title} {...list} onOpen={open} />
+        ))
       )}
     </div>
   );

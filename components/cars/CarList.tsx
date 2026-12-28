@@ -1,3 +1,4 @@
+import { AnimatePresence } from "framer-motion";
 import { CarPanel } from "@/components/cars/CarPanel";
 import { CarRow } from "@/components/cars/CarRow";
 import { useOpenItem } from "@/hooks/useOpenItem";
@@ -33,7 +34,9 @@ export function CarList({ cars, loading }: CarListProps) {
           ))}
         </ul>
       )}
-      {openCar && <CarPanel car={openCar} onClose={close} />}
+      <AnimatePresence>
+        {openCar && <CarPanel car={openCar} onClose={close} />}
+      </AnimatePresence>
     </>
   );
 }

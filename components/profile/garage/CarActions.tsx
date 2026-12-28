@@ -5,20 +5,24 @@ import type { Car } from "@/types/car.types";
 import { AddRecordButtons } from "./AddRecordButtons";
 import { carAction } from "./carAction";
 
+export interface CarOwnerActions {
+  onEditCar: (car: Car) => void;
+  onSellCar: (car: Car) => void;
+}
+
 interface CarActionsProps {
   car: Car;
-  isOwner: boolean;
-  onEdit: (car: Car) => void;
-  onSell: (car: Car) => void;
+  /** Left out for a visitor. */
+  owner?: CarOwnerActions;
 }
 
 /**
  * One strip at the bottom of the photo: the sale state for everyone, the
  * controls for the owner. Dark in both themes, because it lies on a photo.
  */
-export function CarActions({ car, isOwner, onEdit, onSell }: CarActionsProps) {
+export function CarActions({ car, owner }: CarActionsProps) {
   const listingId = car.listings?.[0]?.id;
-  if (!listingId && !isOwner) return null;
+  if (!listingId && !owner) return null;
 
   return (
     <div className="dark absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-lg bg-background/80 p-1 text-text-primary">
@@ -35,7 +39,7 @@ export function CarActions({ car, isOwner, onEdit, onSell }: CarActionsProps) {
       ) : (
         <button
           type="button"
-          onClick={() => onSell(car)}
+          onClick={() => owner?.onSellCar(car)}
           className={cn(
             carAction,
             "bg-primary text-primary-foreground hover:bg-primary-hover",
@@ -44,14 +48,14 @@ export function CarActions({ car, isOwner, onEdit, onSell }: CarActionsProps) {
           გაყიდვა
         </button>
       )}
-      {isOwner && (
+      {owner && (
         <>
           <AddRecordButtons car={car} />
           <button
             type="button"
             aria-label="რედაქტირება"
             title="რედაქტირება"
-            onClick={() => onEdit(car)}
+            onClick={() => owner.onEditCar(car)}
             className={carAction}
           >
             <Pencil size={16} />

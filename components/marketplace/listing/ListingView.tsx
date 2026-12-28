@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { CarPhotos } from "@/components/cars/CarPhotos";
-import { CarHistory } from "@/components/cars/records/CarHistory";
+import { CarRecordTabs } from "@/components/cars/records/CarRecordTabs";
+import { OpenCarSkeleton } from "@/components/loaders/CarSkeletons";
 import { EditListingPanel } from "@/components/marketplace/EditListingPanel";
 import { InspectionReport } from "@/components/marketplace/inspection/InspectionReport";
 import { Button } from "@/components/ui/Button";
@@ -49,9 +50,7 @@ export function ListingView(props: ListingViewProps) {
   if (!listing)
     return (
       // Tall, so that the market can scroll to it before it has loaded.
-      <div className="flex min-h-screen justify-center py-20">
-        <Loader2 className="animate-spin" aria-label="იტვირთება" />
-      </div>
+      <OpenCarSkeleton className="min-h-screen" />
     );
 
   const { car } = listing;
@@ -67,7 +66,7 @@ export function ListingView(props: ListingViewProps) {
           მარკეტი
         </Button>
       )}
-      <div className="grid gap-6 @xl:grid-cols-[minmax(0,3fr)_minmax(15rem,2fr)]">
+      <div className="grid gap-6 @xl:grid-cols-[minmax(0,17fr)_minmax(15rem,10fr)] @xl:grid-rows-[auto_1fr]">
         <CarPhotos car={car} alt={listing.title} />
         <ListingInfo
           listing={listing}
@@ -76,16 +75,15 @@ export function ListingView(props: ListingViewProps) {
           onSold={() => ask("sold")}
           onDelete={() => ask("delete")}
         />
+        {/* A hidden car's history is closed to buyers, even while it is for sale. */}
+        {car && (car.isPublic || isOwner) && (
+          <CarRecordTabs
+            carId={car.id}
+            carMileage={car.mileage}
+            ownerId={listing.userId}
+          />
+        )}
       </div>
-
-      {/* A hidden car's history is closed to buyers, even while it is for sale. */}
-      {car && (car.isPublic || isOwner) && (
-        <CarHistory
-          carId={car.id}
-          carMileage={car.mileage}
-          ownerId={listing.userId}
-        />
-      )}
       {inspection && <InspectionReport inspection={inspection} />}
 
       <EditListingPanel

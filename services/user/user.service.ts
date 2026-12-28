@@ -1,6 +1,7 @@
 import { apiClient } from "@/lib/api";
 import { BaseApiService } from "@/services/common/base-api.service";
 import { PaginationParams } from "@/types/pagination.types";
+import type { PeoplePage } from "@/types/people.types";
 import type { ListedPerson } from "@/types/person.types";
 import { User } from "@/types/user";
 
@@ -19,6 +20,11 @@ class UsersService extends BaseApiService<User> {
       `${this.endpoint}/${userId}/following`,
       params,
     );
+  }
+
+  /** Everyone, those with the most followers first. */
+  getPeople(params: PaginationParams) {
+    return apiClient.get<PeoplePage>(`${this.endpoint}/people`, params);
   }
 
   findAll(params: PaginationParams) {
@@ -44,7 +50,9 @@ class UsersService extends BaseApiService<User> {
   }
 
   /** Needs the account's own email, or its phone when it has no email. */
-  deleteMyAccount(confirm: { confirmEmail: string } | { confirmPhone: string }) {
+  deleteMyAccount(
+    confirm: { confirmEmail: string } | { confirmPhone: string },
+  ) {
     return apiClient.delete(`${this.endpoint}/me`, confirm);
   }
 

@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { carsService, type Car } from "@/services/cars/cars.service";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
+import { CarFormSkeleton } from "@/components/loaders/CarFormSkeleton";
 import { SidePanel } from "@/components/ui/SidePanel";
 import { CarForm } from "./CarForm";
+
+/** The form comes in place of the panel below, once that one has slid in. */
+const SLIDE_MS = 250;
+const slide = () => new Promise((done) => setTimeout(done, SLIDE_MS));
 
 interface EditCarFormProps {
   carId: string;
@@ -24,9 +28,8 @@ export function EditCarForm({ carId, onClose, onSaved }: EditCarFormProps) {
 
   useEffect(() => {
     let cancelled = false;
-    carsService
-      .getCarDetails(carId)
-      .then((data: Car) => {
+    Promise.all([carsService.getCarDetails(carId), slide()])
+      .then(([data]: [Car, unknown]) => {
         if (!cancelled) setCar(data);
       })
       .catch((error: unknown) => {
@@ -45,7 +48,7 @@ export function EditCarForm({ carId, onClose, onSaved }: EditCarFormProps) {
   if (!car) {
     return (
       <SidePanel title="ავტომობილის რედაქტირება" onClose={onClose}>
-        <Loader2 size={28} className="m-auto animate-spin text-primary" />
+        <CarFormSkeleton />
       </SidePanel>
     );
   }

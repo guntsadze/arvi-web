@@ -1,4 +1,10 @@
-import type { MapListing, PlacedListing } from "@/types/listingMap.types";
+import {
+  across,
+  upwards,
+  type LayoutFor,
+} from "@/components/photo-map/mapLayout";
+import { priceTicks, roundTicks } from "@/components/photo-map/ticks";
+import type { PlacedListing } from "./listingItem";
 
 type Range = [from: number, to: number];
 
@@ -9,30 +15,10 @@ export interface MapView {
   prices: Range;
 }
 
-export interface MapSize {
-  width: number;
-  height: number;
-}
-
-/** Room around the cars: the prices are written on the left, the years below. */
-const EDGE = { left: 84, right: 44, top: 32, bottom: 48 };
-
 const PRICE_MARGIN = 1.3;
 const YEAR_MARGIN = 1;
-
-/** Those with a year and a price that can be compared, and the rest. */
-export function splitByPlace(listings: MapListing[]) {
-  const placed: PlacedListing[] = [];
-  const unplaced: MapListing[] = [];
-
-  for (const listing of listings) {
-    const { priceGel, car } = listing;
-    if (priceGel && car?.year)
-      placed.push({ ...listing, priceGel, year: car.year });
-    else unplaced.push(listing);
-  }
-  return { placed, unplaced };
-}
+const YEAR_WIDTH = 80;
+const PRICE_HEIGHT = 60;
 
 /** Just enough of the map to see all of these. */
 export function viewOf(listings: PlacedListing[]): MapView {
@@ -51,16 +37,30 @@ export function viewOf(listings: PlacedListing[]): MapView {
 const along = (value: number, [from, to]: Range) =>
   (value - from) / (to - from);
 
-export const xOf = (year: number, view: MapView, size: MapSize) =>
-  EDGE.left + along(year, view.years) * (size.width - EDGE.left - EDGE.right);
+const alongYears = (year: number, view: MapView) => along(year, view.years);
 
 /** By how many times the price differs: 1,000 is as far from 2,000 as 10,000 from 20,000. */
-export const yOf = (price: number, view: MapView, size: MapSize) => {
-  const [from, to] = view.prices;
-  const height = size.height - EDGE.top - EDGE.bottom;
-  const up = along(Math.log(price), [Math.log(from), Math.log(to)]);
-  return EDGE.top + (1 - up) * height;
-};
+const alongPrices = (price: number, { prices: [from, to] }: MapView) =>
+  along(Math.log(price), [Math.log(from), Math.log(to)]);
+
+export const layoutOf =
+  (view: MapView): LayoutFor<PlacedListing> =>
+  (size) => ({
+    place: ({ year, priceGel }) => ({
+      x: across(alongYears(year, view), size),
+      y: upwards(alongPrices(priceGel, view), size),
+    }),
+    xTicks: roundTicks(view.years, size.width / YEAR_WIDTH).map((year) => ({
+      at: across(alongYears(year, view), size),
+      label: String(year),
+    })),
+    yTicks: priceTicks(view.prices, size.height / PRICE_HEIGHT).map(
+      (price) => ({
+        at: upwards(alongPrices(price, view), size),
+        label: `${price.toLocaleString()} ₾`,
+      }),
+    ),
+  });
 
 export const isInView = ({ year, priceGel }: PlacedListing, view: MapView) =>
   year >= view.years[0] &&

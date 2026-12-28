@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Car as CarIcon } from "lucide-react";
+import { CarImage } from "@/components/cars/CarImage";
 import type { Car } from "@/types/car.types";
 
 interface CarPhotoProps {
@@ -23,7 +23,5 @@ export function CarPhoto({ car, sizes, iconSize }: CarPhotoProps) {
     );
   }
 
-  return (
-    <Image src={photo.url} alt="" fill sizes={sizes} className="object-cover" />
-  );
+  return <CarImage src={photo.url} sizes={sizes} bodyType={car.bodyType} />;
 }

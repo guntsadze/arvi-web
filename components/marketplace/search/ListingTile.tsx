@@ -1,6 +1,6 @@
 import type { MouseEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { CarImage } from "@/components/cars/CarImage";
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { formatPrice } from "@/components/marketplace/listing/formatPrice";
 import { TiledFloor } from "@/components/ui/TiledFloor";
@@ -44,7 +44,7 @@ export function ListingTile({ listing, isOpen, onToggle }: ListingTileProps) {
       aria-expanded={isOpen}
       data-listing={listing.id}
       className={cn(
-        "group relative isolate flex h-full flex-col overflow-hidden rounded-lg border bg-surface-1 p-4 transition-colors",
+        "rise-in group relative isolate flex h-full flex-col overflow-hidden rounded-lg border bg-surface-1 p-4 transition-colors",
         isOpen ? "border-highlight" : "glass border-border",
       )}
     >
@@ -82,12 +82,10 @@ function ListingPhoto({ listing: { car } }: { listing: ListingSummary }) {
   return (
     <div className="relative my-4 flex aspect-3/2 items-center justify-center overflow-hidden rounded-md transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transform-none">
       {photo ? (
-        <Image
+        <CarImage
           src={photo.url}
-          alt=""
-          fill
           sizes="(max-width: 640px) 100vw, 400px"
-          className="object-cover"
+          bodyType={car?.bodyType}
         />
       ) : (
         <CarSilhouette bodyType={car?.bodyType ?? ""} />

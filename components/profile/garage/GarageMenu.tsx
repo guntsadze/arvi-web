@@ -57,7 +57,7 @@ export function GarageMenu(props: GarageMenuProps) {
       </button>
 
       {isOpen && (
-        <div className="glass-over absolute top-full mt-1 w-72 max-w-full rounded-md border border-border bg-surface-1 p-1.5 shadow-lg">
+        <div className="drop-in glass-over absolute top-full mt-1 w-72 max-w-full rounded-md border border-border bg-surface-1 p-1.5 shadow-lg">
           {garages.map((garage) => (
             <div key={garage.id} className="flex">
               <button

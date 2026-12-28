@@ -56,7 +56,7 @@ export function TopBarInbox(props: TopBarInboxProps) {
         onClick={() => handleClick("messages")}
       />
       {droppedTab && (
-        <div className="glass-over absolute top-full right-0 mt-2 flex max-h-[70vh] w-84 flex-col overflow-hidden rounded-md border border-border bg-surface-1 shadow-lg">
+        <div className="drop-in glass-over absolute top-full right-0 mt-2 flex max-h-[70vh] w-84 flex-col overflow-hidden rounded-md border border-border bg-surface-1 shadow-lg">
           <InboxView
             tab={droppedTab}
             notifications={notifications}

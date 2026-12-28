@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { ClipboardList, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { Car } from "@/services/cars/cars.service";
@@ -31,16 +32,18 @@ export function CarRecords({ car }: { car: Car }) {
         {MAINTENANCE.title}
       </Button>
 
-      {openKind && (
-        <SidePanel title={carName} onClose={() => setOpenKind(null)}>
-          <RecordsSection
-            carId={car.id}
-            carMileage={car.mileage}
-            kind={openKind}
-            canEdit
-          />
-        </SidePanel>
-      )}
+      <AnimatePresence>
+        {openKind && (
+          <SidePanel title={carName} onClose={() => setOpenKind(null)}>
+            <RecordsSection
+              carId={car.id}
+              carMileage={car.mileage}
+              kind={openKind}
+              canEdit
+            />
+          </SidePanel>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

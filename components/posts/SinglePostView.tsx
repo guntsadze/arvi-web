@@ -3,8 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { postsService } from "@/services/posts/posts.service";
 import { PostCard } from "./PostCard";
-import { Loader2, AlertCircle, GlassWater } from "lucide-react";
-import { GlobalLoader } from "../loaders/GlobalLoader";
+import { AlertCircle } from "lucide-react";
+import { PostsSkeleton } from "../loaders/ListSkeletons";
 
 interface SinglePostViewProps {
   postId: string;
@@ -20,10 +20,7 @@ export const SinglePostView = ({ postId }: SinglePostViewProps) => {
       setIsLoading(true);
       setError(null);
 
-      console.log("Fetching post with ID:", postId);
-
       const response = await postsService.getPost(postId);
-      console.log("🚀 ~ SinglePostView ~ response:", response);
 
       const postData = response.data || response;
       setPost(postData);
@@ -42,7 +39,11 @@ export const SinglePostView = ({ postId }: SinglePostViewProps) => {
   }, [postId, fetchPost]);
 
   if (isLoading) {
-    return <GlobalLoader />;
+    return (
+      <div className="max-w-2xl mx-auto py-6">
+        <PostsSkeleton count={1} />
+      </div>
+    );
   }
 
   if (error || !post) {

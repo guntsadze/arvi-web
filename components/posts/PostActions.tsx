@@ -1,4 +1,5 @@
-import { Bookmark, Heart, MessageCircle } from "lucide-react";
+import { Bookmark, MessageCircle } from "lucide-react";
+import { LikeHeart } from "@/components/ui/LikeHeart";
 import { requireLogin } from "@/lib/requireLogin";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/store/hooks";
@@ -33,10 +34,7 @@ export function PostActions(props: PostActionsProps) {
         aria-pressed={isLiked}
         className={action}
       >
-        <Heart
-          size={18}
-          className={cn(isLiked && "fill-highlight text-highlight")}
-        />
+        <LikeHeart isLiked={isLiked} size={18} />
         {likesCount > 0 && likesCount}
       </button>
       <button

@@ -24,10 +24,12 @@ interface CarouselProps {
   index: number;
   /** Any whole number: past the last slide comes the first. */
   onMove: (index: number) => void;
+  /** Gives the middle one room for text, where a photo needs less. */
+  isRoomy: boolean;
 }
 
 /** One large slide with the neighbours shrinking away on both sides. */
-export function Carousel({ slides, index, onMove }: CarouselProps) {
+export function Carousel({ slides, index, onMove, isRoomy }: CarouselProps) {
   const { area, offset, handlers } = useSwipe<HTMLDivElement>((step) =>
     onMove(index + step),
   );
@@ -37,7 +39,10 @@ export function Carousel({ slides, index, onMove }: CarouselProps) {
     <div
       ref={area}
       {...handlers}
-      className="relative isolate aspect-[2/1] cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing md:aspect-[3/1]"
+      className={cn(
+        "relative isolate cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing md:aspect-[3/1] md:h-auto",
+        isRoomy ? "h-[clamp(18rem,calc(100dvh-24rem),28rem)]" : "aspect-[2/1]",
+      )}
     >
       {slides.map(({ id, label, content, onSideClick }, i) => {
         const away = shortestWay(i - index, slides.length);
@@ -50,7 +55,10 @@ export function Carousel({ slides, index, onMove }: CarouselProps) {
               transform: `translate(calc(${shift - 50}% + ${offset ?? 0}px), -50%) scale(${place.scale})`,
             }}
             className={cn(
-              "absolute top-1/2 left-1/2 aspect-[16/10] w-[76%] overflow-hidden rounded-lg duration-300 motion-reduce:transition-none md:w-[52%]",
+              "absolute top-1/2 left-1/2 overflow-hidden rounded-lg duration-300 motion-reduce:transition-none",
+              isRoomy && away === 0
+                ? "h-full w-full md:w-[max(52%,min(100%,42rem))]"
+                : "aspect-[16/10] w-[76%] md:w-[52%]",
               isHeld ? "transition-none" : "transition-[transform,opacity]",
               place.look,
             )}

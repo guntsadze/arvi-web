@@ -1,5 +1,6 @@
 @import "tw-animate-css";
 @import "tailwindcss";
+@import "./motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -155,6 +156,11 @@
   .light,
   .dark {
     @apply text-text-primary;
+  }
+  /* Where the keyboard is. Inside the edge, so that no list cuts it off. */
+  :is(a, button):focus-visible {
+    outline: 1px solid hsl(var(--primary));
+    outline-offset: -1px;
   }
 }
 

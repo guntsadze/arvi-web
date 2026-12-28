@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
-import { Loader2 } from "lucide-react";
+import { PostsSkeleton } from "@/components/loaders/ListSkeletons";
 import { postsService } from "@/services/posts/posts.service";
 import { UnifiedPostForm } from "@/components/shared/forms/UnifiedPostForm";
 import { activityService } from "@/services/activity.service";
@@ -36,9 +36,6 @@ export default function FeedPage() {
 
   return (
     <div className="min-h-screen bg-background relative">
-      {/* SCANLINE EFFECT */}
-      <div className="fixed top-0 left-0 w-full h-1 bg-accent/20 shadow-[0_0_20px_rgba(245,158,11,0.3)] animate-scan opacity-20 pointer-events-none z-50" />
-
       <div className="relative z-10 max-w-3xl mx-auto py-10 px-4 flex flex-col gap-2">
         <h1 className="sr-only">სიახლეები</h1>
 
@@ -56,26 +53,18 @@ export default function FeedPage() {
         />
 
         {activities.map((activity: any) => (
-          <FeedItem key={activity.id} activity={activity} refresh={refresh} />
+          <div key={activity.id} className="rise-in empty:hidden">
+            <FeedItem activity={activity} refresh={refresh} />
+          </div>
         ))}
 
         <OpenCarPanel />
 
-        {loading && (
-          <div className="flex flex-col items-center justify-center py-12 gap-4 border-t border-border border-dashed">
-            <Loader2 className="animate-spin text-accent" size={32} />
-          </div>
-          // <GlobalLoader />
-        )}
+        {loading && <PostsSkeleton count={activities.length > 0 ? 1 : 3} />}
 
         {!loading && activities.length === 0 && (
           <div className="glass text-center py-24 border border-border bg-surface-1">
-            <p className="text-text-secondary text-sm">
-              // System Log Empty
-            </p>
-            <p className="text-text-secondary text-sm mt-2">
-              No activity recorded in the sector.
-            </p>
+            <p className="text-text-secondary text-sm">სიახლეები ჯერ არ არის</p>
           </div>
         )}
       </div>

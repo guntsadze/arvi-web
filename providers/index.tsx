@@ -1,5 +1,6 @@
 "use client";
 import { AuthModal } from "@/components/auth/AuthModal";
+import { MotionConfig } from "framer-motion";
 import dynamic from "next/dynamic";
 
 const ReduxProvider = dynamic(
@@ -14,9 +15,12 @@ const AuthProvider = dynamic(
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ReduxProvider>
-      <AuthProvider>{children}</AuthProvider>
-      <AuthModal />
-    </ReduxProvider>
+    // Someone who asked their device for less motion sees windows only fade.
+    <MotionConfig reducedMotion="user">
+      <ReduxProvider>
+        <AuthProvider>{children}</AuthProvider>
+        <AuthModal />
+      </ReduxProvider>
+    </MotionConfig>
   );
 }

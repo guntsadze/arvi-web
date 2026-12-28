@@ -68,6 +68,28 @@ without a service.
 - **Corners:** one size for the whole site, `--radius` in `app/globals.css`. Use
   `rounded-md`; `rounded-full` only for circles.
 
+## Loading and movement
+
+Every new page, list and window gets both, from the first version. A change that
+adds one without them is not finished.
+
+- **Loading:** a skeleton in the shape and height of what is coming, never a lone
+  spinner or the word "იტვირთება". Ready ones are in `components/loaders/`; build
+  new ones there from `Loading` and `Skeleton` (`components/ui/Skeleton.tsx`).
+- **A new page** also gets its own `loading.tsx` with the same skeleton, and the
+  same one as the `fallback` of its `<Suspense>`.
+- **Car photos:** `CarImage`. The car's outline draws itself until the photo comes.
+- **Buttons that wait for the API:** `isLoading` of `ui/Button`.
+- **Cards that appear:** the class `rise-in`. **Menus:** `drop-in`. Both are in
+  `app/motion.css`.
+- **Windows:** `SidePanel`, or a `motion` element with a movement from
+  `lib/windowMotion.ts`. Render it inside `<AnimatePresence>`, or it vanishes
+  instead of closing.
+- **What unfolds in place:** `Fold` (`components/ui/Fold.tsx`).
+- **Likes:** `LikeHeart`.
+- Less motion asked for on the device means less motion here: a new CSS animation
+  needs its `prefers-reduced-motion` rule. No streaks of light, no shimmer.
+
 ## Traps
 
 - The session is in HttpOnly cookies, so scripts can't read it.

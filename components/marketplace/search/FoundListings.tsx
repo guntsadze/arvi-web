@@ -1,6 +1,7 @@
-import { Loader2 } from "lucide-react";
+import { ListingTilesSkeleton } from "@/components/loaders/CarSkeletons";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { marketplaceService } from "@/services/marketplace.service";
+import { cn } from "@/lib/utils";
 import type { ListingFilters, ListingSummary } from "@/types/listing.types";
 import { ListingGrid } from "./ListingGrid";
 import { LoadFailed } from "./LoadFailed";
@@ -26,8 +27,8 @@ export function FoundListings({ filters }: { filters: ListingFilters }) {
       {!loading && !error && listings.length === 0 && <NothingFound />}
       {error && <LoadFailed message={error} onRetry={refresh} />}
       {loading && (
-        <div className="flex justify-center py-12">
-          <Loader2 className="animate-spin" aria-label="იტვირთება" />
+        <div className={cn(listings.length > 0 && "mt-6")}>
+          <ListingTilesSkeleton count={listings.length > 0 ? 2 : 8} />
         </div>
       )}
     </>

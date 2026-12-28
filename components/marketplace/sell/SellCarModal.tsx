@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/Input";
 import { Select, toSelectOptions } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { InspectionFields } from "@/components/marketplace/inspection/InspectionFields";
+import { PlaceField } from "@/components/place/PlaceField";
+import { fade, fromMiddle } from "@/lib/windowMotion";
 import type { Car } from "@/types/car.types";
 import { CURRENCIES } from "@/types/listing.types";
 import { carTitle, useSellCar } from "./useSellCar";
@@ -32,8 +34,7 @@ export function SellCarModal({ car, onClose }: SellCarModalProps) {
   return createPortal(
     <div className="fixed inset-0 z-[210] flex items-center justify-center p-4">
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        {...fade}
         onClick={onClose}
         className="absolute inset-0 bg-background/90 backdrop-blur-sm"
       />
@@ -42,10 +43,8 @@ export function SellCarModal({ car, onClose }: SellCarModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="sell-car-title"
-        initial={{ opacity: 0, scale: 0.96, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 260, damping: 26 }}
-        className="glass-card relative max-h-[90vh] w-full max-w-md overflow-y-auto p-6"
+        {...fromMiddle}
+        className="glass-card relative max-h-[90vh] w-full max-w-3xl overflow-y-auto p-6"
       >
         <button
           type="button"
@@ -66,33 +65,35 @@ export function SellCarModal({ car, onClose }: SellCarModalProps) {
 
         <FormProvider {...form}>
           <form onSubmit={publish} className="space-y-4">
-            <div className="grid grid-cols-[2fr_1fr] gap-3">
-              <Input
-                label="ფასი"
-                type="number"
-                inputMode="decimal"
-                min={1}
-                step="any"
-                error={errors.price?.message}
-                {...register("price", {
-                  valueAsNumber: true,
-                  required: "ჩაწერე ფასი",
-                })}
-              />
-              <Select
-                label="ვალუტა"
-                options={toSelectOptions(CURRENCIES)}
-                {...register("currency")}
-              />
+            <div className="grid gap-x-6 gap-y-4 md:grid-cols-2">
+              <div className="space-y-4">
+                <div className="grid grid-cols-[2fr_1fr] gap-3">
+                  <Input
+                    label="ფასი"
+                    type="number"
+                    inputMode="decimal"
+                    min={1}
+                    step="any"
+                    error={errors.price?.message}
+                    {...register("price", {
+                      valueAsNumber: true,
+                      required: "ჩაწერე ფასი",
+                    })}
+                  />
+                  <Select
+                    label="ვალუტა"
+                    options={toSelectOptions(CURRENCIES)}
+                    {...register("currency")}
+                  />
+                </div>
+                <Textarea
+                  label="აღწერა"
+                  rows={7}
+                  {...register("description")}
+                />
+              </div>
+              <PlaceField />
             </div>
-            <Input
-              label="ქალაქი"
-              error={errors.location?.message}
-              {...register("location", {
-                validate: (city) => !!city?.trim() || "ჩაწერე ქალაქი",
-              })}
-            />
-            <Textarea label="აღწერა" {...register("description")} />
 
             <Checkbox
               label="ტექნიკური შემოწმების დამატება"

@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
+import { fade, fromMiddle } from "@/lib/windowMotion";
 import { garageService } from "@/services/garage.service";
 import type { GarageSummary } from "@/types/user";
 
@@ -41,13 +43,15 @@ export function GarageNameModal(props: GarageNameModalProps) {
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[210] flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div
+    <div className="fixed inset-0 z-[210] flex items-center justify-center p-4">
+      <motion.div
+        {...fade}
         onClick={submitting ? undefined : onClose}
         className="absolute inset-0 bg-background/90 backdrop-blur-sm"
       />
 
-      <form
+      <motion.form
+        {...fromMiddle}
         onSubmit={handleSubmit}
         role="dialog"
         aria-label={title}
@@ -83,7 +87,7 @@ export function GarageNameModal(props: GarageNameModalProps) {
         >
           {garage ? "შენახვა" : "გარაჟის შექმნა"}
         </Button>
-      </form>
+      </motion.form>
     </div>,
     document.body,
   );

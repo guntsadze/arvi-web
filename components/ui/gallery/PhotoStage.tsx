@@ -1,6 +1,7 @@
-import { useRef, type TouchEvent } from "react";
+import { useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { cn } from "@/lib/utils";
 import type { AttachedMedia } from "@/services/media.service";
 
@@ -13,6 +14,8 @@ interface PhotoStageProps {
   alt: string;
   sizes: string;
   className?: string;
+  /** For a car: its outline draws itself until the photo has come. */
+  bodyType?: string;
   /** Opens the photo in full size. Without it a click does nothing. */
   onOpen?: () => void;
 }
@@ -20,8 +23,13 @@ interface PhotoStageProps {
 /** One large photo or video, with arrows, swiping and "3 / 24". */
 export function PhotoStage(props: PhotoStageProps) {
   const { photos, index, onChange, alt, sizes, className, onOpen } = props;
+  const { bodyType } = props;
+  // The ones that have come. A photo turned back to shows at once.
+  const [loadedIds, setLoadedIds] = useState<string[]>([]);
   const touchStart = useRef(0);
   const photo = photos[index];
+  const isLoaded = loadedIds.includes(photo.id);
+  const showPhoto = () => setLoadedIds((ids) => [...ids, photo.id]);
   const step = (by: number) =>
     onChange((index + by + photos.length) % photos.length);
 
@@ -56,8 +64,20 @@ export function PhotoStage(props: PhotoStageProps) {
           fill
           sizes={sizes}
           onClick={onOpen}
-          className={cn("object-contain", onOpen && "cursor-zoom-in")}
+          onLoad={showPhoto}
+          // Then its description shows in its place.
+          onError={showPhoto}
+          className={cn(
+            "object-contain transition-opacity duration-300 motion-reduce:transition-none",
+            !isLoaded && "opacity-0",
+            onOpen && "cursor-zoom-in",
+          )}
         />
+      )}
+      {bodyType !== undefined && !isLoaded && photo.mediaType !== "VIDEO" && (
+        <div className="pointer-events-none absolute inset-0 m-auto flex h-fit w-1/2 max-w-80 justify-center">
+          <CarSilhouette bodyType={bodyType} isDrawing />
+        </div>
       )}
 
       {photos.length > 1 && (
