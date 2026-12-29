@@ -19,11 +19,10 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { Select, toSelectOptions } from "../ui/Select";
 import { Input } from "../ui/Input";
 import { Textarea } from "../ui/Textarea";
-import { Checkbox } from "../ui/Checkbox";
 import { PlaceField } from "../place/PlaceField";
 import { InspectionFields } from "./inspection/InspectionFields";
 import {
-  INSPECTION_DEFAULTS,
+  hasAnswers,
   inspectionToSend,
 } from "./inspection/inspectionValues";
 import { CURRENCIES } from "@/types/listing.types";
@@ -63,8 +62,7 @@ export const EditListingPanel = ({
       ? {
           ...listing,
           place: listing.ownPlace ?? null,
-          withInspection: hadInspection,
-          inspection: savedInspection ?? INSPECTION_DEFAULTS,
+          inspection: savedInspection ?? {},
         }
       : {},
   });
@@ -79,7 +77,7 @@ export const EditListingPanel = ({
       const payload = {
         ...data,
         price: Number(data.price),
-        inspection: data.withInspection
+        inspection: hadInspection || hasAnswers(data.inspection)
           ? inspectionToSend(data.inspection)
           : undefined,
       };
@@ -228,13 +226,7 @@ export const EditListingPanel = ({
                       exit={{ opacity: 0, y: -8 }}
                       className="space-y-6"
                     >
-                      {!hadInspection && (
-                        <Checkbox
-                          label="ტექნიკური შემოწმების დამატება"
-                          {...register("withInspection")}
-                        />
-                      )}
-                      {watchedValues.withInspection && <InspectionFields />}
+                      <InspectionFields bodyType={listing.car?.bodyType} />
                     </motion.div>
                   )}
                 </AnimatePresence>

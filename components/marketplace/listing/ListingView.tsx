@@ -4,6 +4,7 @@ import { CarPhotos } from "@/components/cars/CarPhotos";
 import { CarRecordTabs } from "@/components/cars/records/CarRecordTabs";
 import { OpenCarSkeleton } from "@/components/loaders/CarSkeletons";
 import { EditListingPanel } from "@/components/marketplace/EditListingPanel";
+import { hasAnswers } from "@/components/marketplace/inspection/inspectionValues";
 import { InspectionReport } from "@/components/marketplace/inspection/InspectionReport";
 import { Button } from "@/components/ui/Button";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
@@ -84,7 +85,9 @@ export function ListingView(props: ListingViewProps) {
           />
         )}
       </div>
-      {inspection && <InspectionReport inspection={inspection} />}
+      {inspection && hasAnswers(inspection) && (
+        <InspectionReport inspection={inspection} />
+      )}
 
       <EditListingPanel
         listing={listing}

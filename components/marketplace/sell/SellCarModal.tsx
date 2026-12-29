@@ -1,19 +1,15 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { FormProvider, useWatch } from "react-hook-form";
+import { FormProvider } from "react-hook-form";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Checkbox } from "@/components/ui/Checkbox";
-import { Input } from "@/components/ui/Input";
-import { Select, toSelectOptions } from "@/components/ui/Select";
-import { Textarea } from "@/components/ui/Textarea";
 import { InspectionFields } from "@/components/marketplace/inspection/InspectionFields";
-import { PlaceField } from "@/components/place/PlaceField";
+import { cn } from "@/lib/utils";
 import { fade, fromMiddle } from "@/lib/windowMotion";
 import type { Car } from "@/types/car.types";
-import { CURRENCIES } from "@/types/listing.types";
+import { SaleFields } from "./SaleFields";
 import { carTitle, useSellCar } from "./useSellCar";
 
 interface SellCarModalProps {
@@ -23,13 +19,8 @@ interface SellCarModalProps {
 
 /** Puts a car from the garage up for sale. Rendered only after a click, so `document` exists. */
 export function SellCarModal({ car, onClose }: SellCarModalProps) {
-  const { form, publish, error } = useSellCar(car);
-  const {
-    register,
-    control,
-    formState: { errors, isSubmitting },
-  } = form;
-  const withInspection = useWatch({ control, name: "withInspection" });
+  const { form, error, step, goOn, goBack } = useSellCar(car);
+  const isLast = step === "inspection";
 
   return createPortal(
     <div className="fixed inset-0 z-[210] flex items-center justify-center p-4">
@@ -44,7 +35,7 @@ export function SellCarModal({ car, onClose }: SellCarModalProps) {
         aria-modal="true"
         aria-labelledby="sell-car-title"
         {...fromMiddle}
-        className="glass-card relative max-h-[90vh] w-full max-w-3xl overflow-y-auto p-6"
+        className="glass-card relative max-h-[90vh] w-full max-w-5xl overflow-y-auto p-6"
       >
         <button
           type="button"
@@ -59,52 +50,37 @@ export function SellCarModal({ car, onClose }: SellCarModalProps) {
           id="sell-car-title"
           className="mb-1 text-lg font-bold text-text-primary"
         >
-          მანქანის გაყიდვა
+          {isLast ? "ტექნიკური შემოწმება" : "მანქანის გაყიდვა"}
         </h2>
         <p className="mb-5 text-sm text-text-secondary">{carTitle(car)}</p>
 
         <FormProvider {...form}>
-          <form onSubmit={publish} className="space-y-4">
-            <div className="grid gap-x-6 gap-y-4 md:grid-cols-2">
-              <div className="space-y-4">
-                <div className="grid grid-cols-[2fr_1fr] gap-3">
-                  <Input
-                    label="ფასი"
-                    type="number"
-                    inputMode="decimal"
-                    min={1}
-                    step="any"
-                    error={errors.price?.message}
-                    {...register("price", {
-                      valueAsNumber: true,
-                      required: "ჩაწერე ფასი",
-                    })}
-                  />
-                  <Select
-                    label="ვალუტა"
-                    options={toSelectOptions(CURRENCIES)}
-                    {...register("currency")}
-                  />
-                </div>
-                <Textarea
-                  label="აღწერა"
-                  rows={7}
-                  {...register("description")}
-                />
-              </div>
-              <PlaceField />
+          <form onSubmit={goOn} className="space-y-4">
+            {/* Hidden, not removed, so that the map stays as it was. */}
+            <div className={cn(isLast && "hidden")}>
+              <SaleFields />
             </div>
-
-            <Checkbox
-              label="ტექნიკური შემოწმების დამატება"
-              {...register("withInspection")}
-            />
-            {withInspection && <InspectionFields />}
+            {isLast && (
+              <div className="drop-in">
+                <InspectionFields bodyType={car.bodyType} />
+              </div>
+            )}
 
             {error && <p className="text-sm text-error">{error}</p>}
-            <Button type="submit" isLoading={isSubmitting} className="w-full">
-              გამოქვეყნება
-            </Button>
+            <div className="flex gap-2">
+              {isLast && (
+                <Button variant="secondary" type="button" onClick={goBack}>
+                  უკან
+                </Button>
+              )}
+              <Button
+                type="submit"
+                isLoading={form.formState.isSubmitting}
+                className="flex-1"
+              >
+                {isLast ? "გამოქვეყნება" : "შემდეგი"}
+              </Button>
+            </div>
           </form>
         </FormProvider>
       </motion.div>

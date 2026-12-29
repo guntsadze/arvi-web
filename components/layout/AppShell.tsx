@@ -6,6 +6,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useAppSelector } from "@/store/hooks";
 import { selectIsAuthenticated } from "@/store/slices/userSlice";
+import { DriftTracks } from "./DriftTracks";
 import { isFocusedPage, isMarketPage } from "./isFocusedPage";
 import { MainNav } from "./MainNav";
 import { RightPanel } from "./RightPanel";
@@ -24,7 +25,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const hasRightColumn = useMediaQuery("(min-width: 80rem)") && hasInbox;
 
   return (
-    <div className="min-h-screen bg-background">
+    // No background here or on the pages: it would hide the tracks.
+    <div className="min-h-screen">
+      <DriftTracks />
       <TopBar
         columnTab={hasRightColumn ? columnTab : null}
         onColumnTabChange={setColumnTab}

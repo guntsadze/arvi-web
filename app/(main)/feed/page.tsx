@@ -35,7 +35,7 @@ export default function FeedPage() {
   }, [searchParams, router, pathname]);
 
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="relative min-h-screen">
       <div className="relative z-10 max-w-3xl mx-auto py-10 px-4 flex flex-col gap-2">
         <h1 className="sr-only">სიახლეები</h1>
 

@@ -11,7 +11,7 @@ export default function CarsPage() {
   const hasRoomForMap = useMediaQuery("(min-width: 64rem)");
 
   return (
-    <div className="bg-background p-4 text-text-primary">
+    <div className="p-4 text-text-primary">
       <h1 className="sr-only">ავტომობილები</h1>
       {/* Both read the address, which a prebuilt page doesn't have yet. */}
       <Suspense fallback={<CarsSkeleton />}>

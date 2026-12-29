@@ -5,11 +5,12 @@ interface CarSilhouetteProps {
   bodyType: string;
   /** Draws itself over and over, while the photo is on its way. */
   isDrawing?: boolean;
+  className?: string;
 }
 
 /** Stands in for the photo until there is one, in the shape of the chosen body. */
 export function CarSilhouette(props: CarSilhouetteProps) {
-  const { bodyType, isDrawing = false } = props;
+  const { bodyType, isDrawing = false, className } = props;
   const { body, wheels } = carShape(bodyType);
 
   return (
@@ -20,7 +21,7 @@ export function CarSilhouette(props: CarSilhouetteProps) {
       stroke="currentColor"
       strokeWidth={3}
       strokeLinejoin="round"
-      className="w-3/4 text-text-muted"
+      className={cn("w-3/4 text-text-muted", className)}
     >
       <path
         d={body}

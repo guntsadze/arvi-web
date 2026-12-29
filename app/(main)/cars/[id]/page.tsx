@@ -27,7 +27,7 @@ export default async function CarPage({
   }
 
   return (
-    <div className="min-h-screen bg-background text-text-primary py-8">
+    <div className="min-h-screen text-text-primary py-8">
       <div className="@container max-w-6xl mx-auto px-4">
         <Link
           href="/cars"

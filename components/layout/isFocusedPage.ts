@@ -7,3 +7,7 @@ export const isFocusedPage = (pathname: string) => FOCUSED_PAGES.test(pathname);
 
 /** The market: its filter is in the side menu, and it has no right column. */
 export const isMarketPage = (pathname: string) => pathname === "/marketplace";
+
+/** Pages with a garage. Its floor already answers the mouse. */
+export const hasTiledFloor = (pathname: string) =>
+  /^\/((garage|user)$|profile\/)/.test(pathname);

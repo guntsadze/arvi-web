@@ -28,7 +28,7 @@ export default function MarketplacePage() {
   useEffect(() => () => void dispatch(clearFilters()), [dispatch]);
 
   return (
-    <div className="bg-background px-4 py-10 text-text-primary lg:py-4">
+    <div className="px-4 py-10 text-text-primary lg:py-4">
       <h1 className="sr-only">მარკეტი</h1>
       <ListingFilterBar />
       {hasRoomForMap && (
