@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
+import { SideMenuSkeleton } from "@/components/loaders/SideMenuSkeleton";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import type { useNotifications } from "@/hooks/useNotifications";
 import { cn } from "@/lib/utils";
@@ -22,17 +23,22 @@ export function Sidebar({ hasColumn, notifications }: SidebarProps) {
   // Tailwind's `lg`. Only one of the two is made, or both would load the lists.
   const isLarge = useMediaQuery("(min-width: 64rem)");
 
-  if (!isLarge) return <Drawer notifications={notifications} />;
   return (
-    // Hidden, not removed: the lists stay as they were for the next page.
-    <aside
-      className={cn(
-        "sticky top-16 h-[calc(100dvh-4rem)] w-84 shrink-0 flex-col",
-        hasColumn ? "flex" : "hidden",
+    // Until the size is known both are here, and CSS shows the right one.
+    <>
+      {!isLarge && <Drawer notifications={notifications} />}
+      {isLarge !== false && (
+        // Hidden, not removed: the lists stay as they were for the next page.
+        <aside
+          className={cn(
+            "sticky top-16 hidden h-[calc(100dvh-4rem)] w-84 shrink-0 flex-col",
+            hasColumn && "lg:flex",
+          )}
+        >
+          {isLarge ? <SideMenu isMarket={isMarket} /> : <SideMenuSkeleton />}
+        </aside>
       )}
-    >
-      <SideMenu isMarket={isMarket} />
-    </aside>
+    </>
   );
 }
 
@@ -41,6 +47,8 @@ function Drawer({ notifications }: Pick<SidebarProps, "notifications">) {
   // Going to another page closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const isOpen = openOn === pathname;
+  // Its lists load when it is first opened, and stay for the next time.
+  const [wasOpened, setWasOpened] = useState(false);
   const close = () => setOpenOn(null);
 
   // A link may lead to an item on the same page.
@@ -51,7 +59,10 @@ function Drawer({ notifications }: Pick<SidebarProps, "notifications">) {
   return (
     <>
       <MobileHeader
-        onMenu={() => setOpenOn(pathname)}
+        onMenu={() => {
+          setOpenOn(pathname);
+          setWasOpened(true);
+        }}
         notifications={notifications}
       />
 
@@ -82,7 +93,7 @@ function Drawer({ notifications }: Pick<SidebarProps, "notifications">) {
             <X size={22} />
           </button>
         </div>
-        <SideMenu />
+        {wasOpened && <SideMenu />}
       </aside>
     </>
   );

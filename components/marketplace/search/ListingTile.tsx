@@ -1,5 +1,6 @@
 import type { MouseEvent } from "react";
-import Link from "next/link";
+import { formatNumber } from "@/lib/formatNumber";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { CarImage } from "@/components/cars/CarImage";
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { formatPrice } from "@/components/marketplace/listing/formatPrice";
@@ -27,7 +28,7 @@ export function ListingTile({ listing, isOpen, onToggle }: ListingTileProps) {
   const { car } = listing;
   const facts = [
     car?.year,
-    car?.mileage != null && `${car.mileage.toLocaleString()} კმ`,
+    car?.mileage != null && `${formatNumber(car.mileage)} კმ`,
   ];
 
   // Still a link: it can be copied or opened in a new tab.
@@ -38,7 +39,7 @@ export function ListingTile({ listing, isOpen, onToggle }: ListingTileProps) {
   };
 
   return (
-    <Link
+    <HoverLink
       href={`/listings/${listing.id}`}
       onClick={handleClick}
       aria-expanded={isOpen}
@@ -72,7 +73,7 @@ export function ListingTile({ listing, isOpen, onToggle }: ListingTileProps) {
           {listing.location}
         </p>
       </div>
-    </Link>
+    </HoverLink>
   );
 }
 

@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from "react";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import type { LucideIcon } from "lucide-react";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,9 @@ export function SideList<T extends { id: string }>(props: SideListProps<T>) {
   const { icon: Icon, title, href, emptyText, fetchPage, renderItem } = props;
   const { isHidden, isAboveFilter } = props;
   const box = useRef<HTMLDivElement>(null);
-  const { data, loading, error } = useInfiniteScroll<T>(fetchPage, [], box);
+  const { data, loading, error } = useInfiniteScroll<T>(fetchPage, [], {
+    containerRef: box,
+  });
   const isEmpty = !loading && !error && data.length === 0;
 
   return (
@@ -44,7 +46,7 @@ export function SideList<T extends { id: string }>(props: SideListProps<T>) {
       )}
     >
       <h2 className="text-base font-semibold text-text-primary">
-        <Link
+        <HoverLink
           href={href}
           className="group flex items-center gap-2 px-3 pt-1 pb-2"
         >
@@ -53,7 +55,7 @@ export function SideList<T extends { id: string }>(props: SideListProps<T>) {
           <span className="ml-auto">
             <BoxedArrow />
           </span>
-        </Link>
+        </HoverLink>
       </h2>
       <div
         ref={box}

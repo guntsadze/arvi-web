@@ -1,3 +1,5 @@
+import { formatNumber } from "@/lib/formatNumber";
+
 /** What a map shows about one thing. Each map makes these from its own data. */
 export interface MapItem {
   id: string;
@@ -28,4 +30,4 @@ export const joinFacts = (facts: (string | number | null | undefined)[]) =>
   facts.filter((fact) => fact != null && fact !== "").join(" · ");
 
 export const kilometres = (mileage?: number | null) =>
-  mileage == null ? null : `${mileage.toLocaleString()} კმ`;
+  mileage == null ? null : `${formatNumber(mileage)} კმ`;

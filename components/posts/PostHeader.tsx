@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from "date-fns";
 import { ka } from "date-fns/locale";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { fullNameOf } from "@/lib/personName";
 import { PostMenu } from "./PostMenu";
 import { UserAvatarItem } from "../ui/UserAvatarItem";
@@ -24,7 +24,7 @@ export function PostHeader({
 }: PostHeaderProps) {
   return (
     <div className="flex items-center justify-between p-4 border-b border-border">
-      <Link
+      <HoverLink
         href={`/profile/${user?.username}`}
         className="flex items-center gap-3 group/user"
       >
@@ -51,7 +51,7 @@ export function PostHeader({
             })}
           </p>
         </div>
-      </Link>
+      </HoverLink>
       <PostMenu onEdit={onEdit} onDelete={onDelete} isOwner={isOwner} />
     </div>
   );

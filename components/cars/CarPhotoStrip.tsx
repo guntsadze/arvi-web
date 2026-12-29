@@ -29,8 +29,14 @@ const LAYOUTS = [
   "grid-cols-4 *:aspect-[4/3]",
 ];
 
+interface CarPhotoStripProps {
+  car: FeedCar;
+  /** In sight as soon as the page opens: these come before other photos. */
+  isInSight?: boolean;
+}
+
 /** Up to four photos in a row, the cover first; the last one counts the rest. */
-export function CarPhotoStrip({ car }: { car: FeedCar }) {
+export function CarPhotoStrip({ car, isInSight }: CarPhotoStripProps) {
   const { coverPhoto, photos, _count } = car;
   const others = photos.filter(({ id }) => id !== coverPhoto?.id);
   const shown = (coverPhoto ? [coverPhoto, ...others] : others).slice(
@@ -41,6 +47,9 @@ export function CarPhotoStrip({ car }: { car: FeedCar }) {
   // The photo under the number counts too: it can hardly be seen.
   const hidden =
     _count.photos > shown.length ? _count.photos - shown.length + 1 : 0;
+
+  // The feed is 704px wide inside a card, or the whole width of a phone.
+  const sizes = `(max-width: 768px) ${Math.ceil(100 / shown.length)}vw, ${Math.ceil(704 / shown.length)}px`;
 
   return (
     // Lets clicks through to the card's link, which lies under the photos.
@@ -59,9 +68,8 @@ export function CarPhotoStrip({ car }: { car: FeedCar }) {
             src={url}
             alt=""
             fill
-            sizes={
-              shown.length === 1 ? "740px" : "(max-width: 768px) 50vw, 370px"
-            }
+            sizes={sizes}
+            priority={isInSight}
             className="object-cover"
           />
           {hidden > 0 && index === shown.length - 1 && (

@@ -5,6 +5,7 @@ import {
   labelOf,
   TRANSMISSION_TYPES,
 } from "@/constants/carOptions";
+import { formatNumber } from "@/lib/formatNumber";
 import type { MapCar } from "@/types/carMap.types";
 
 interface NumberAxis {
@@ -74,6 +75,6 @@ export const isKnown = (car: MapCar, key: AxisKey) => {
 /** Years go without a comma, everything else with one. */
 export const formatOn = (key: AxisKey, value: number) => {
   const axis = axisOf(key);
-  const number = key === "year" ? String(value) : value.toLocaleString();
+  const number = key === "year" ? String(value) : formatNumber(value);
   return "unit" in axis && axis.unit ? `${number} ${axis.unit}` : number;
 };

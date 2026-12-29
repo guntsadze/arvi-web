@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { formatNumber } from "@/lib/formatNumber";
 import Link from "next/link";
 import {
   Search,
@@ -324,7 +325,7 @@ export function GlobalSearchBar({ onLeave }: GlobalSearchBarProps) {
                         </div>
                         {listing.price && (
                           <div className="text-accent text-sm font-bold">
-                            ${listing.price.toLocaleString()}
+                            ${formatNumber(listing.price)}
                           </div>
                         )}
                       </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -22,12 +22,12 @@ export function GroupCard({ group }: { group: ListedGroup }) {
       />
 
       <div className="flex flex-1 flex-col p-4">
-        <Link
+        <HoverLink
           href={`/groups/${group.slug}`}
           className="truncate text-lg font-semibold text-text-primary after:absolute after:inset-0 group-hover:underline"
         >
           {group.name}
-        </Link>
+        </HoverLink>
         <p className="mb-4 line-clamp-2 text-sm text-text-secondary">
           {group.description}
         </p>

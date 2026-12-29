@@ -1,4 +1,5 @@
 import { Fuel, Gauge, Settings } from "lucide-react";
+import { formatNumber } from "@/lib/formatNumber";
 import {
   DRIVE_TYPES,
   FUEL_TYPES,
@@ -29,7 +30,7 @@ export function CarSpecs({ car }: { car: Car }) {
     { label: "წამყვანი", value: labelOf(DRIVE_TYPES, car.driveType) },
     {
       label: "გარბენი",
-      value: car.mileage != null && `${car.mileage.toLocaleString()} კმ`,
+      value: car.mileage != null && `${formatNumber(car.mileage)} კმ`,
     },
   ];
 

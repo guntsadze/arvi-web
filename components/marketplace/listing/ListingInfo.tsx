@@ -1,7 +1,6 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { cn } from "@/lib/utils";
 import type { ListingDetails } from "@/types/listing.types";
 import { carFacts } from "./carFacts";
 import { ContactSellerButton } from "./ContactSellerButton";
@@ -30,24 +29,13 @@ export function ListingInfo(props: ListingInfoProps) {
 
   return (
     <div
-      className={cn(
-        "flex min-w-0 flex-col gap-5 rounded-md bg-surface-2/60 p-4 @xl:row-span-2",
-        // Only the map can fill the height of the other column.
-        !place && "@xl:self-start",
-      )}
+      // Beside everything in the other column, however much there is.
+      className="flex min-w-0 flex-col gap-5 rounded-md bg-surface-2/60 p-4 @xl:col-start-2 @xl:row-span-3 @xl:row-start-1 @xl:self-start"
     >
       <div>
         {/* Leaves room for the button that closes the listing. */}
         <h2 className="text-lg font-bold break-words @xl:pr-8">{title}</h2>
-        <div className="flex min-h-9 items-center gap-2">
-          <p className="mr-auto text-2xl font-bold">{formatPrice(listing)}</p>
-          {isOwner && (
-            <>
-              <IconButton icon={Pencil} label="შეცვლა" onClick={onEdit} />
-              <IconButton icon={Trash2} label="წაშლა" onClick={onDelete} />
-            </>
-          )}
-        </div>
+        <p className="text-2xl font-bold">{formatPrice(listing)}</p>
         {isSold && <SoldBadge />}
       </div>
 
@@ -68,15 +56,19 @@ export function ListingInfo(props: ListingInfoProps) {
 
       <ListingPlace city={location} place={place} />
 
-      <div className="mt-auto space-y-3">
-        <ListingSeller user={user} />
-        {!isSold && !isOwner && <ContactSellerButton sellerId={user.id} />}
-        {!isSold && isOwner && (
-          <Button size="lg" className="w-full" onClick={onSold}>
-            გაყიდულია
-          </Button>
-        )}
-      </div>
+      <ListingSeller user={user} />
+      {!isSold && !isOwner && <ContactSellerButton sellerId={user.id} />}
+      {isOwner && (
+        <div className="flex items-center gap-2">
+          <IconButton icon={Pencil} label="შეცვლა" onClick={onEdit} />
+          <IconButton icon={Trash2} label="წაშლა" onClick={onDelete} />
+          {!isSold && (
+            <Button className="ml-auto" onClick={onSold}>
+              გაყიდულია
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

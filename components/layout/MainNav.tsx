@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { usePathname } from "next/navigation";
 import { Calendar, ShoppingBag, Users, Warehouse } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ export function MainNav() {
       {LINKS.map(({ href, icon: Icon, label }) => {
         const isActive = pathname.startsWith(href);
         return (
-          <Link
+          <HoverLink
             key={href}
             href={href}
             title={label}
@@ -36,7 +36,7 @@ export function MainNav() {
             )}
           >
             <Icon size={20} />
-          </Link>
+          </HoverLink>
         );
       })}
     </nav>

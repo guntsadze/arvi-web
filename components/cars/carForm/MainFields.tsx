@@ -19,7 +19,10 @@ export function MainFields({ control, setValue }: MainFieldsProps) {
   const models = useCarModels(make);
 
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid gap-3.5 @md:grid-cols-2 @3xl:grid-cols-1">
+      <h3 className="font-semibold text-text-primary @md:col-span-full">
+        მთავარი
+      </h3>
       <SelectField
         control={control}
         name="make"

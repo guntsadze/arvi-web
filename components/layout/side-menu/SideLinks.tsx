@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { Users } from "lucide-react";
 import { dayOf, monthOf, timeOf } from "@/components/events/eventText";
 import type { CarEvent } from "@/types/event.types";
@@ -39,7 +39,7 @@ interface SideLinkProps extends ComponentProps<typeof SideRow> {
 }
 
 const SideLink = ({ href, ...row }: SideLinkProps) => (
-  <Link href={href} className="group block">
+  <HoverLink href={href} className="group block">
     <SideRow {...row} />
-  </Link>
+  </HoverLink>
 );

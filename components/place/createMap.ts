@@ -43,10 +43,9 @@ export async function createMap(container: HTMLElement, options: MapOptions) {
     pitchWithRotate: false,
   });
   map.touchZoomRotate.disableRotation();
-  // A form may keep its buttons on the top right corner of the map.
   map.addControl(
     new library.NavigationControl({ showCompass: false }),
-    options.isInPage ? "top-right" : "bottom-left",
+    "top-right",
   );
   await map.once("style.load");
   return { map, Marker: library.Marker };

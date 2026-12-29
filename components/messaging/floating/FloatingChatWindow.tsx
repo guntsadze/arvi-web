@@ -32,7 +32,7 @@ export const FloatingChatWindow = ({ chat, index }: FloatingChatProps) => {
     <motion.div
       {...fromBottom}
       // A phone has room for one, so there the last one covers the others.
-      className="fixed bottom-0 right-0 z-50 w-full h-[450px] max-h-dvh sm:right-(--right) sm:w-[320px] bg-background flex flex-col transition-[right] duration-300 border-x border-t border-border shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+      className="fixed bottom-0 right-0 z-[56] w-full h-[450px] max-h-dvh sm:right-(--right) sm:w-[320px] bg-background flex flex-col transition-[right] duration-300 border-x border-t border-border shadow-[0_0_50px_rgba(0,0,0,0.8)]"
       style={{ "--right": `${24 + index * 340}px` } as CSSProperties}
     >
       <div className="h-1 w-full bg-highlight shadow-[0_0_10px_rgba(217,119,6,0.5)]" />

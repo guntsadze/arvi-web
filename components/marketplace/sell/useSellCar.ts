@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { getErrorMessage } from "@/lib/error-handler";
 import { marketplaceService } from "@/services/marketplace.service";
@@ -14,14 +13,9 @@ export type SellCarForm = Pick<
 
 export const carTitle = (car: Car) => `${car.year} ${car.make} ${car.model}`;
 
-/**
- * The sale form's state. The car's condition opens over the listing at any
- * time and may stay empty. A published listing opens straight away.
- */
-export function useSellCar(car: Car) {
-  const router = useRouter();
+/** The sale form's state. */
+export function useSellCar(car: Car, onPublished: () => Promise<void>) {
   const [error, setError] = useState<string | null>(null);
-  const [isInspecting, setIsInspecting] = useState(false);
   const form = useForm<SellCarForm>({
     defaultValues: {
       currency: "GEL",
@@ -31,33 +25,23 @@ export function useSellCar(car: Car) {
     },
   });
 
-  const publish = form.handleSubmit(
-    async ({ inspection, ...sale }) => {
-      setError(null);
-      try {
-        const listing = await marketplaceService.createListing({
-          ...sale,
-          type: "CAR",
-          carId: car.id,
-          title: carTitle(car),
-          inspection: hasAnswers(inspection)
-            ? inspectionToSend(inspection)
-            : undefined,
-        });
-        router.push(`/listings/${listing.id}`);
-      } catch (err) {
-        setError(getErrorMessage(err));
-      }
-      // What is missing is there.
-    },
-    () => setIsInspecting(false),
-  );
+  const publish = form.handleSubmit(async ({ inspection, ...sale }) => {
+    setError(null);
+    try {
+      await marketplaceService.createListing({
+        ...sale,
+        type: "CAR",
+        carId: car.id,
+        title: carTitle(car),
+        inspection: hasAnswers(inspection)
+          ? inspectionToSend(inspection)
+          : undefined,
+      });
+      await onPublished();
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  });
 
-  return {
-    form,
-    error,
-    publish,
-    isInspecting,
-    toggleInspection: () => setIsInspecting(!isInspecting),
-  };
+  return { form, error, publish };
 }

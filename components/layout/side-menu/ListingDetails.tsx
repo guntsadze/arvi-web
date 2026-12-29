@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatNumber } from "@/lib/formatNumber";
 import { CarImage } from "@/components/cars/CarImage";
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { DetailItem } from "@/components/marketplace/listing/DetailItem";
@@ -35,7 +36,7 @@ export function ListingDetails({ listing }: { listing: ListingSummary }) {
       <dl className="flex flex-wrap gap-x-4 gap-y-1">
         <DetailItem
           label="გარბენი"
-          value={car?.mileage && `${car.mileage.toLocaleString()} კმ`}
+          value={car?.mileage && `${formatNumber(car.mileage)} კმ`}
         />
         <DetailItem
           label="საწვავი"

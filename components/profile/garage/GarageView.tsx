@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { ListingWindow } from "@/components/marketplace/listing/ListingWindow";
 import type { Car } from "@/types/car.types";
 import { CarActions, type CarOwnerActions } from "./CarActions";
 import { coverOf } from "./CarPhoto";
@@ -19,15 +21,18 @@ interface OwnerActions extends CarOwnerActions {
 
 interface GarageViewProps {
   cars: Car[];
+  /** A listing of one of the cars was edited, sold or deleted. */
+  onChanged: () => void;
   /** Left out for a visitor. */
   owner?: OwnerActions;
 }
 
 /** One garage: its cars in a carousel and the middle one's details under it. */
-export function GarageView({ cars, owner }: GarageViewProps) {
+export function GarageView({ cars, onChanged, owner }: GarageViewProps) {
   const [chosenId, setChosenId] = useState<string | null>(null);
   // It stays open from one car to the next.
   const [isOpen, setIsOpen] = useState(false);
+  const [listingId, setListingId] = useState<string | null>(null);
 
   // Until someone chooses, or once the chosen car has left this garage, open
   // on a car that has a photo.
@@ -47,6 +52,7 @@ export function GarageView({ cars, owner }: GarageViewProps) {
         isOpen={isOpen && car.id === middleId}
         onOpen={() => setIsOpen(true)}
         onClose={() => setIsOpen(false)}
+        onOpenListing={setListingId}
       />
     ),
   }));
@@ -82,7 +88,15 @@ export function GarageView({ cars, owner }: GarageViewProps) {
           onMove={moveTo}
           isRoomy={isOpen && !!car}
         />
-        {car && !isOpen && <CarActions car={car} owner={owner} />}
+        {car && owner && !isOpen && (
+          <CarActions
+            key={car.id}
+            car={car}
+            owner={owner}
+            onOpenListing={setListingId}
+            onChanged={onChanged}
+          />
+        )}
       </div>
       {/* One height for a car and the free place, so nothing below jumps. */}
       <div className="mt-3 flex h-14 flex-col justify-center text-center">
@@ -92,6 +106,16 @@ export function GarageView({ cars, owner }: GarageViewProps) {
           <p className="text-lg text-text-secondary">თავისუფალი ადგილი</p>
         )}
       </div>
+      <AnimatePresence>
+        {listingId && (
+          <ListingWindow
+            key={listingId}
+            id={listingId}
+            onClose={() => setListingId(null)}
+            onChanged={onChanged}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

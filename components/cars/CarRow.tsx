@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
+import { formatNumber } from "@/lib/formatNumber";
 import { CarPhoto } from "@/components/profile/garage/CarPhoto";
 import { UserPhoto } from "@/components/user/UserPhoto";
 import {
@@ -31,31 +32,31 @@ export function CarRow({ car, onOpen }: CarRowProps) {
         <div className="min-w-0 sm:flex-1">
           <h2 className="flex text-base font-semibold text-text-primary">
             {/* The link's ::after covers the row, so a click anywhere opens it. */}
-            <Link
+            <HoverLink
               href={`/cars/${car.id}`}
               onClick={(event) => openHere(event, onOpen)}
               className="truncate after:absolute after:inset-0"
             >
               {car.make} {car.model}
-            </Link>
+            </HoverLink>
           </h2>
           <p className="text-sm text-text-secondary">{car.year}</p>
         </div>
 
         <div className="min-w-0 text-sm text-text-secondary sm:flex-1">
           {car.mileage != null && (
-            <p className="truncate">{car.mileage.toLocaleString()} კმ</p>
+            <p className="truncate">{formatNumber(car.mileage)} კმ</p>
           )}
           <p className="truncate">{engine.filter(Boolean).join(" · ")}</p>
         </div>
 
-        <Link
+        <HoverLink
           href={`/profile/${car.user.username || car.user.id}`}
           className="relative z-10 flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-text-secondary hover:text-text-primary sm:w-40"
         >
           <UserPhoto avatar={car.user.avatar} size="sm" />
           <span className="truncate">@{car.user.username || car.user.id}</span>
-        </Link>
+        </HoverLink>
       </div>
     </li>
   );

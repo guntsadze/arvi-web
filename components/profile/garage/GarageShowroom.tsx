@@ -15,7 +15,7 @@ interface GarageShowroomProps {
   /** Null until the cars have loaded. */
   carsByGarage: Record<string, Car[]> | null;
   loadFailed: boolean;
-  onRetry: () => void;
+  onReload: () => void;
   isOwner: boolean;
   onAddCar: (garageId: string) => void;
   onParkVehicle: (garageId: string) => void;
@@ -30,7 +30,7 @@ export function GarageShowroom({
   garages,
   carsByGarage,
   loadFailed,
-  onRetry,
+  onReload,
   isOwner,
   onAddCar,
   onParkVehicle,
@@ -70,6 +70,7 @@ export function GarageShowroom({
           <GarageView
             key={garage.id}
             cars={carsByGarage[garage.id] ?? []}
+            onChanged={onReload}
             owner={
               isOwner
                 ? {
@@ -83,7 +84,7 @@ export function GarageShowroom({
             }
           />
         ) : loadFailed ? (
-          <CarsFailed onRetry={onRetry} />
+          <CarsFailed onRetry={onReload} />
         ) : (
           <GarageSkeleton />
         ))}

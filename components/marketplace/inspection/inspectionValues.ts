@@ -2,6 +2,7 @@ import type { Inspection } from "@/types/inspection.types";
 import {
   INSPECTION_NOTES,
   INSPECTION_SECTIONS,
+  type InspectionField,
   type InspectionSection,
 } from "./inspectionSections";
 
@@ -40,4 +41,35 @@ export function inspectionToSend(inspection: Inspection) {
       isAnswered(value) ? value : null,
     ]),
   );
+}
+
+/** The part's mark out of ten, if the seller gave one. */
+export function ratingOf(
+  { fields }: InspectionSection,
+  inspection: Inspection,
+) {
+  const rating = fields.find(({ kind }) => kind === "rating");
+  return (rating && Number(inspection[rating.name])) || null;
+}
+
+/** Everything else the seller said about the part, in words. */
+export const answersOf = (
+  { fields }: InspectionSection,
+  inspection: Inspection,
+) =>
+  fields
+    .filter(
+      ({ kind, name }) => kind !== "rating" && isAnswered(inspection[name]),
+    )
+    .map((field) => ({
+      label: field.label,
+      value: inWords(field, inspection[field.name]),
+    }));
+
+function inWords(field: InspectionField, value: Inspection[keyof Inspection]) {
+  if (typeof value === "boolean") return value ? "კი" : "არა";
+  const option =
+    field.kind === "select" &&
+    field.options.find((option) => option.value === value);
+  return option ? option.label : String(value);
 }

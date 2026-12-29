@@ -1,57 +1,96 @@
-import { DetailItem } from "@/components/marketplace/listing/DetailItem";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 import type { Inspection } from "@/types/inspection.types";
+import { InspectionCar } from "./InspectionCar";
 import {
   INSPECTION_NOTES,
   INSPECTION_SECTIONS,
-  type InspectionField,
+  type InspectionSection,
 } from "./inspectionSections";
-import { isAnswered } from "./inspectionValues";
+import { answersOf, ratingOf } from "./inspectionValues";
 
-const FIELDS = [
-  ...INSPECTION_SECTIONS.flatMap((section) => section.fields),
-  INSPECTION_NOTES,
-];
-const RATINGS = FIELDS.filter((field) => field.kind === "rating");
-const DETAILS = FIELDS.filter((field) => field.kind !== "rating");
+interface InspectionReportProps {
+  inspection: Inspection;
+  bodyType?: string | null;
+}
 
-/** What the seller reported about the car's condition, as a buyer sees it. */
-export function InspectionReport({ inspection }: { inspection: Inspection }) {
+/** What the seller reported about the car's condition, part by part. */
+export function InspectionReport(props: InspectionReportProps) {
+  const { inspection, bodyType } = props;
+  const isKnown = (section: InspectionSection) =>
+    !!ratingOf(section, inspection) || !!answersOf(section, inspection).length;
+  const [open, setOpen] = useState(
+    INSPECTION_SECTIONS.find(isKnown) ?? INSPECTION_SECTIONS[0],
+  );
+  const notes = inspection[INSPECTION_NOTES.name];
+
   return (
-    <section className="space-y-3">
-      <h2 className="text-lg font-bold">ტექნიკური შემოწმება</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        {RATINGS.filter(({ name }) => isAnswered(inspection[name])).map(
-          ({ name, label }) => (
-            <div
-              key={name}
-              className="p-4 rounded-md bg-surface-2/60 flex flex-col items-center text-center"
-            >
-              <span className="text-accent text-2xl font-bold">
-                {inspection[name]}/10
-              </span>
-              <span className="text-xs text-text-secondary mt-1">{label}</span>
-            </div>
-          ),
-        )}
+    <section
+      aria-label="ტექნიკური შემოწმება"
+      className="@container min-w-0 rounded-md bg-surface-2/60 p-4 text-sm"
+    >
+      <div className="grid gap-x-6 gap-y-4 @xl:grid-cols-[3fr_2fr]">
+        <InspectionCar
+          bodyType={bodyType ?? ""}
+          open={open}
+          onOpen={setOpen}
+          mark={(section) => <Rating value={ratingOf(section, inspection)} />}
+        />
+        {/* All in one place, so that nothing moves when another is opened. */}
+        <div className="grid items-center">
+          {INSPECTION_SECTIONS.map((section) => (
+            <PartAnswers
+              key={section.part}
+              section={section}
+              inspection={inspection}
+              isOpen={section === open}
+            />
+          ))}
+        </div>
       </div>
-
-      <dl className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-8">
-        {DETAILS.map((field) => (
-          <DetailItem
-            key={field.name}
-            label={field.label}
-            value={displayValue(field, inspection[field.name])}
-          />
-        ))}
-      </dl>
+      {notes && (
+        <p className="mt-4 break-words whitespace-pre-line text-text-secondary">
+          {String(notes)}
+        </p>
+      )}
     </section>
   );
 }
 
-function displayValue(
-  field: InspectionField,
-  value: Inspection[keyof Inspection],
-) {
-  if (field.kind !== "select") return value;
-  return field.options.find((option) => option.value === value)?.label ?? value;
+const Rating = ({ value }: { value: number | null }) =>
+  value ? <span className="font-bold tabular-nums">{value}/10</span> : null;
+
+interface PartAnswersProps {
+  section: InspectionSection;
+  inspection: Inspection;
+  isOpen: boolean;
+}
+
+function PartAnswers({ section, inspection, isOpen }: PartAnswersProps) {
+  const answers = answersOf(section, inspection);
+
+  return (
+    <div
+      className={cn(
+        "col-start-1 row-start-1",
+        isOpen ? "drop-in" : "invisible",
+      )}
+    >
+      <h3 className="mb-3 flex justify-between gap-4 text-base font-bold">
+        {section.title}
+        <Rating value={ratingOf(section, inspection)} />
+      </h3>
+      <dl className="space-y-1.5">
+        {answers.map(({ label, value }) => (
+          <div key={label} className="flex justify-between gap-4">
+            <dt className="text-text-secondary">{label}</dt>
+            <dd className="min-w-0 text-right font-medium break-words">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {!answers.length && <p className="text-text-secondary">უცნობია</p>}
+    </div>
+  );
 }

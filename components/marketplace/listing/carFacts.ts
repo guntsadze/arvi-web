@@ -6,6 +6,7 @@ import {
   Tag,
   type LucideIcon,
 } from "lucide-react";
+import { formatNumber } from "@/lib/formatNumber";
 import {
   DRIVE_TYPES,
   FUEL_TYPES,
@@ -29,7 +30,7 @@ export function carFacts(car?: Car | null): CarFact[] {
     { label: "წელი", value: car.year, icon: Calendar },
     {
       label: "გარბენი",
-      value: car.mileage && `${car.mileage.toLocaleString()} კმ`,
+      value: car.mileage && `${formatNumber(car.mileage)} კმ`,
       icon: Gauge,
     },
     { label: "საწვავი", value: labelOf(FUEL_TYPES, car.fuelType), icon: Fuel },

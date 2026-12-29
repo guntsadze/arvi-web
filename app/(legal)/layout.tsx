@@ -20,6 +20,7 @@ export default function LegalLayout({
                 src="/logo.webp"
                 alt="Arvi logo"
                 fill
+                sizes="32px"
                 className="-rotate-12"
               />
             </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ka } from "date-fns/locale";
 import { UserPhoto } from "@/components/user/UserPhoto";
@@ -13,7 +13,7 @@ export function ListingCardHeader({ activity }: { activity: ListingActivity }) {
   const username = user.username || user.id;
 
   return (
-    <Link
+    <HoverLink
       href={`/profile/${username}`}
       className="group relative z-10 flex w-fit max-w-full items-center gap-3"
     >
@@ -27,11 +27,14 @@ export function ListingCardHeader({ activity }: { activity: ListingActivity }) {
         <span className="block truncate text-base font-semibold text-text-primary group-hover:underline">
           {fullNameOf({ ...user, username })}
         </span>
-        <span className="block text-xs text-text-secondary">
+        <span
+          className="block text-xs text-text-secondary"
+          suppressHydrationWarning
+        >
           {type === "LISTING_UPDATED" ? "განაახლა განცხადება" : "ყიდის"} ·{" "}
           {formatDistanceToNowStrict(new Date(createdAt), { locale: ka })}
         </span>
       </span>
-    </Link>
+    </HoverLink>
   );
 }

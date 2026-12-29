@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { Button } from "@/components/ui/Button";
 import { UserPhoto } from "@/components/user/UserPhoto";
 import { usePresence } from "@/context/PresenceContext";
@@ -17,7 +17,7 @@ export function PersonRow({ person }: { person: ListedPerson }) {
 
   return (
     <li className="rise-in flex items-center gap-3 py-1.5">
-      <Link
+      <HoverLink
         href={getProfileHref(person.username)}
         className="flex min-w-0 flex-1 items-center gap-3 font-medium text-text-primary hover:underline"
       >
@@ -27,7 +27,7 @@ export function PersonRow({ person }: { person: ListedPerson }) {
           isOnline={isUserOnline(person.id)}
         />
         <span className="truncate">{fullNameOf(person)}</span>
-      </Link>
+      </HoverLink>
       {viewer && viewer.id !== person.id && (
         <Button
           size="sm"

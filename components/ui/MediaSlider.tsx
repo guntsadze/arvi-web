@@ -15,11 +15,14 @@ interface MediaItem {
 interface MediaSliderProps {
   media: MediaItem[];
   aspectRatio?: string;
+  /** In sight as soon as the page opens: the first photo comes before others. */
+  isInSight?: boolean;
 }
 
 export function MediaSlider({
   media,
   aspectRatio = "aspect-[16/9]",
+  isInSight = false,
 }: MediaSliderProps) {
   const [current, setCurrent] = useState(0);
   const [isMaximized, setIsMaximized] = useState(false);
@@ -117,7 +120,7 @@ export function MediaSlider({
               fill
               sizes="(max-width: 1152px) 100vw, 1120px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
-              priority={index === 0}
+              priority={isInSight && index === 0}
             />
           )}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />

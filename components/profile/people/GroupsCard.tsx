@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { Card } from "@/components/ui/Card";
 import { CoverPhoto } from "@/components/ui/CoverPhoto";
 import { groupsService } from "@/services/groups.service";
@@ -21,7 +21,7 @@ export function GroupsCard({ userId }: { userId: string }) {
       <ul className="space-y-3">
         {groups.map(({ id, slug, name, membersCount, avatar, coverPhoto }) => (
           <li key={id}>
-            <Link
+            <HoverLink
               href={`/groups/${slug}`}
               className="group flex items-center gap-3"
             >
@@ -38,7 +38,7 @@ export function GroupsCard({ userId }: { userId: string }) {
                   {membersCount} წევრი
                 </span>
               </span>
-            </Link>
+            </HoverLink>
           </li>
         ))}
       </ul>

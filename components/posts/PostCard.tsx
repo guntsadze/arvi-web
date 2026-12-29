@@ -21,14 +21,19 @@ interface PostCardProps {
   activity?: any;
   post?: Post;
   refresh: () => void;
+  isInSight?: boolean;
 }
 
-export function PostCard({ activity, post, refresh }: PostCardProps) {
+export function PostCard({
+  activity,
+  post,
+  refresh,
+  isInSight,
+}: PostCardProps) {
   const currentUser = useAppSelector(selectCurrentUser);
   const { isUserOnline } = usePresence();
 
   const content = post || activity?.post;
-  console.log("🚀 ~ PostCard ~ content:", content);
   if (!content) return null;
 
   const online = isUserOnline(content.user.id);
@@ -84,7 +89,11 @@ export function PostCard({ activity, post, refresh }: PostCardProps) {
 
           {content.media?.length > 0 && (
             <div className="mt-2">
-              <MediaSlider media={content.media} aspectRatio="aspect-[16/9]" />
+              <MediaSlider
+                media={content.media}
+                aspectRatio="aspect-[16/9]"
+                isInSight={isInSight}
+              />
             </div>
           )}
 

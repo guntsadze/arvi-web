@@ -19,7 +19,7 @@ export function PersonGarage({ personId }: { personId: string }) {
   if (!cars) return <GarageSkeleton />;
   if (cars.length === 0) return <EmptyFloor>გარაჟი ცარიელია</EmptyFloor>;
 
-  return <GarageView key={personId} cars={cars} />;
+  return <GarageView key={personId} cars={cars} onChanged={reload} />;
 }
 
 /** As high as a garage with cars, so the people under it stay in place. */

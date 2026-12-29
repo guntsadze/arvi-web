@@ -2,6 +2,7 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useIsInBrowser } from "@/hooks/useIsInBrowser";
 import { cn } from "@/lib/utils";
 
 const THEMES = [
@@ -13,6 +14,7 @@ const THEMES = [
 /** Light, dark, or whatever the device uses. The choice is kept in the browser. */
 export function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
+  const chosen = useIsInBrowser() ? theme : undefined;
 
   return (
     <div role="group" aria-label="ფერები" className="flex shrink-0">
@@ -21,12 +23,12 @@ export function ThemeSwitch() {
           key={value}
           type="button"
           onClick={() => setTheme(value)}
-          aria-pressed={theme === value}
+          aria-pressed={chosen === value}
           aria-label={label}
           title={label}
           className={cn(
             "flex h-8 w-7 items-center justify-center rounded-md transition-colors",
-            theme === value
+            chosen === value
               ? "bg-surface-2 text-text-primary"
               : "text-text-secondary hover:text-text-primary",
           )}

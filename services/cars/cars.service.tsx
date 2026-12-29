@@ -49,11 +49,18 @@ export interface Car {
   isPublic?: boolean;
   garageId?: string | null;
   /** The open listing, if the car is for sale. Only the garage endpoint sends it. */
-  listings?: { id: string }[];
+  listings?: CarListing[];
   _count?: { modifications: number; maintenanceRecords: number };
 
   createdAt: string;
   updatedAt: string;
+}
+
+/** What the garage knows about a car's open listing. */
+export interface CarListing {
+  id: string;
+  price: number;
+  currency: string;
 }
 
 /** A car as the public pages get it, with its owner. */

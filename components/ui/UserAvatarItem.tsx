@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { Star, User as UserIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -98,7 +98,7 @@ export const UserAvatarItem = ({
   // ── CARD VARIANT ──────────────────────────────────────────────
   if (variant === "card") {
     return (
-      <Link
+      <HoverLink
         href={`/profile/${user.username || user.id}`}
         className={cn(
           "flex items-center gap-4 p-6 rounded-2xl bg-surface-1/50 border border-border/50 backdrop-blur-md group hover:border-accent/50 transition-all",
@@ -112,7 +112,9 @@ export const UserAvatarItem = ({
           {isOnline && <OnlineIndicator />}
         </div>
         <div>
-          {fullName && <h4 className="text-text-primary font-bold">{fullName}</h4>}
+          {fullName && (
+            <h4 className="text-text-primary font-bold">{fullName}</h4>
+          )}
           <p className="text-text-secondary text-xs">
             @{user.username || "anonymous"}
           </p>
@@ -124,7 +126,7 @@ export const UserAvatarItem = ({
             {user.headline}
           </p>
         )}
-      </Link>
+      </HoverLink>
     );
   }
 
@@ -150,9 +152,7 @@ export const UserAvatarItem = ({
           </p>
           {/* აქაც შეიძლება პატარა headline-ის ჩამატება თუ საჭიროა */}
           {user.headline && size === "lg" && (
-            <p className="text-xs text-text-muted truncate">
-              {user.headline}
-            </p>
+            <p className="text-xs text-text-muted truncate">{user.headline}</p>
           )}
         </div>
       )}
@@ -170,13 +170,13 @@ export const UserAvatarItem = ({
       {content}
     </div>
   ) : (
-    <Link
+    <HoverLink
       href={`/profile/${user.username || user.id}`}
       className={cn("flex flex-col items-center group shrink-0", className)}
       onClick={onClick}
     >
       {content}
-    </Link>
+    </HoverLink>
   );
 };
 

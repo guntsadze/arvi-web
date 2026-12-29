@@ -15,7 +15,13 @@ export default function CarsPage() {
       <h1 className="sr-only">ავტომობილები</h1>
       {/* Both read the address, which a prebuilt page doesn't have yet. */}
       <Suspense fallback={<CarsSkeleton />}>
-        {hasRoomForMap ? <CarsMap /> : <FoundCars />}
+        {hasRoomForMap === null ? (
+          <CarsSkeleton />
+        ) : hasRoomForMap ? (
+          <CarsMap />
+        ) : (
+          <FoundCars />
+        )}
       </Suspense>
     </div>
   );

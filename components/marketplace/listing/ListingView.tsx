@@ -12,22 +12,9 @@ import { marketplaceService } from "@/services/marketplace.service";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
 import type { ListingDetails } from "@/types/listing.types";
+import { CONFIRM_TEXTS } from "./confirmTexts";
 import { ListingInfo } from "./ListingInfo";
 import { useListing } from "./useListing";
-
-const CONFIRM_TEXT = {
-  sold: {
-    heading: "მანქანა გაიყიდა",
-    message: "განცხადება მარკეტიდან მოიხსნება.",
-    confirmLabel: "გაყიდულია",
-  },
-  delete: {
-    heading: "განცხადების წაშლა",
-    message: "განცხადება სამუდამოდ წაიშლება. მანქანა გარაჟში დარჩება.",
-    confirmLabel: "წაშლა",
-    danger: true,
-  },
-};
 
 interface ListingViewProps {
   id: string;
@@ -76,6 +63,9 @@ export function ListingView(props: ListingViewProps) {
           onSold={() => ask("sold")}
           onDelete={() => ask("delete")}
         />
+        {inspection && hasAnswers(inspection) && (
+          <InspectionReport inspection={inspection} bodyType={car?.bodyType} />
+        )}
         {/* A hidden car's history is closed to buyers, even while it is for sale. */}
         {car && (car.isPublic || isOwner) && (
           <CarRecordTabs
@@ -85,9 +75,6 @@ export function ListingView(props: ListingViewProps) {
           />
         )}
       </div>
-      {inspection && hasAnswers(inspection) && (
-        <InspectionReport inspection={inspection} />
-      )}
 
       <EditListingPanel
         listing={listing}
@@ -103,7 +90,7 @@ export function ListingView(props: ListingViewProps) {
       />
       <ConfirmModal
         isOpen={asking !== null}
-        {...CONFIRM_TEXT[asking ?? "sold"]}
+        {...CONFIRM_TEXTS[asking ?? "sold"]}
         subject={listing.title}
         error={error}
         loading={working}

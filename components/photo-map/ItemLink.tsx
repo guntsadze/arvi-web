@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { openHere } from "@/lib/openHere";
 import { joinFacts, type MapItem } from "./mapItem";
 import { PinPhoto } from "./PinPhoto";
@@ -10,7 +10,7 @@ interface ItemLinkProps {
 
 /** One car in a list: a small photo and two lines about it. */
 export const ItemLink = ({ item, onOpen }: ItemLinkProps) => (
-  <Link
+  <HoverLink
     href={item.href}
     onClick={(event) => openHere(event, () => onOpen(item.id))}
     className="group flex items-center gap-3 text-sm"
@@ -26,5 +26,5 @@ export const ItemLink = ({ item, onOpen }: ItemLinkProps) => (
         {joinFacts([item.facts, item.note])}
       </span>
     </span>
-  </Link>
+  </HoverLink>
 );

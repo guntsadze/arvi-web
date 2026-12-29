@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import { toast } from "sonner";

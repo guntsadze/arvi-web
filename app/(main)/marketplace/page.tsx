@@ -31,8 +31,8 @@ export default function MarketplacePage() {
     <div className="px-4 py-10 text-text-primary lg:py-4">
       <h1 className="sr-only">მარკეტი</h1>
       <ListingFilterBar />
-      {hasRoomForMap && (
-        <div className="mb-4 ml-auto w-44">
+      {hasRoomForMap !== false && (
+        <div className="mb-4 ml-auto w-44 max-lg:hidden">
           <SwitchRow
             label="ხედი"
             options={VIEWS}
@@ -44,7 +44,9 @@ export default function MarketplacePage() {
 
       {/* Both read the address, which a prebuilt page doesn't have yet. */}
       <Suspense fallback={<MarketSkeleton />}>
-        {hasRoomForMap && view === "map" ? (
+        {hasRoomForMap === null ? (
+          <MarketSkeleton />
+        ) : hasRoomForMap && view === "map" ? (
           <MarketMap filters={search} />
         ) : (
           <FoundListings filters={search} />

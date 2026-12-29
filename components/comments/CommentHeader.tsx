@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ka } from "date-fns/locale";
 import { fullNameOf } from "@/lib/personName";
@@ -20,12 +20,12 @@ export function CommentHeader(props: CommentHeaderProps) {
 
   return (
     <div className="flex min-h-7 items-center gap-2">
-      <Link
+      <HoverLink
         href={`/profile/${comment.user.username}`}
         className="truncate text-base font-semibold text-text-primary hover:underline"
       >
         {fullNameOf(comment.user)}
-      </Link>
+      </HoverLink>
       {isPostAuthor && (
         <span className="shrink-0 rounded border border-border px-1.5 text-xs text-text-primary">
           ავტორი

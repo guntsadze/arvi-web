@@ -3,6 +3,7 @@ import "./globals.css";
 import { Providers } from "@/providers";
 import { Toaster } from "@/components/ui/Toaster";
 import { ThemeProvider } from "next-themes";
+import { API_URL } from "@/lib/api-url";
 
 export const metadata: Metadata = {
   title: {
@@ -66,6 +67,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ka" suppressHydrationWarning>
+      <head>
+        {/* Every page asks the API first thing, with the session cookie. */}
+        <link rel="preconnect" href={API_URL} crossOrigin="use-credentials" />
+      </head>
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class">
           <Providers>{children}</Providers>

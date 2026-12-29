@@ -14,11 +14,9 @@ export function PeopleList({ load }: { load: LoadPeople }) {
     data: people,
     loading,
     error,
-  } = useInfiniteScroll<ListedPerson>(
-    (page) => load(page, PAGE_SIZE),
-    [],
-    list,
-  );
+  } = useInfiniteScroll<ListedPerson>((page) => load(page, PAGE_SIZE), [], {
+    containerRef: list,
+  });
 
   return (
     <ul ref={list} className="min-h-0 flex-1 space-y-1 overflow-y-auto">

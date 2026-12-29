@@ -4,6 +4,13 @@ import { getApiErrorMessage } from "@/lib/getApiErrorMessage";
 
 const SCROLL_CHECK_MS = 300;
 
+interface Options<T> {
+  /** What scrolls, when it is not the page. */
+  containerRef?: RefObject<HTMLElement | null>;
+  /** Page one, when the server has already sent it. */
+  firstItems?: T[];
+}
+
 /**
  * A list that loads its next page near the end of the scroll. When `deps`
  * change, it starts again from page one.
@@ -11,16 +18,21 @@ const SCROLL_CHECK_MS = 300;
 export function useInfiniteScroll<T extends { id: string }>(
   fetchPage: (page: number) => Promise<unknown>,
   deps: DependencyList = [],
-  containerRef?: RefObject<HTMLElement | null>,
+  { containerRef, firstItems = [] }: Options<T> = {},
 ) {
-  const [data, setData] = useState<T[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<T[]>(firstItems);
+  const [loading, setLoading] = useState(firstItems.length === 0);
   const [hasMore, setHasMore] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // A ref, because state is one render behind: a new search would still see
   // that the old one had reached its end. `run` tells their answers apart.
-  const progress = useRef({ run: 0, nextPage: 1, busy: false, ended: false });
+  const progress = useRef({
+    run: 0,
+    nextPage: 1,
+    busy: false,
+    ended: false,
+  });
 
   const loadNext = async () => {
     const { run, nextPage, busy, ended } = progress.current;
@@ -61,9 +73,13 @@ export function useInfiniteScroll<T extends { id: string }>(
     void loadNext();
   };
 
-  const restart = useEffectEvent(refresh);
+  const start = useEffectEvent(() => {
+    const isFirstRun = progress.current.run === 0;
+    if (!isFirstRun || firstItems.length === 0) return refresh();
+    progress.current = { ...progress.current, run: 1, nextPage: 2 };
+  });
   useEffect(() => {
-    restart();
+    start();
     // The caller lists what its request depends on.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);

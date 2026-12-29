@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { UserPhoto } from "@/components/user/UserPhoto";
 import { usePresence } from "@/context/PresenceContext";
 import { fullNameOf } from "@/lib/personName";
@@ -22,7 +22,7 @@ export function PeopleRow({ label, people, count }: PeopleRowProps) {
     <ul aria-label={label} className="flex h-10 items-center pl-1.5">
       {people.map((person) => (
         <li key={person.id} className="-ml-1.5">
-          <Link
+          <HoverLink
             href={getProfileHref(person.username)}
             title={fullNameOf(person)}
             aria-label={fullNameOf(person)}
@@ -33,7 +33,7 @@ export function PeopleRow({ label, people, count }: PeopleRowProps) {
               size="base"
               isOnline={isUserOnline(person.id)}
             />
-          </Link>
+          </HoverLink>
         </li>
       ))}
       {people.length > 0 && others > 0 && (

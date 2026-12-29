@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { Car as CarIcon, User as UserIcon } from "lucide-react";
 import { usePresence } from "@/context/PresenceContext";
 import { useCars } from "@/hooks/useCars";
@@ -49,7 +49,7 @@ export function PeopleAndCars() {
             </button>
           ))}
         </div>
-        <Link
+        <HoverLink
           href={tab.href}
           aria-label={tab.allText}
           title={tab.allText}
@@ -57,7 +57,7 @@ export function PeopleAndCars() {
           className="group -m-2.5 p-2.5"
         >
           <BoxedArrow />
-        </Link>
+        </HoverLink>
       </div>
     </section>
   );

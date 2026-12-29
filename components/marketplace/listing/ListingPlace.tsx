@@ -42,12 +42,7 @@ export function ListingPlace({ city, place }: ListingPlaceProps) {
         )}
       </div>
       {place && (
-        // Takes what is left beside a tall photo.
-        <PlaceMap
-          point={place}
-          isArea={!place.isExact}
-          className="max-h-96 min-h-48 flex-1"
-        />
+        <PlaceMap point={place} isArea={!place.isExact} className="h-56" />
       )}
     </>
   );

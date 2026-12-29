@@ -89,11 +89,15 @@ adds one without them is not finished.
   new ones there from `Loading` and `Skeleton` (`components/ui/Skeleton.tsx`).
 - **A new page** also gets its own `loading.tsx` with the same skeleton, and the
   same one as the `fallback` of its `<Suspense>`.
+- **The first screen is drawn on the server.** Never `ssr: false` around a page.
+  What only the browser knows (window size, theme) comes from `useMediaQuery`,
+  null at first, and `useIsInBrowser`; numbers go through `lib/formatNumber.ts`.
+- **Links in lists and menus:** `HoverLink` (`components/ui/HoverLink.tsx`).
 - **Car photos:** `CarImage`. The car's outline draws itself until the photo comes.
 - **Buttons that wait for the API:** `isLoading` of `ui/Button`.
 - **Cards that appear:** the class `rise-in`. **Menus:** `drop-in`. Both are in
   `app/motion.css`.
-- **Windows:** `SidePanel`, or a `motion` element with a movement from
+- **Windows:** `SidePanel`, `LargeWindow` for a big form, or a `motion` element with a movement from
   `lib/windowMotion.ts`. Render it inside `<AnimatePresence>`, or it vanishes
   instead of closing.
 - **What unfolds in place:** `Fold` (`components/ui/Fold.tsx`).

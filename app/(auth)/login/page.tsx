@@ -1,21 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { AuthCard } from "@/components/auth/AuthCard";
 
 export default function LoginPage() {
+  return (
+    // The address may carry an error, which a prebuilt page doesn't have yet.
+    <Suspense fallback={<AuthCard />}>
+      <LoginCard />
+    </Suspense>
+  );
+}
+
+function LoginCard() {
   const searchParams = useSearchParams();
-  const [initialError, setInitialError] = useState<string | undefined>();
+  // Kept, because the address is cleaned right after.
+  const [error] = useState(() => searchParams.get("error"));
 
   useEffect(() => {
-    const error = searchParams.get("error");
-    if (error === "OAUTH_FAILED") {
-      setInitialError("Google ავტორიზაცია ვერ მოხერხდა, სცადეთ ხელახლა");
-    }
-    if (error) window.history.replaceState({}, "", "/login");
-  }, [searchParams]);
+    if (error) window.history.replaceState(null, "", "/login");
+  }, [error]);
 
-  return <AuthCard initialError={initialError} />;
+  return (
+    <AuthCard
+      initialError={
+        error === "OAUTH_FAILED"
+          ? "Google ავტორიზაცია ვერ მოხერხდა, სცადეთ ხელახლა"
+          : undefined
+      }
+    />
+  );
 }

@@ -39,11 +39,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={!!error}
           // Never empty: `field.css` knows by it whether something is typed.
           placeholder=" "
-          className={cn(
-            "field-control placeholder:text-text-muted",
-            prefix && "pl-14",
-            className,
-          )}
+          className={cn("field-control", prefix && "pl-14", className)}
           {...props}
         />
       </FieldFrame>

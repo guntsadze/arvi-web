@@ -1,4 +1,5 @@
 import type { ListingSummary } from "@/types/listing.types";
+import { formatNumber } from "@/lib/formatNumber";
 
 export const CURRENCY_SIGNS: Record<string, string> = {
   GEL: "₾",
@@ -12,5 +13,5 @@ export const formatPrice = ({
   currency,
 }: Pick<ListingSummary, "price" | "currency">) =>
   price > 0
-    ? `${price.toLocaleString()} ${CURRENCY_SIGNS[currency] ?? currency}`
+    ? `${formatNumber(price)} ${CURRENCY_SIGNS[currency] ?? currency}`
     : "ფასი შეთანხმებით";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { openHere } from "@/lib/openHere";
 import { cn } from "@/lib/utils";
 import type { MapItem } from "./mapItem";
@@ -54,7 +54,7 @@ export function MapPin<T extends MapItem>(props: MapPinProps<T>) {
   }
 
   return (
-    <Link
+    <HoverLink
       href={item.href}
       aria-label={item.title}
       aria-current={isOpen || undefined}
@@ -62,6 +62,6 @@ export function MapPin<T extends MapItem>(props: MapPinProps<T>) {
       {...shared}
     >
       <PinPhoto item={item} />
-    </Link>
+    </HoverLink>
   );
 }

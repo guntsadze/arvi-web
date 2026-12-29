@@ -1,7 +1,8 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import Link from "next/link";
+import { formatNumber } from "@/lib/formatNumber";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ka } from "date-fns/locale";
 import { Card } from "@/components/ui/Card";
@@ -29,8 +30,13 @@ export interface CarActivity {
   car: FeedCar;
 }
 
+interface CarAddedCardProps {
+  activity: CarActivity;
+  isInSight?: boolean;
+}
+
 /** A new or changed car in the feed. The card opens it in the side panel. */
-export function CarAddedCard({ activity }: { activity: CarActivity }) {
+export function CarAddedCard({ activity, isInSight }: CarAddedCardProps) {
   const { car, user, type, createdAt } = activity;
   const viewer = useAppSelector(selectCurrentUser);
   const { isUserOnline } = usePresence();
@@ -43,7 +49,7 @@ export function CarAddedCard({ activity }: { activity: CarActivity }) {
   });
   const facts = [
     car.year,
-    car.mileage != null && `${car.mileage.toLocaleString()} კმ`,
+    car.mileage != null && `${formatNumber(car.mileage)} კმ`,
     labelOf(TRANSMISSION_TYPES, car.transmission),
     labelOf(FUEL_TYPES, car.fuelType),
     formatDistanceToNowStrict(new Date(createdAt), { locale: ka }),
@@ -67,23 +73,24 @@ export function CarAddedCard({ activity }: { activity: CarActivity }) {
         />
         <div className="min-w-0 flex-1">
           <p className="text-base break-words text-text-secondary">
-            <Link
+            <HoverLink
               href={`/profile/${user.username}`}
               className="relative z-10 font-semibold text-text-primary hover:underline"
             >
               {fullNameOf(user)}
-            </Link>{" "}
+            </HoverLink>{" "}
             {type === "CAR_UPDATED" ? "განაახლა" : "დაამატა"}{" "}
             {/* The link's ::after covers the card, so a click anywhere opens it. */}
-            <Link
+            <HoverLink
               href={`/cars/${car.id}`}
               onClick={handleOpen}
               className="font-semibold text-text-primary after:absolute after:inset-0"
             >
               {car.make} {car.model}
-            </Link>
+            </HoverLink>
           </p>
-          <p className="text-sm text-text-secondary">
+          {/* The time may differ by a minute from what the server wrote. */}
+          <p className="text-sm text-text-secondary" suppressHydrationWarning>
             {facts.filter(Boolean).join(" · ")}
           </p>
         </div>
@@ -98,7 +105,7 @@ export function CarAddedCard({ activity }: { activity: CarActivity }) {
           {likesCount > 0 && likesCount}
         </button>
       </div>
-      <CarPhotoStrip car={car} />
+      <CarPhotoStrip car={car} isInSight={isInSight} />
     </Card>
   );
 }

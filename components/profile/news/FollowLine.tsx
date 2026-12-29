@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ka } from "date-fns/locale";
 import { fullNameOf } from "@/lib/personName";
@@ -23,12 +23,12 @@ export function FollowLine({ people, createdAt }: FollowLineProps) {
       {people.slice(0, MOST_NAMES).map((person, index) => (
         <Fragment key={person.id}>
           {index > 0 && ", "}
-          <Link
+          <HoverLink
             href={getProfileHref(person.username)}
             className="font-medium text-text-primary hover:underline"
           >
             {fullNameOf(person)}
-          </Link>
+          </HoverLink>
         </Fragment>
       ))}
       {others > 0 && ` და კიდევ ${others}`}

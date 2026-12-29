@@ -26,10 +26,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={!!error}
           // Never empty: `field.css` knows by it whether something is typed.
           placeholder=" "
-          className={cn(
-            "field-control resize-y py-2.5 placeholder:text-text-muted",
-            className,
-          )}
+          className={cn("field-control resize-y py-2.5", className)}
           {...props}
         />
       </FieldFrame>

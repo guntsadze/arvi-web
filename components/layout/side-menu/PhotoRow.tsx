@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import type { LucideIcon } from "lucide-react";
 import { useDragScroll } from "@/hooks/useDragScroll";
 import { SidePhoto } from "./SidePhoto";
@@ -39,7 +39,12 @@ export function PhotoRow({ items, loading }: PhotoRowProps) {
         <p className="self-center text-sm text-text-secondary">სია ცარიელია</p>
       )}
       {items.map(({ id, href, name, photo, icon, isOnline }) => (
-        <Link key={id} href={href} title={name} className="group w-16 shrink-0">
+        <HoverLink
+          key={id}
+          href={href}
+          title={name}
+          className="group w-16 shrink-0"
+        >
           <span className="relative block">
             <SidePhoto url={photo} icon={icon} isLarge />
             {isOnline && (
@@ -49,7 +54,7 @@ export function PhotoRow({ items, loading }: PhotoRowProps) {
           <span className="mt-1 block truncate text-center text-2xs text-text-secondary group-hover:text-text-primary">
             {name}
           </span>
-        </Link>
+        </HoverLink>
       ))}
     </div>
   );

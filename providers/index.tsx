@@ -1,18 +1,14 @@
 "use client";
-import { AuthModal } from "@/components/auth/AuthModal";
+
 import { MotionConfig } from "framer-motion";
-import dynamic from "next/dynamic";
+import { AuthModal } from "@/components/auth/AuthModal";
+import { AuthProvider } from "./AuthProvider";
+import { ReduxProvider } from "./ReduxProvider";
 
-const ReduxProvider = dynamic(
-  () => import("@/providers/ReduxProvider").then((m) => m.ReduxProvider),
-  { ssr: false },
-);
-
-const AuthProvider = dynamic(
-  () => import("@/providers/AuthProvider").then((m) => m.AuthProvider),
-  { ssr: false },
-);
-
+/**
+ * Drawn on the server too: with `ssr: false` here the whole site would be an
+ * empty page until its scripts have loaded.
+ */
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     // Someone who asked their device for less motion sees windows only fade.

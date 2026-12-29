@@ -1,11 +1,14 @@
-import { useWatch } from "react-hook-form";
 import { CarRecords } from "@/components/cars/records/CarRecords";
 import { Button } from "@/components/ui/Button";
-import { SidePanel } from "@/components/ui/SidePanel";
+import { LargeWindow } from "@/components/ui/LargeWindow";
 import { useCarForm } from "@/hooks/useCarForm";
 import type { Car } from "@/services/cars/cars.service";
-import { CarFields } from "./CarFields";
+import { BodyPicker } from "./BodyPicker";
+import { BuildFields } from "./BuildFields";
+import { CAR_FORM_COLUMNS } from "./carFormColumns";
 import { CarPhotos } from "./CarPhotos";
+import { MainFields } from "./MainFields";
+import { MoreFields } from "./MoreFields";
 import { PublicSwitch } from "./PublicSwitch";
 
 interface CarFormProps {
@@ -16,38 +19,45 @@ interface CarFormProps {
   onSaved: () => void;
 }
 
-/** Adds or edits a car in a panel over the right side of the page. */
+/** Adds or edits a car: the car in the middle, the fields around it. */
 export function CarForm({ car, garageId, onClose, onSaved }: CarFormProps) {
   const form = useCarForm({ car, garageId, onSaved });
   const { control, register, setValue, photos, save, isSaving } = form;
-  const bodyType = useWatch({ control, name: "bodyType" });
 
-  // A click beside the panel closes it, and that is easy to do by accident.
+  // A click beside the window closes it, and that is easy to do by accident.
   const close = () => {
     if (form.hasChanges && !confirm("დავხუროთ შენახვის გარეშე?")) return;
     onClose();
   };
 
   return (
-    <SidePanel
+    <LargeWindow
       title={car ? `${car.make} ${car.model}` : "ავტომობილის დამატება"}
       onClose={close}
-      // A car to edit has been loaded in the same panel.
+      className="max-w-6xl"
+      // A car to edit has been loaded in the same window.
       isInPlace={!!car}
     >
-      <form onSubmit={save} noValidate className="flex flex-1 flex-col gap-4">
-        <CarPhotos photos={photos} bodyType={bodyType} />
-        {car && <CarRecords car={car} />}
-        <CarFields control={control} register={register} setValue={setValue} />
+      <form onSubmit={save} noValidate className="@container px-6 pb-5">
+        <div className={CAR_FORM_COLUMNS}>
+          <MainFields control={control} setValue={setValue} />
+          <div className="order-first min-w-0 space-y-4 @3xl:order-none">
+            <BodyPicker control={control} />
+            <CarPhotos photos={photos} />
+          </div>
+          <BuildFields control={control} />
+        </div>
+        <MoreFields control={control} register={register} />
 
-        <footer className="sticky -bottom-5 z-10 -mx-5 mt-auto -mb-5 flex items-center justify-between gap-4 bg-card px-5 py-4">
+        <footer className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <PublicSwitch control={control} />
+          {car && <CarRecords car={car} />}
           {/* Saving earlier would leave out the photos still on their way. */}
           <Button type="submit" isLoading={isSaving || photos.isUploading}>
             {car ? "შენახვა" : "გარაჟში დამატება"}
           </Button>
         </footer>
       </form>
-    </SidePanel>
+    </LargeWindow>
   );
 }

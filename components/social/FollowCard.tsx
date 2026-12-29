@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ka } from "date-fns/locale";
 import { UserPhoto } from "@/components/user/UserPhoto";
@@ -38,7 +38,10 @@ export function FollowCard({ activity }: FollowCardProps) {
         <PersonLink person={user} /> გამოიწერა{" "}
         <PersonLink person={targetUser} />
       </p>
-      <time className="shrink-0 text-xs text-text-secondary">
+      <time
+        className="shrink-0 text-xs text-text-secondary"
+        suppressHydrationWarning
+      >
         {formatDistanceToNowStrict(new Date(createdAt), { locale: ka })}
       </time>
     </Card>
@@ -47,11 +50,11 @@ export function FollowCard({ activity }: FollowCardProps) {
 
 function PersonLink({ person }: { person: PostUser }) {
   return (
-    <Link
+    <HoverLink
       href={`/profile/${person.username}`}
       className="font-semibold text-text-primary hover:underline"
     >
       {fullNameOf(person)}
-    </Link>
+    </HoverLink>
   );
 }

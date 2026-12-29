@@ -1,16 +1,16 @@
-import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface PartNameProps {
   title: string;
-  answered: number;
-  asked: number;
   isChosen: boolean;
   /** Stands on the part itself, not beside it. */
   isInside: boolean;
+  /** What is known about the part, in a word. */
+  children: ReactNode;
 }
 
-/** The name of a part of the car, with how many of its questions are answered. */
+/** The name of a part of the car. */
 export const PartName = (props: PartNameProps) => (
   <span
     className={cn(
@@ -25,12 +25,6 @@ export const PartName = (props: PartNameProps) => (
     )}
   >
     {props.title}
-    {props.answered === props.asked ? (
-      <Check size={16} strokeWidth={3} aria-label="შევსებულია" />
-    ) : (
-      <span className="tabular-nums">
-        {props.answered}/{props.asked}
-      </span>
-    )}
+    {props.children}
   </span>
 );

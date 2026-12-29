@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { formatNumber } from "@/lib/formatNumber";
 import { MessageButton } from "@/components/messaging/MessageButton";
 import { CarPhoto, coverOf } from "@/components/profile/garage/CarPhoto";
 import { Card } from "@/components/ui/Card";
@@ -36,7 +37,7 @@ export function ListingCard({ activity }: { activity: ListingActivity }) {
   const hasPhoto = !!car && !!coverOf(car);
   const facts = [
     car?.year,
-    car?.mileage != null && `${car.mileage.toLocaleString()} კმ`,
+    car?.mileage != null && `${formatNumber(car.mileage)} კმ`,
     labelOf(TRANSMISSION_TYPES, car?.transmission),
     labelOf(FUEL_TYPES, car?.fuelType),
     location,

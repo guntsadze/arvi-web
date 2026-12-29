@@ -8,23 +8,29 @@ import { FollowCard } from "../social/FollowCard";
 export function FeedItem({
   activity,
   refresh,
+  isInSight,
 }: {
   activity: any;
   refresh: () => void;
+  /** In sight as soon as the page opens, so its photo comes first. */
+  isInSight?: boolean;
 }) {
-  console.log("🚀 ~ FeedItem ~ activity:", activity);
   switch (activity.type) {
     case "POST_CREATED":
-      return <PostCard activity={activity} refresh={refresh} />;
+      return (
+        <PostCard activity={activity} refresh={refresh} isInSight={isInSight} />
+      );
 
     case "POST_UPDATED":
-      return <PostCard activity={activity} refresh={refresh} />;
+      return (
+        <PostCard activity={activity} refresh={refresh} isInSight={isInSight} />
+      );
 
     case "CAR_ADDED":
-      return <CarAddedCard activity={activity} />;
+      return <CarAddedCard activity={activity} isInSight={isInSight} />;
 
     case "CAR_UPDATED":
-      return <CarAddedCard activity={activity} />;
+      return <CarAddedCard activity={activity} isInSight={isInSight} />;
 
     case "AVATAR_CHANGED":
       return <AvatarChangedCard activity={activity} refresh={refresh} />;
@@ -49,11 +55,11 @@ export function FeedItem({
             <span className="text-text-secondary text-sm">
               {activity.user.username}
             </span>
-            <span className="text-text-secondary text-sm">added a modification</span>
+            <span className="text-text-secondary text-sm">
+              added a modification
+            </span>
           </div>
-          <p className="text-accent">
-            🔧 {activity.modification.name}
-          </p>
+          <p className="text-accent">🔧 {activity.modification.name}</p>
           {activity.modification.hpGain && (
             <p className="text-success text-sm mt-1">
               +{activity.modification.hpGain} HP

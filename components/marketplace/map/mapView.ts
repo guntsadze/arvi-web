@@ -3,6 +3,7 @@ import {
   upwards,
   type LayoutFor,
 } from "@/components/photo-map/mapLayout";
+import { formatNumber } from "@/lib/formatNumber";
 import { priceTicks, roundTicks } from "@/components/photo-map/ticks";
 import type { PlacedListing } from "./listingItem";
 
@@ -57,7 +58,7 @@ export const layoutOf =
     yTicks: priceTicks(view.prices, size.height / PRICE_HEIGHT).map(
       (price) => ({
         at: upwards(alongPrices(price, view), size),
-        label: `${price.toLocaleString()} ₾`,
+        label: `${formatNumber(price)} ₾`,
       }),
     ),
   });

@@ -22,7 +22,7 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
   return (
     <motion.div
       {...fromBottom}
-      className="fixed bottom-0 right-(--phone-right) z-50 sm:right-(--right) transition-[right] duration-300 group"
+      className="fixed bottom-0 right-(--phone-right) z-[56] sm:right-(--right) transition-[right] duration-300 group"
       style={
         {
           "--right": `${24 + index * 180}px`,
@@ -61,7 +61,9 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
         <span
           className={cn(
             "w-1 h-1 rounded-full",
-            online ? "bg-success shadow-[0_0_5px_hsl(var(--success))]" : "bg-surface-2",
+            online
+              ? "bg-success shadow-[0_0_5px_hsl(var(--success))]"
+              : "bg-surface-2",
           )}
         />
       </button>

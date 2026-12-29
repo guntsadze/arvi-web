@@ -4,6 +4,7 @@ import { useUnlistedItem } from "@/hooks/useUnlistedItem";
 import { cn } from "@/lib/utils";
 import { carsService } from "@/services/cars/cars.service";
 import type { Car } from "@/types/car.types";
+import { SaleTag } from "../SaleTag";
 import { CarBack } from "./CarBack";
 import { CarPhotoLink } from "./CarPhotoLink";
 import { ChosenPhoto } from "./ChosenPhoto";
@@ -13,10 +14,13 @@ interface CarCardProps {
   isOpen: boolean;
   onOpen: () => void;
   onClose: () => void;
+  onOpenListing: (id: string) => void;
 }
 
 /** A car as a card: the photo in front, everything about the car on the back. */
-export function CarCard({ car, isOpen, onOpen, onClose }: CarCardProps) {
+export function CarCard(props: CarCardProps) {
+  const { car, isOpen, onOpen, onClose, onOpenListing } = props;
+  const listing = car.listings?.[0];
   // Asked again each time it opens: something may have been added since.
   const { item: details, error } = useUnlistedItem(
     isOpen ? car.id : null,
@@ -39,7 +43,15 @@ export function CarCard({ car, isOpen, onOpen, onClose }: CarCardProps) {
             onBack={onOpen}
           />
         ) : (
-          <CarPhotoLink car={car} onOpen={onOpen} />
+          <>
+            <CarPhotoLink car={car} onOpen={onOpen} />
+            {listing && (
+              <SaleTag
+                listing={listing}
+                onOpen={() => onOpenListing(listing.id)}
+              />
+            )}
+          </>
         )}
       </Side>
       <Side isBack isHidden={!isOpen}>

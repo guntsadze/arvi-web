@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatNumber } from "@/lib/formatNumber";
 import { openHere } from "@/lib/openHere";
 import type { Car } from "@/types/car.types";
 import { carTitle } from "./carTitle";
@@ -14,7 +15,7 @@ export function CarSummary({ car, onOpen }: CarSummaryProps) {
     car.nickname && `${car.make} ${car.model}`,
     car.year,
     car.horsepower && `${car.horsepower} ცხ.ძ.`,
-    car.mileage && `${car.mileage.toLocaleString()} კმ`,
+    car.mileage && `${formatNumber(car.mileage)} კმ`,
   ].filter(Boolean);
 
   return (

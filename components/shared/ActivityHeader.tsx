@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from "date-fns";
 import { ka } from "date-fns/locale";
-import Link from "next/link";
+import { HoverLink } from "@/components/ui/HoverLink";
 import { PostMenu } from "@/components/posts/PostMenu";
 import { UserAvatarItem } from "@/components/ui/UserAvatarItem";
 import {
@@ -114,7 +114,7 @@ export function ActivityHeader({
 
   return (
     <div className="flex items-center justify-between p-4 border-b border-border">
-      <Link
+      <HoverLink
         href={`/profile/${user?.username}`}
         className="flex items-center gap-3 group/user"
       >
@@ -130,18 +130,17 @@ export function ActivityHeader({
             <p className="font-bold text-text-primary text-base group-hover/user:text-accent transition-colors">
               {user?.firstName} {user?.lastName}
             </p>
-            <span className="text-sm text-text-primary">
-              @{user?.username}
-            </span>
+            <span className="text-sm text-text-primary">@{user?.username}</span>
           </div>
 
           {/* Activity badge */}
           <div className={`flex items-center gap-1 mt-0.5 ${config.color}`}>
             {config.icon}
-            <span className="text-xs">
-              {config.label}
-            </span>
-            <span className="text-xs text-text-primary ml-1">
+            <span className="text-xs">{config.label}</span>
+            <span
+              className="text-xs text-text-primary ml-1"
+              suppressHydrationWarning
+            >
               ·{" "}
               {formatDistanceToNow(new Date(createdAt), {
                 addSuffix: true,
@@ -150,7 +149,7 @@ export function ActivityHeader({
             </span>
           </div>
         </div>
-      </Link>
+      </HoverLink>
 
       {menu}
     </div>

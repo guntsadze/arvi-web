@@ -58,7 +58,7 @@ export function UserGarages(props: UserGaragesProps) {
         garages={displayGarages}
         carsByGarage={carsByGarage}
         loadFailed={loadFailed}
-        onRetry={refreshCars}
+        onReload={refreshCars}
         isOwner={isOwner}
         onAddCar={setAddingCarToGarage}
         onParkVehicle={setParkingIntoGarage}
@@ -110,6 +110,11 @@ export function UserGarages(props: UserGaragesProps) {
             key="sell"
             car={sellingCar}
             onClose={() => setSellingCar(null)}
+            // The price is on the car by the time the window closes.
+            onPublished={async () => {
+              await refreshCars();
+              setSellingCar(null);
+            }}
           />
         )}
       </AnimatePresence>

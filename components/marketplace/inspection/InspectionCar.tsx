@@ -1,13 +1,11 @@
-import { useFormContext, useWatch } from "react-hook-form";
+import type { ReactNode } from "react";
 import { carShape } from "@/components/cars/carForm/carShapes";
 import { cn } from "@/lib/utils";
-import type { Inspection } from "@/types/inspection.types";
 import { CarParts } from "./CarParts";
 import {
   INSPECTION_SECTIONS,
   type InspectionSection,
 } from "./inspectionSections";
-import { countAnswers } from "./inspectionValues";
 import { PartName } from "./PartName";
 
 /** What `CarParts` shows of the box the shapes are drawn in. */
@@ -17,12 +15,13 @@ interface InspectionCarProps {
   bodyType: string;
   open: InspectionSection;
   onOpen: (section: InspectionSection) => void;
+  /** Stands beside the name of the part. */
+  mark: (section: InspectionSection) => ReactNode;
 }
 
-/** The car from the side. A click on a part of it opens the questions about it. */
-export function InspectionCar({ bodyType, open, onOpen }: InspectionCarProps) {
-  const { control } = useFormContext<{ inspection: Inspection }>();
-  const inspection = useWatch({ control, name: "inspection" });
+/** The car from the side, with the names of its parts. A click opens one. */
+export function InspectionCar(props: InspectionCarProps) {
+  const { bodyType, open, onOpen, mark } = props;
   const { belt, names, wheels } = carShape(bodyType);
 
   const middle = (wheels.front + wheels.rear) / 2;
@@ -40,7 +39,7 @@ export function InspectionCar({ bodyType, open, onOpen }: InspectionCarProps) {
   };
 
   return (
-    <div className="@container flex flex-1 items-center rounded-md bg-surface-2/40 px-2 pt-8 pb-12 @sm:px-4">
+    <div className="@container flex flex-1 items-center px-2 pt-8 pb-12 @sm:px-4">
       <div className="relative mx-auto w-full max-w-160">
         <CarParts
           bodyType={bodyType}
@@ -68,10 +67,11 @@ export function InspectionCar({ bodyType, open, onOpen }: InspectionCarProps) {
             >
               <PartName
                 title={section.title}
-                {...countAnswers(section, inspection)}
                 isChosen={section === open}
                 isInside={section.part === "body" || section.part === "cabin"}
-              />
+              >
+                {mark(section)}
+              </PartName>
             </button>
           );
         })}

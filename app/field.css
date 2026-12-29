@@ -91,6 +91,11 @@
       no-repeat;
   }
 
+  /* Coloured here and not by a utility class, which would win over the rule
+     below and show the example through the name. */
+  .field-control::placeholder {
+    color: var(--color-text-muted);
+  }
   /* Until then the name stands where these would be. */
   .field:not(:focus-within, .is-up):has(.field-label) {
     .field-control::placeholder {
