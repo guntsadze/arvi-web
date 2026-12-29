@@ -56,6 +56,7 @@ export function PhotoViewer(props: PhotoViewerProps) {
         onChange={onChange}
         alt={alt}
         sizes="100vw"
+        maxHeight={2000}
         className="min-h-0 flex-1 bg-background"
       />
       {photos.length > 1 && (

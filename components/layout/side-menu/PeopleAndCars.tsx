@@ -7,7 +7,6 @@ import { useUsers } from "@/hooks/useUsers";
 import { cn, getProfileHref } from "@/lib/utils";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
-import type { Car } from "@/types/car.types";
 import { BoxedArrow } from "./BoxedArrow";
 import { PhotoRow, type PhotoRowItem } from "./PhotoRow";
 
@@ -20,7 +19,9 @@ const TABS = [
 export function PeopleAndCars() {
   const [tab, setTab] = useState(TABS[0]);
   const people = usePeople();
-  const cars = useCarPhotos();
+  // The cars load when they are first opened, and stay for the next time.
+  const [wereCarsOpened, setWereCarsOpened] = useState(false);
+  const cars = useCarPhotos(wereCarsOpened);
 
   return (
     <section
@@ -36,7 +37,10 @@ export function PeopleAndCars() {
             <button
               key={option.href}
               type="button"
-              onClick={() => setTab(option)}
+              onClick={() => {
+                setTab(option);
+                if (option === TABS[1]) setWereCarsOpened(true);
+              }}
               aria-pressed={option === tab}
               className={cn(
                 "flex-auto border px-1.5 py-0.5 text-2xs font-bold transition-all",
@@ -83,10 +87,10 @@ function usePeople() {
   return { items, loading };
 }
 
-function useCarPhotos() {
-  const { cars, isLoading } = useCars();
+function useCarPhotos(isWanted: boolean) {
+  const { cars, isLoading } = useCars(isWanted);
 
-  const items = (cars as Car[]).map(
+  const items = cars.map(
     ({ id, make, model, coverPhoto, photos }): PhotoRowItem => ({
       id,
       href: `/cars?car=${id}`,

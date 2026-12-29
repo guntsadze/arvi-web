@@ -1,6 +1,5 @@
 export const PUBLIC_ROUTES = [
   "/",
-  "/feed",
   "/posts",
   "/groups",
   "/cars",

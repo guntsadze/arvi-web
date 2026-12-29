@@ -84,9 +84,9 @@ export function AuthCard({ initialError }: AuthCardProps) {
       if (result.isNewUser) {
         router.push("/onboarding/garage");
       } else if (result.wasRestored) {
-        router.push("/feed?restored=true");
+        router.push("/?restored=true");
       } else {
-        router.push("/feed");
+        router.push("/");
       }
     } catch (error) {
       setOtpError(getApiErrorMessage(error, "კოდი არასწორია ან ვადაგასულია"));

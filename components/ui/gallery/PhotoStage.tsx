@@ -2,6 +2,7 @@ import { useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
+import { limitHeight } from "@/lib/limitHeight";
 import { cn } from "@/lib/utils";
 import type { AttachedMedia } from "@/services/media.service";
 
@@ -13,6 +14,8 @@ interface PhotoStageProps {
   onChange: (index: number) => void;
   alt: string;
   sizes: string;
+  /** How high a photo is needed, in pixels of a sharp screen. */
+  maxHeight?: number;
   className?: string;
   /** For a car: its outline draws itself until the photo has come. */
   bodyType?: string;
@@ -23,7 +26,7 @@ interface PhotoStageProps {
 /** One large photo or video, with arrows, swiping and "3 / 24". */
 export function PhotoStage(props: PhotoStageProps) {
   const { photos, index, onChange, alt, sizes, className, onOpen } = props;
-  const { bodyType } = props;
+  const { bodyType, maxHeight = 1000 } = props;
   // The ones that have come. A photo turned back to shows at once.
   const [loadedIds, setLoadedIds] = useState<string[]>([]);
   const touchStart = useRef(0);
@@ -59,7 +62,7 @@ export function PhotoStage(props: PhotoStageProps) {
       ) : (
         <Image
           key={photo.id}
-          src={photo.url}
+          src={limitHeight(photo.url, maxHeight)}
           alt={`${alt}, ფოტო ${index + 1}`}
           fill
           sizes={sizes}

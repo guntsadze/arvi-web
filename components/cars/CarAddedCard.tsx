@@ -17,6 +17,7 @@ import { usePresence } from "@/context/PresenceContext";
 import { useLikeAction } from "@/hooks/useLikeAction";
 import { useOpenItem } from "@/hooks/useOpenItem";
 import { fullNameOf } from "@/lib/personName";
+import { labelWithCount } from "@/lib/labelWithCount";
 import { requireLogin } from "@/lib/requireLogin";
 import { useAppSelector } from "@/store/hooks";
 import { selectCurrentUser } from "@/store/slices/userSlice";
@@ -97,7 +98,7 @@ export function CarAddedCard({ activity, isInSight }: CarAddedCardProps) {
         <button
           type="button"
           onClick={() => (viewer ? handleLike() : requireLogin())}
-          aria-label="მოწონება"
+          aria-label={labelWithCount("მოწონება", likesCount)}
           aria-pressed={isLiked}
           className="relative z-10 flex h-9 shrink-0 items-center gap-1.5 px-1 text-sm text-text-secondary transition-colors hover:text-text-primary"
         >

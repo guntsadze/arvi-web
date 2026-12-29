@@ -12,7 +12,7 @@ const CarForm = dynamic(
 /** Offers a new user to add their first car. Closing the form skips it. */
 export default function OnboardingGaragePage() {
   const router = useRouter();
-  const goToFeed = () => router.push("/feed");
+  const goToFeed = () => router.push("/");
 
   return <CarForm onClose={goToFeed} onSaved={goToFeed} />;
 }

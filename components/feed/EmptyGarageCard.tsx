@@ -9,7 +9,7 @@ import { carsService } from "@/services/cars/cars.service";
 import type { Car as CarType } from "@/services/cars/cars.service";
 
 /**
- * Shown on /feed only for an authenticated user with zero cars in their
+ * Shown on the home page only for an authenticated user with zero cars in their
  * garage — invites them to add their first one. Reuses the same
  * useInfiniteScroll + carsService.getUserGarage pattern already used by
  * components/profile/UserGarage.tsx rather than a new fetching mechanism.

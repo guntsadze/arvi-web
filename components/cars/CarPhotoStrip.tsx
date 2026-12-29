@@ -48,8 +48,8 @@ export function CarPhotoStrip({ car, isInSight }: CarPhotoStripProps) {
   const hidden =
     _count.photos > shown.length ? _count.photos - shown.length + 1 : 0;
 
-  // The feed is 704px wide inside a card, or the whole width of a phone.
-  const sizes = `(max-width: 768px) ${Math.ceil(100 / shown.length)}vw, ${Math.ceil(704 / shown.length)}px`;
+  // The feed is 672px wide inside a card, or the whole width of a phone.
+  const sizes = `(max-width: 768px) ${Math.ceil(100 / shown.length)}vw, ${Math.ceil(672 / shown.length)}px`;
 
   return (
     // Lets clicks through to the card's link, which lies under the photos.

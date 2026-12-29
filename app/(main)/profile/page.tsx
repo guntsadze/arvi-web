@@ -25,5 +25,5 @@ export default async function MyProfileRedirectPage() {
     redirect("/login?redirect=/profile");
   }
 
-  redirect(username ? `/profile/${username}` : "/feed");
+  redirect(username ? `/profile/${username}` : "/");
 }

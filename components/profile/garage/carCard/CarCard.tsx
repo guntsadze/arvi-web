@@ -11,6 +11,8 @@ import { ChosenPhoto } from "./ChosenPhoto";
 
 interface CarCardProps {
   car: Car;
+  /** In the middle of the garage, not small at its side. */
+  isMiddle: boolean;
   isOpen: boolean;
   onOpen: () => void;
   onClose: () => void;
@@ -19,7 +21,7 @@ interface CarCardProps {
 
 /** A car as a card: the photo in front, everything about the car on the back. */
 export function CarCard(props: CarCardProps) {
-  const { car, isOpen, onOpen, onClose, onOpenListing } = props;
+  const { car, isMiddle, isOpen, onOpen, onClose, onOpenListing } = props;
   const listing = car.listings?.[0];
   // Asked again each time it opens: something may have been added since.
   const { item: details, error } = useUnlistedItem(
@@ -44,7 +46,7 @@ export function CarCard(props: CarCardProps) {
           />
         ) : (
           <>
-            <CarPhotoLink car={car} onOpen={onOpen} />
+            <CarPhotoLink car={car} isMiddle={isMiddle} onOpen={onOpen} />
             {listing && (
               <SaleTag
                 listing={listing}

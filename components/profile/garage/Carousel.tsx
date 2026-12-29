@@ -13,7 +13,8 @@ const OUT_OF_SIGHT = { shift: 120, scale: 0.1, look: "invisible opacity-0" };
 export interface Slide {
   id: string;
   label: string;
-  content: ReactNode;
+  /** Told whether it is in the middle, where a photo must be sharper. */
+  content: (isMiddle: boolean) => ReactNode;
   /** A click on it at the side. Without it the slide comes to the middle. */
   onSideClick?: () => void;
 }
@@ -64,7 +65,7 @@ export function Carousel({ slides, index, onMove, isRoomy }: CarouselProps) {
             )}
           >
             <div className="h-full" inert={away !== 0}>
-              {content}
+              {content(away === 0)}
             </div>
             {away !== 0 && (
               <button

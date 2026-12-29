@@ -11,10 +11,13 @@ interface CarImageProps {
   sizes: string;
   /** The shape of the outline that is there until the photo comes. */
   bodyType?: string | null;
+  /** In sight as soon as the page opens, so it comes first and without a fade. */
+  isInSight?: boolean;
 }
 
 /** A photo that fills its parent. Until it has loaded, an outline draws itself. */
-export function CarImage({ src, sizes, bodyType }: CarImageProps) {
+export function CarImage(props: CarImageProps) {
+  const { src, sizes, bodyType, isInSight = false } = props;
   const [state, setState] = useState<"loading" | "loaded" | "failed">(
     "loading",
   );
@@ -37,11 +40,16 @@ export function CarImage({ src, sizes, bodyType }: CarImageProps) {
         alt=""
         fill
         sizes={sizes}
+        loading={isInSight ? "eager" : "lazy"}
+        fetchPriority={isInSight ? "high" : undefined}
         onLoad={() => setState("loaded")}
         onError={() => setState("failed")}
         className={cn(
-          "object-cover transition-opacity duration-500 motion-reduce:transition-none",
-          !isLoaded && "opacity-0",
+          "object-cover",
+          // One in sight shows as it comes, without waiting for the scripts.
+          !isInSight &&
+            "transition-opacity duration-500 motion-reduce:transition-none",
+          !isInSight && !isLoaded && "opacity-0",
         )}
       />
     </>

@@ -54,10 +54,6 @@ export const metadata: Metadata = {
     description: "არვი — ქართული სოციალური ქსელი",
     images: ["/og-image.png"],
   },
-  // ✅ Canonical URL
-  alternates: {
-    canonical: "https://arvi.ge",
-  },
 };
 
 export default function RootLayout({

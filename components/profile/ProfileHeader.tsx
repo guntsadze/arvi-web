@@ -6,6 +6,7 @@ import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { UserPhoto } from "@/components/user/UserPhoto";
 import { usePresence } from "@/context/PresenceContext";
 import { useToggleFollow } from "@/hooks/useToggleFollow";
+import { cropPhoto } from "@/lib/cropPhoto";
 import { fullNameOf } from "@/lib/personName";
 import { usersService } from "@/services/user/user.service";
 import { useAppSelector } from "@/store/hooks";
@@ -41,8 +42,9 @@ export function ProfileHeader({ user }: { user: User }) {
     <Card className="overflow-hidden">
       <div className="relative">
         <CoverPhoto
-          photo={user.cover ? { url: user.cover } : null}
+          photo={user.cover ? { url: cropPhoto(user.cover, "2:1") } : null}
           sizes="(max-width: 1152px) 100vw, 1120px"
+          isInSight
           className="h-36 md:h-56"
         />
         {isOwner && (

@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { carsService } from "@/services/cars/cars.service";
+import type { Car } from "@/types/car.types";
 
-export const useCars = () => {
-  const [cars, setCars] = useState<any[]>([]);
+/** `isWanted` false: nothing is asked for yet, and it counts as loading. */
+export const useCars = (isWanted = true) => {
+  const [cars, setCars] = useState<Car[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,8 +24,8 @@ export const useCars = () => {
   }, []);
 
   useEffect(() => {
-    fetchCars();
-  }, [fetchCars]);
+    if (isWanted) fetchCars();
+  }, [fetchCars, isWanted]);
 
   return { cars, isLoading, error, refetch: fetchCars };
 };

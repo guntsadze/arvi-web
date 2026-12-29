@@ -1,11 +1,22 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { OpenCarPanel } from "@/components/cars/OpenCarPanel";
+import { Feed } from "@/components/feed/Feed";
+import { RestoredNotice } from "@/components/feed/RestoredNotice";
+import { getFirstPosts } from "@/services/feed.server.service";
 
-/**
- * / and /feed used to be two separate implementations (this file had dead,
- * commented-out hero-section code from an earlier iteration). feed/page.tsx
- * is the real, current feed implementation, so / just redirects there —
- * same pattern as app/(auth)/register/page.tsx redirecting to /login.
- */
-export default function RootPage() {
-  redirect("/feed");
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+export default function HomePage() {
+  return (
+    <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-2 px-4 py-10">
+      <h1 className="sr-only">სიახლეები</h1>
+      {/* Not awaited: the page goes out first, the posts follow. */}
+      <Feed firstPosts={getFirstPosts()} />
+      <Suspense>
+        <RestoredNotice />
+        <OpenCarPanel />
+      </Suspense>
+    </div>
+  );
 }

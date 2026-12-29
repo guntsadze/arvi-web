@@ -8,6 +8,8 @@ interface CoverPhotoProps {
   sizes: string;
   /** The shape of the outline that stands in for the photo. */
   bodyType?: string | null;
+  /** In sight as soon as the page opens, so it comes first and without a fade. */
+  isInSight?: boolean;
   /** Sets the height. */
   className: string;
 }
@@ -17,6 +19,7 @@ export function CoverPhoto({
   photo,
   sizes,
   bodyType,
+  isInSight,
   className,
 }: CoverPhotoProps) {
   return (
@@ -33,6 +36,7 @@ export function CoverPhoto({
           src={photo.url}
           sizes={sizes}
           bodyType={bodyType}
+          isInSight={isInSight}
         />
       ) : (
         <div className="flex w-52 justify-center">

@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { LikeHeart } from "@/components/ui/LikeHeart";
+import { labelWithCount } from "@/lib/labelWithCount";
 import { cn } from "@/lib/utils";
 import type { Comment } from "@/types/post.types";
 
@@ -22,7 +23,7 @@ export function CommentFooterActions(props: CommentFooterActionsProps) {
         <button
           type="button"
           onClick={onLikeClick}
-          aria-label="მოწონება"
+          aria-label={labelWithCount("მოწონება", comment.likesCount)}
           aria-pressed={!!comment.isLiked}
           className={cn(action, comment.isLiked && "text-text-primary")}
         >

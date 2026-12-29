@@ -18,6 +18,7 @@ import { usersService } from "@/services/user/user.service";
 import { groupsService } from "@/services/groups.service";
 import { mediaService } from "@/services/media.service";
 import { getErrorMessage } from "@/lib/error-handler";
+import { limitHeight } from "@/lib/limitHeight";
 import FileUploader, { UploadedFile } from "../ui/FileUploader";
 import Image from "next/image";
 
@@ -174,7 +175,7 @@ export const ImageLightbox = ({
                   }`}
                 >
                   <Image
-                    src={src}
+                    src={limitHeight(src, 2000)}
                     alt={alt}
                     fill
                     priority

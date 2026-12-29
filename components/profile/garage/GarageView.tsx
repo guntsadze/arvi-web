@@ -46,9 +46,10 @@ export function GarageView({ cars, onChanged, owner }: GarageViewProps) {
   const slides: Slide[] = cars.map((car) => ({
     id: car.id,
     label: carTitle(car),
-    content: (
+    content: (isMiddle) => (
       <CarCard
         car={car}
+        isMiddle={isMiddle}
         isOpen={isOpen && car.id === middleId}
         onOpen={() => setIsOpen(true)}
         onClose={() => setIsOpen(false)}
@@ -61,7 +62,9 @@ export function GarageView({ cars, onChanged, owner }: GarageViewProps) {
     slides.push({
       id: FREE_PLACE,
       label: "მანქანის დამატება",
-      content: <FreePlace onAddCar={onAddCar} onParkVehicle={onParkVehicle} />,
+      content: () => (
+        <FreePlace onAddCar={onAddCar} onParkVehicle={onParkVehicle} />
+      ),
       // With two ways to add, it comes to the middle to offer both.
       onSideClick: onParkVehicle ? undefined : onAddCar,
     });

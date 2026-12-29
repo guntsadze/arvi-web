@@ -9,7 +9,7 @@ interface UserAvatarItemProps {
     username: string | null;
     firstName?: string | null;
     lastName?: string | null;
-    avatar?: any;
+    avatar?: string | { url: string } | null;
     role?: string;
     headline?: string | null;
   } | null;
@@ -21,6 +21,15 @@ interface UserAvatarItemProps {
   onClick?: () => void;
   disableLink?: boolean;
 }
+
+/** How wide the photo is drawn, for `next/image`: it reads no class names. */
+const PHOTO_WIDTHS = {
+  exsm: "24px",
+  sm: "40px",
+  md: "64px",
+  lg: "80px",
+  xl: "176px",
+};
 
 export const UserAvatarItem = ({
   user,
@@ -42,6 +51,9 @@ export const UserAvatarItem = ({
     xl: "w-full h-full",
   };
 
+  // The photo of a profile is larger than its size says.
+  const photoWidth = variant === "profile" ? "176px" : PHOTO_WIDTHS[size];
+
   const avatarUrl =
     typeof user?.avatar === "string" ? user.avatar : user?.avatar?.url;
 
@@ -50,14 +62,14 @@ export const UserAvatarItem = ({
       ? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim()
       : null;
 
-  const AvatarImage = () => (
+  const avatarImage = (
     <>
       {avatarUrl ? (
         <Image
           src={avatarUrl}
           alt={user.username || "User"}
           fill
-          sizes={sizes[size]}
+          sizes={photoWidth}
           className="w-full h-full object-cover"
         />
       ) : (
@@ -79,7 +91,7 @@ export const UserAvatarItem = ({
           onClick={onClick}
           className="relative w-32 h-32 md:w-44 md:h-44 rounded-xl border-2 border-accent overflow-hidden bg-surface-1 shadow-xl cursor-zoom-in"
         >
-          <AvatarImage />
+          {avatarImage}
 
           {/* Hover Overlay */}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -107,7 +119,7 @@ export const UserAvatarItem = ({
       >
         <div className="relative shrink-0">
           <div className="w-12 h-12 rounded-full bg-surface-2 overflow-hidden flex items-center justify-center border border-border group-hover:border-accent transition-all">
-            <AvatarImage />
+            {avatarImage}
           </div>
           {isOnline && <OnlineIndicator />}
         </div>
@@ -140,7 +152,7 @@ export const UserAvatarItem = ({
             "rounded-sm border-2 border-border overflow-hidden group-hover:border-accent transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]",
           )}
         >
-          <AvatarImage />
+          {avatarImage}
         </div>
         {isOnline && <OnlineIndicator />}
         {user.role === "ADMIN" && <AdminBadge size={size} />}

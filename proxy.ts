@@ -21,7 +21,7 @@ export default function proxy(request: NextRequest) {
     // not keep the visitor away from the login form.
     const sessionDied = request.nextUrl.searchParams.has("redirect");
     if (token && !sessionDied && AUTH_ROUTES.includes(pathname)) {
-      return NextResponse.redirect(new URL("/feed", request.url));
+      return NextResponse.redirect(new URL("/", request.url));
     }
     return NextResponse.next();
   }

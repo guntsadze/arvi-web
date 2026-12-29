@@ -1,5 +1,6 @@
 import { Bookmark, MessageCircle } from "lucide-react";
 import { LikeHeart } from "@/components/ui/LikeHeart";
+import { labelWithCount } from "@/lib/labelWithCount";
 import { requireLogin } from "@/lib/requireLogin";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/store/hooks";
@@ -30,7 +31,7 @@ export function PostActions(props: PostActionsProps) {
       <button
         type="button"
         onClick={viewer ? onLike : requireLogin}
-        aria-label="მოწონება"
+        aria-label={labelWithCount("მოწონება", likesCount)}
         aria-pressed={isLiked}
         className={action}
       >
@@ -40,7 +41,7 @@ export function PostActions(props: PostActionsProps) {
       <button
         type="button"
         onClick={onToggleComments}
-        aria-label="კომენტარები"
+        aria-label={labelWithCount("კომენტარები", commentsCount)}
         className={action}
       >
         <MessageCircle size={18} />

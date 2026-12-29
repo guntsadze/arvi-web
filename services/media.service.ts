@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api";
+import { shrinkPhoto } from "@/lib/shrinkPhoto";
 
 export type MediaType = "IMAGE" | "VIDEO" | "DOCUMENT";
 
@@ -29,13 +30,13 @@ export type AttachedMedia = Pick<
  * `mediaIds: [media.id, ...]` to attach it. See docs/MEDIA_REFACTOR_PROPOSAL.md.
  */
 export const mediaService = {
-  upload: (
+  upload: async (
     file: File,
     folder?: string,
     onProgress?: (percent: number) => void,
   ): Promise<MediaDto> => {
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", await shrinkPhoto(file));
     if (folder) formData.append("folder", folder);
     return apiClient.postForm<MediaDto>("/media", formData, onProgress);
   },

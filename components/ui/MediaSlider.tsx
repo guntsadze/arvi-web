@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Layers, Play } from "lucide-react";
+import { limitHeight } from "@/lib/limitHeight";
 
 interface MediaItem {
   url: string;
@@ -118,7 +119,7 @@ export function MediaSlider({
               src={item.url}
               alt={`Media ${index}`}
               fill
-              sizes="(max-width: 1152px) 100vw, 1120px"
+              sizes="(max-width: 768px) 100vw, 672px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               priority={isInSight && index === 0}
             />
@@ -237,11 +238,11 @@ export function MediaSlider({
                 ) : (
                   <div className="relative w-full h-full">
                     <Image
-                      src={currentItem.url}
+                      src={limitHeight(currentItem.url, 2000)}
                       alt={`Full ${current}`}
                       fill
                       className="object-contain"
-                      quality={100}
+                      sizes="100vw"
                       priority
                     />
                   </div>
