@@ -89,7 +89,7 @@ export const UserAvatarItem = ({
 
         {/* Online Status for Profile */}
         {isOnline && (
-          <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-success border-2 border-background rounded-full shadow-[0_0_10px_rgba(34,197,94,0.5)] z-2" />
+          <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-success border-2 border-background rounded-full shadow-[0_0_10px_hsl(var(--success)/0.5)] z-2" />
         )}
       </div>
     );
@@ -183,7 +183,7 @@ export const UserAvatarItem = ({
 const OnlineIndicator = () => (
   <div className="absolute -bottom-0.5 -right-0.5 z-20 flex items-center justify-center">
     <div className="absolute w-3 h-3 bg-success/60 blur-[3px] animate-pulse rounded-full" />
-    <div className="relative w-2 h-2 bg-success rounded-full shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
+    <div className="relative w-2 h-2 bg-success rounded-full shadow-[0_0_8px_hsl(var(--success)/0.8)]" />
   </div>
 );
 

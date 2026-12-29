@@ -7,10 +7,12 @@ export type InspectionField = { name: keyof Inspection; label: string } & (
   | { kind: "select"; options: SelectOption[] }
 );
 
+/** What can be clicked on the drawn car. */
+export type CarPart = "body" | "chassis" | "lights" | "cabin" | "engine";
+
 export interface InspectionSection {
   title: string;
-  /** Where it is on the drawn car, in the 440 by 200 box of `carShape`. */
-  spot: { x: number; y: number } | "rearWheel";
+  part: CarPart;
   fields: InspectionField[];
 }
 
@@ -18,7 +20,7 @@ export interface InspectionSection {
 export const INSPECTION_SECTIONS: InspectionSection[] = [
   {
     title: "ძარა",
-    spot: { x: 262, y: 112 },
+    part: "body",
     fields: [
       { name: "exteriorVisualRating", label: "გარეგნობა", kind: "rating" },
       {
@@ -39,7 +41,7 @@ export const INSPECTION_SECTIONS: InspectionSection[] = [
   },
   {
     title: "სავალი ნაწილი",
-    spot: "rearWheel",
+    part: "chassis",
     fields: [
       {
         name: "chassisStructuralRating",
@@ -77,7 +79,7 @@ export const INSPECTION_SECTIONS: InspectionSection[] = [
   },
   {
     title: "განათება",
-    spot: { x: 52, y: 126 },
+    part: "lights",
     fields: [
       { name: "lightsExhaustRating", label: "განათება", kind: "rating" },
       { name: "lightsFunctional", label: "ყველა ფარი მუშაობს", kind: "flag" },
@@ -85,7 +87,7 @@ export const INSPECTION_SECTIONS: InspectionSection[] = [
   },
   {
     title: "სალონი",
-    spot: { x: 195, y: 74 },
+    part: "cabin",
     fields: [
       { name: "cabinComfortTechRating", label: "სალონი", kind: "rating" },
       {
@@ -103,7 +105,7 @@ export const INSPECTION_SECTIONS: InspectionSection[] = [
   },
   {
     title: "ძრავი",
-    spot: { x: 108, y: 94 },
+    part: "engine",
     fields: [
       {
         name: "drivetrainPerformanceRating",

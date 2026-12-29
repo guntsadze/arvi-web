@@ -13,7 +13,7 @@ interface AnswerButtonProps {
   className?: string;
 }
 
-/** One possible answer to an event. The given one is green and has a tick. */
+/** One possible answer to an event. The given one is amber and has a tick. */
 export function AnswerButton(props: AnswerButtonProps) {
   const { event, status, onAnswered, className } = props;
   const { answer, isSaving } = useAnswerEvent(event, onAnswered);

@@ -20,7 +20,7 @@ export function ServiceFields({
       <fieldset className="col-span-full grid grid-cols-2 gap-3 border-t border-border pt-3">
         <legend className="sr-only">შემდეგი სერვისი</legend>
         <Input
-          label="შემდეგი სერვისი (კმ)"
+          label="შემდეგი გარბენი"
           {...mileage}
           {...register("nextMileage")}
         />

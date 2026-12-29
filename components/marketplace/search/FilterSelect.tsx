@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/Select";
 
 interface FilterSelectProps extends Omit<SelectProps, "label" | "placeholder"> {
-  /** The first choice, meaning "don't filter by this". Sorting has none. */
+  /** What is filtered. Sorting has none: something is always chosen there. */
   label?: string;
   options: SelectOption[];
 }
@@ -13,8 +13,9 @@ interface FilterSelectProps extends Omit<SelectProps, "label" | "placeholder"> {
 export function FilterSelect({ label, options, ...props }: FilterSelectProps) {
   return (
     <Select
-      aria-label={label ?? "დალაგება"}
-      options={label ? [{ value: "", label }, ...options] : options}
+      label={label}
+      aria-label={label ? undefined : "დალაგება"}
+      options={label ? [{ value: "", label: "ყველა" }, ...options] : options}
       {...props}
     />
   );

@@ -9,6 +9,7 @@ interface PlaceSearchProps {
   /** The place that is chosen now. */
   chosen: string;
   error?: string;
+  label?: string;
   inputRef: Ref<HTMLInputElement>;
   onChoose: (place: FoundPlace) => void;
 }
@@ -45,7 +46,7 @@ export function PlaceSearch(props: PlaceSearchProps) {
     <div className="relative">
       <Input
         ref={inputRef}
-        label="მისამართი"
+        label={props.label ?? "მისამართი"}
         leftIcon={
           search.isLoading ? (
             <Loader2 size={16} className="animate-spin" />

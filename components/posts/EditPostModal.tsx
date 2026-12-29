@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useForm } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import { ImageIcon, X, Save, Loader2, Play } from "lucide-react";
+import { Textarea } from "@/components/ui/Textarea";
 import { useMediaUpload } from "@/hooks/useMediaUpload";
 import Image from "next/image";
 
@@ -130,16 +131,16 @@ export function EditPostModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/90 backdrop-blur-md"
+            className="absolute inset-0 behind-window"
           />
 
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="relative w-full max-w-2xl bg-surface-1 border border-border shadow-2xl"
+            className="relative w-full max-w-2xl window-glass border border-border shadow-2xl"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-surface-2">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border">
               <h2 className="text-sm text-text-secondary">
                 პოსტის რედაქტირება
               </h2>
@@ -162,10 +163,7 @@ export function EditPostModal({
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
-                <textarea
-                  {...register("content")}
-                  className="w-full bg-surface-1/50 border border-border p-4 text-base text-text-primary focus:border-accent/50 outline-none resize-none min-h-[120px]"
-                />
+                <Textarea label="ტექსტი" rows={5} {...register("content")} />
 
                 <div className="space-y-3">
                   <label className="text-sm text-text-secondary flex justify-between">

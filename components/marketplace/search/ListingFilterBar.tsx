@@ -19,28 +19,19 @@ export function ListingFilterBar() {
     <div className="mb-8 space-y-3 lg:hidden">
       <Input
         type="search"
-        placeholder="ძებნა"
-        aria-label="ძებნა"
+        label="ძებნა"
         leftIcon={<Search size={18} />}
         {...bind("query")}
       />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <FilterSelect label="ყველა მარკა" {...form.makeProps} />
-        <FilterSelect label="ყველა მოდელი" {...form.modelProps} />
+        <FilterSelect label="მარკა" {...form.makeProps} />
+        <FilterSelect label="მოდელი" {...form.modelProps} />
         <FilterSelect label="წლიდან" options={years} {...bind("yearFrom")} />
         <FilterSelect label="წლამდე" options={years} {...bind("yearTo")} />
-        <Input
-          placeholder="ფასიდან"
-          aria-label="ფასიდან"
-          {...bindPrice("minPrice")}
-        />
-        <Input
-          placeholder="ფასამდე"
-          aria-label="ფასამდე"
-          {...bindPrice("maxPrice")}
-        />
+        <Input label="ფასიდან" {...bindPrice("minPrice")} />
+        <Input label="ფასამდე" {...bindPrice("maxPrice")} />
         <FilterSelect
-          label="ყველა ვალუტა"
+          label="ვალუტა"
           options={toSelectOptions(CURRENCIES)}
           {...bind("currency")}
         />

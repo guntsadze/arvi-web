@@ -1,6 +1,7 @@
 @import "tw-animate-css";
 @import "tailwindcss";
 @import "./motion.css";
+@import "./field.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -18,16 +19,16 @@
   --text-secondary: 144 9% 33%; /* #4c5b52 */
   --text-muted: 144 8% 37%; /* #56655c */
   --border: 136 12% 82%; /* #cbd6ce */
-  --primary: 129 79% 26%; /* #0e751d */
-  --primary-hover: 129 79% 22%; /* #0c6419 */
+  --primary: 26.5 100% 32%; /* #a34800 */
+  --primary-hover: 26.5 100% 27%; /* #8a3d00 */
   --primary-foreground: 0 0% 100%; /* #ffffff */
   --accent: 137 14% 90%; /* #e3eae5 */
   --accent-hover: 136 14% 85%; /* #d3ded6 */
   --highlight: 148 20% 17%; /* #22332a */
   --link: 216 74% 43%; /* #1d5fbf */
   --link-hover: 216 74% 35%; /* #174d9c */
-  --success: 146 72% 25%; /* #12703a */
-  --warning: 36 100% 27%; /* #8a5200 */
+  --success: var(--primary);
+  --warning: 46 100% 23%; /* #755a00 */
   --error: 357 67% 44%; /* #b9252c */
   --info: 216 74% 43%; /* #1d5fbf */
   --gold-rgb: 133 95 12;
@@ -45,16 +46,16 @@
   --text-secondary: 210 14% 72%; /* #aeb8c2 */
   --text-muted: 214.3 7% 60.8%; /* #949aa2 */
   --border: 0 0% 18%; /* #2e2e2e */
-  --primary: 112 100% 33%; /* #16a800 */
-  --primary-hover: 112 90% 42%; /* #24cb0b */
+  --primary: 28.7 100% 56.1%; /* #ff8a1f, the dials of a BMW E90 */
+  --primary-hover: 28.7 100% 64%; /* #ffa047 */
   --primary-foreground: 0 0% 10%; /* #1a1a1a */
   --accent: 0 0% 16%; /* #292929 */
   --accent-hover: 0 0% 20%; /* #333333 */
   --highlight: 210 12% 91%; /* #e5e8eb */
   --link: 208.1 64.4% 57.1%; /* #4b96d8 */
   --link-hover: 207.5 50.8% 47.1%; /* #3b7db5 */
-  --success: 142.1 70.6% 45.3%; /* #22c55e */
-  --warning: 37.7 92.1% 50.2%; /* #f59e0b */
+  --success: var(--primary);
+  --warning: 48 96% 53%; /* #facc15 */
   --error: 0 90.6% 70.8%; /* #f87171 */
   --info: 213.1 93.9% 67.8%; /* #60a5fa */
   --gold-rgb: 212 168 67;
@@ -202,6 +203,25 @@
     outline: 1px solid rgb(255 255 255 / 0.09);
     outline-offset: -1px;
     background-image: url("/frost.svg");
+  }
+}
+
+/* What lies behind an open window: the page stays in sight, dimmed and blurred. */
+@utility behind-window {
+  background-color: rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* An open window: smoked glass. The fields in it are glass too (`--field-bg`).
+   A `fixed` element inside is placed in the window, not on the screen, so photo
+   viewers and other windows open through a portal. */
+@utility window-glass {
+  --field-bg: hsl(var(--card) / 0.6);
+  background-color: hsl(var(--card) / 0.85);
+  backdrop-filter: blur(18px);
+  .dark & {
+    --field-bg: rgb(0 0 0 / 0.28);
+    background-color: rgb(16 16 16 / 0.62);
   }
 }
 

@@ -1,21 +1,21 @@
+import type { UseFormRegister } from "react-hook-form";
+import { Select } from "@/components/ui/Select";
 import { GroupPrivacy, PRIVACY_NAMES } from "@/types/groups.types";
+import type { GroupFormValues } from "./GroupIdentitySection";
 
-export const GroupSettingsSection = ({ register }: any) => (
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div className="md:col-span-2">
-      <label className="block text-sm text-text-secondary mb-2">
-        ვინ ხედავს ჯგუფს
-      </label>
-      <select
-        {...register("privacy")}
-        className="w-full bg-surface-1 border border-border p-3 text-text-secondary text-sm focus:outline-none focus:border-accent/50 transition-colors"
-      >
-        {Object.values(GroupPrivacy).map((privacy) => (
-          <option key={privacy} value={privacy}>
-            {PRIVACY_NAMES[privacy]}
-          </option>
-        ))}
-      </select>
-    </div>
-  </div>
+const PRIVACY_OPTIONS = Object.values(GroupPrivacy).map((value) => ({
+  value,
+  label: PRIVACY_NAMES[value],
+}));
+
+export const GroupSettingsSection = ({
+  register,
+}: {
+  register: UseFormRegister<GroupFormValues>;
+}) => (
+  <Select
+    label="ვინ ხედავს ჯგუფს"
+    options={PRIVACY_OPTIONS}
+    {...register("privacy")}
+  />
 );

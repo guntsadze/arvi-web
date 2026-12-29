@@ -57,7 +57,7 @@ function Drawer({ notifications }: Pick<SidebarProps, "notifications">) {
 
       <div
         className={cn(
-          "fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm transition-opacity duration-300",
+          "fixed inset-0 z-[60] behind-window transition-opacity duration-300",
           isOpen ? "visible opacity-100" : "invisible opacity-0",
         )}
         onClick={close}
@@ -66,7 +66,7 @@ function Drawer({ notifications }: Pick<SidebarProps, "notifications">) {
         onClick={closeAfterLink}
         inert={!isOpen}
         className={cn(
-          "fixed inset-y-0 left-0 z-[70] flex w-84 max-w-[90vw] flex-col bg-background shadow-2xl transition-transform duration-300 ease-in-out",
+          "fixed inset-y-0 left-0 z-[70] flex w-84 max-w-[90vw] flex-col window-glass shadow-2xl transition-transform duration-300 ease-in-out",
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >

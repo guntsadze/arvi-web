@@ -34,14 +34,13 @@ export function MarketFilter() {
     >
       <Input
         type="search"
-        placeholder="ძებნა"
-        aria-label="ძებნა"
+        label="ძებნა"
         leftIcon={<Search size={18} />}
         {...bind("query")}
       />
       <Part title="მანქანა">
-        <FilterSelect label="ყველა მარკა" {...form.makeProps} />
-        <FilterSelect label="ყველა მოდელი" {...form.modelProps} />
+        <FilterSelect label="მარკა" {...form.makeProps} />
+        <FilterSelect label="მოდელი" {...form.modelProps} />
       </Part>
       <Part title="წელი">
         <div className="flex gap-2">
@@ -51,16 +50,8 @@ export function MarketFilter() {
       </Part>
       <Part title="ფასი">
         <div className="flex gap-2">
-          <Input
-            placeholder="დან"
-            aria-label="ფასიდან"
-            {...bindPrice("minPrice")}
-          />
-          <Input
-            placeholder="მდე"
-            aria-label="ფასამდე"
-            {...bindPrice("maxPrice")}
-          />
+          <Input label="დან" aria-label="ფასიდან" {...bindPrice("minPrice")} />
+          <Input label="მდე" aria-label="ფასამდე" {...bindPrice("maxPrice")} />
         </div>
         <SwitchRow
           label="ვალუტა"

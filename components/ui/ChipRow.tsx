@@ -9,7 +9,7 @@ interface ChipRowProps<T> {
   isInline?: boolean;
 }
 
-/** Answers to click instead of a menu. The chosen one is green. */
+/** Answers to click instead of a menu. The chosen one is amber. */
 export const ChipRow = <T extends string | boolean>(props: ChipRowProps<T>) => (
   <div
     role="group"
@@ -32,7 +32,7 @@ export const ChipRow = <T extends string | boolean>(props: ChipRowProps<T>) => (
             // A second click takes the answer back.
             onClick={() => props.onChange(isOn ? null : value)}
             className={cn(
-              "min-h-8 rounded-md px-2.5 py-1 text-left text-xs font-medium transition-colors",
+              "min-h-9 rounded-md px-2 py-1 text-left text-xs @2xl:px-3 @2xl:text-sm font-medium transition-colors",
               isOn
                 ? "bg-primary text-primary-foreground"
                 : "bg-surface-2 text-text-secondary hover:text-text-primary",

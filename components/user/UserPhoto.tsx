@@ -20,7 +20,7 @@ interface UserPhotoProps {
   isSquare?: boolean;
 }
 
-/** A person's photo, round unless asked otherwise, with a green dot while they are online. */
+/** A person's photo, round unless asked otherwise, with an amber dot while they are online. */
 export function UserPhoto({
   avatar,
   isOnline = false,

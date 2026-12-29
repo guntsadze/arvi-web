@@ -1,16 +1,16 @@
 import { useFormContext, useWatch } from "react-hook-form";
-import { CarSilhouette } from "@/components/cars/carForm/CarSilhouette";
 import { carShape } from "@/components/cars/carForm/carShapes";
 import { cn } from "@/lib/utils";
 import type { Inspection } from "@/types/inspection.types";
+import { CarParts } from "./CarParts";
 import {
   INSPECTION_SECTIONS,
   type InspectionSection,
 } from "./inspectionSections";
-import { filledShare } from "./inspectionValues";
-import { PartMark } from "./PartMark";
+import { countAnswers } from "./inspectionValues";
+import { PartName } from "./PartName";
 
-/** What `CarSilhouette` shows of the box the shapes are drawn in. */
+/** What `CarParts` shows of the box the shapes are drawn in. */
 const VIEW = { left: 20, top: 25, width: 400, height: 165 };
 
 interface InspectionCarProps {
@@ -19,60 +19,63 @@ interface InspectionCarProps {
   onOpen: (section: InspectionSection) => void;
 }
 
-/** The car from the side, with a mark on each part that tells how much of it is filled. */
+/** The car from the side. A click on a part of it opens the questions about it. */
 export function InspectionCar({ bodyType, open, onOpen }: InspectionCarProps) {
   const { control } = useFormContext<{ inspection: Inspection }>();
   const inspection = useWatch({ control, name: "inspection" });
-  const { wheels } = carShape(bodyType);
+  const { belt, names, wheels } = carShape(bodyType);
+
+  const middle = (wheels.front + wheels.rear) / 2;
+  // On the part itself, over it, or in the line under the wheels.
+  const places = {
+    cabin: { ...names.cabin, className: "-translate-y-1/2" },
+    body: {
+      x: names.body?.x ?? middle,
+      y: names.body?.y ?? (belt + 142) / 2,
+      className: "-translate-y-1/2",
+    },
+    engine: { ...names.engine, className: "-translate-y-full" },
+    lights: { x: 62, y: 185, className: "" },
+    chassis: { x: middle, y: 185, className: "" },
+  };
 
   return (
-    <div className="rounded-md bg-surface-2/40 px-4 py-6">
-      <div className="relative mx-auto w-full max-w-100">
-        <CarSilhouette bodyType={bodyType} className="w-full" />
+    <div className="@container flex flex-1 items-center rounded-md bg-surface-2/40 px-2 pt-8 pb-12 @sm:px-4">
+      <div className="relative mx-auto w-full max-w-160">
+        <CarParts
+          bodyType={bodyType}
+          chosen={open.part}
+          onChoose={(part) => {
+            const section = INSPECTION_SECTIONS.find(
+              (one) => one.part === part,
+            );
+            if (section) onOpen(section);
+          }}
+        />
         {INSPECTION_SECTIONS.map((section) => {
-          const { x, y } =
-            section.spot === "rearWheel"
-              ? { x: wheels.rear, y: wheels.y }
-              : section.spot;
-          const isOpen = section === open;
+          const { x, y, className } = places[section.part];
           return (
             <button
-              key={section.title}
+              key={section.part}
               type="button"
-              aria-pressed={isOpen}
+              aria-pressed={section === open}
               onClick={() => onOpen(section)}
               style={{
                 left: `${((x - VIEW.left) / VIEW.width) * 100}%`,
                 top: `${((y - VIEW.top) / VIEW.height) * 100}%`,
               }}
-              className="group absolute -translate-x-1/2 -translate-y-1/2"
+              className={cn("group absolute -translate-x-1/2", className)}
             >
-              <PartMark
-                rating={ratingOf(section, inspection)}
-                share={filledShare(section, inspection)}
-                isOpen={isOpen}
+              <PartName
+                title={section.title}
+                {...countAnswers(section, inspection)}
+                isChosen={section === open}
+                isInside={section.part === "body" || section.part === "cabin"}
               />
-              <span
-                className={cn(
-                  "absolute left-1/2 -translate-x-1/2 text-xs font-medium whitespace-nowrap transition-colors",
-                  // The names of the low ones stand under the car.
-                  y > 120 ? "top-full mt-1.5" : "bottom-full mb-1.5",
-                  isOpen
-                    ? "text-text-primary"
-                    : "text-text-secondary group-hover:text-text-primary",
-                )}
-              >
-                {section.title}
-              </span>
             </button>
           );
         })}
       </div>
     </div>
   );
-}
-
-function ratingOf({ fields }: InspectionSection, inspection: Inspection) {
-  const rating = fields.find(({ kind }) => kind === "rating");
-  return Number((rating && inspection[rating.name]) ?? 0);
 }

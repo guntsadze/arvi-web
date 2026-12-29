@@ -47,7 +47,7 @@ export function GarageNameModal(props: GarageNameModalProps) {
       <motion.div
         {...fade}
         onClick={submitting ? undefined : onClose}
-        className="absolute inset-0 bg-background/90 backdrop-blur-sm"
+        className="absolute inset-0 behind-window"
       />
 
       <motion.form
@@ -55,7 +55,7 @@ export function GarageNameModal(props: GarageNameModalProps) {
         onSubmit={handleSubmit}
         role="dialog"
         aria-label={title}
-        className="glass-card relative w-full max-w-md space-y-5 p-6"
+        className="window-glass rounded-md border border-border shadow-2xl relative w-full max-w-md space-y-5 p-6"
       >
         <button
           type="button"

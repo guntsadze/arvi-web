@@ -70,7 +70,7 @@ export function ParkVehicleModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-background/90 backdrop-blur-sm"
+            className="absolute inset-0 behind-window"
           />
 
           <motion.div
@@ -78,7 +78,7 @@ export function ParkVehicleModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="glass-card relative w-full max-w-md p-6"
+            className="window-glass rounded-md border border-border shadow-2xl relative w-full max-w-md p-6"
           >
             <button
               onClick={onClose}

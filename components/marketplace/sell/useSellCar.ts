@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { getErrorMessage } from "@/lib/error-handler";
@@ -15,13 +15,13 @@ export type SellCarForm = Pick<
 export const carTitle = (car: Car) => `${car.year} ${car.make} ${car.model}`;
 
 /**
- * The sale form's state, in two steps: the listing, then the car's condition,
- * which may stay empty. A published listing opens straight away.
+ * The sale form's state. The car's condition opens over the listing at any
+ * time and may stay empty. A published listing opens straight away.
  */
 export function useSellCar(car: Car) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
-  const [step, setStep] = useState<"sale" | "inspection">("sale");
+  const [isInspecting, setIsInspecting] = useState(false);
   const form = useForm<SellCarForm>({
     defaultValues: {
       currency: "GEL",
@@ -31,31 +31,33 @@ export function useSellCar(car: Car) {
     },
   });
 
-  const publish = form.handleSubmit(async ({ inspection, ...sale }) => {
-    setError(null);
-    try {
-      const listing = await marketplaceService.createListing({
-        ...sale,
-        type: "CAR",
-        carId: car.id,
-        title: carTitle(car),
-        inspection: hasAnswers(inspection)
-          ? inspectionToSend(inspection)
-          : undefined,
-      });
-      router.push(`/listings/${listing.id}`);
-    } catch (err) {
-      setError(getErrorMessage(err));
-    }
-  });
+  const publish = form.handleSubmit(
+    async ({ inspection, ...sale }) => {
+      setError(null);
+      try {
+        const listing = await marketplaceService.createListing({
+          ...sale,
+          type: "CAR",
+          carId: car.id,
+          title: carTitle(car),
+          inspection: hasAnswers(inspection)
+            ? inspectionToSend(inspection)
+            : undefined,
+        });
+        router.push(`/listings/${listing.id}`);
+      } catch (err) {
+        setError(getErrorMessage(err));
+      }
+      // What is missing is there.
+    },
+    () => setIsInspecting(false),
+  );
 
-  const goOn = async (event: FormEvent) => {
-    if (step === "inspection") return publish(event);
-    event.preventDefault();
-    if (await form.trigger(["price", "location"], { shouldFocus: true })) {
-      setStep("inspection");
-    }
+  return {
+    form,
+    error,
+    publish,
+    isInspecting,
+    toggleInspection: () => setIsInspecting(!isInspecting),
   };
-
-  return { form, error, step, goOn, goBack: () => setStep("sale") };
 }

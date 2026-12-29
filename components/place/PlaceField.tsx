@@ -12,7 +12,7 @@ export function PlaceField() {
     usePlaceField();
 
   return (
-    <div className="space-y-3">
+    <div className="flex h-full flex-col gap-3">
       <PlaceSearch
         chosen={[place?.address, cityField.value].filter(Boolean).join(", ")}
         error={asksForCity ? undefined : error}
@@ -20,7 +20,7 @@ export function PlaceField() {
         onChoose={choose}
       />
       {asksForCity && <Input label="ქალაქი" error={error} {...cityField} />}
-      <PlaceMap point={place} onPick={pick} className="h-56" />
+      <PlaceMap point={place} onPick={pick} className="min-h-56 flex-1" />
       {place && (
         <Checkbox
           label="ზუსტი ადგილი ყველამ დაინახოს"

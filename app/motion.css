@@ -56,6 +56,15 @@
   }
 }
 
+/* A button that asks to be noticed: a ring goes out from it. */
+@utility blink {
+  animation: blink 1.8s ease-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -93,5 +102,17 @@
   to {
     stroke-dashoffset: 0;
     opacity: 0;
+  }
+}
+
+@keyframes blink {
+  from {
+    background-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-primary) 60%, transparent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 10px transparent;
   }
 }

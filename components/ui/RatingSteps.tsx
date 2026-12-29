@@ -27,7 +27,7 @@ export const RatingSteps = (props: RatingStepsProps) => (
           aria-pressed={step === props.rating}
           onClick={() => props.onChange(step)}
           className={cn(
-            "h-6 flex-1 rounded-md transition-colors",
+            "h-9 flex-1 rounded-md transition-colors",
             step <= props.rating
               ? "bg-primary"
               : "bg-surface-2 hover:bg-surface-1-hover",

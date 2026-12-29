@@ -1,6 +1,7 @@
 import { forwardRef, useId } from "react";
 import type { ForwardedRef, ReactElement, SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
+import { FieldFrame } from "./FieldFrame";
 import type { FormControlProps } from "./types";
 
 export interface SelectOption<TValue extends string = string> {
@@ -10,8 +11,7 @@ export interface SelectOption<TValue extends string = string> {
 }
 
 export interface SelectProps<TValue extends string = string>
-  extends FormControlProps,
-    SelectHTMLAttributes<HTMLSelectElement> {
+  extends FormControlProps, SelectHTMLAttributes<HTMLSelectElement> {
   options: SelectOption<TValue>[];
   placeholder?: string;
 }
@@ -44,27 +44,18 @@ function SelectInner<TValue extends string = string>(
   const selectId = id ?? generatedId;
 
   return (
-    <div className="w-full">
-      {label && (
-        <label
-          htmlFor={selectId}
-          className="mb-1.5 block text-sm font-medium text-text-secondary"
-        >
-          {label}
-        </label>
-      )}
+    <FieldFrame
+      label={label}
+      error={error}
+      helperText={helperText}
+      htmlFor={selectId}
+    >
       <select
         ref={ref}
         id={selectId}
         aria-invalid={!!error}
         defaultValue={props.defaultValue ?? (placeholder ? "" : undefined)}
-        className={cn(
-          "h-10 w-full rounded-md border border-border bg-surface-1 px-3 text-sm text-text-primary transition-colors",
-          "focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          error && "border-error focus:border-error focus:ring-error/20",
-          className,
-        )}
+        className={cn("field-control", className)}
         {...props}
       >
         {placeholder && (
@@ -73,21 +64,22 @@ function SelectInner<TValue extends string = string>(
           </option>
         )}
         {options.map((option) => (
-          <option key={option.value} value={option.value} disabled={option.disabled}>
+          <option
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+          >
             {option.label}
           </option>
         ))}
       </select>
-      {error ? (
-        <p className="mt-1.5 text-sm text-error">{error}</p>
-      ) : helperText ? (
-        <p className="mt-1.5 text-sm text-text-muted">{helperText}</p>
-      ) : null}
-    </div>
+    </FieldFrame>
   );
 }
 
-export const Select = forwardRef(SelectInner) as <TValue extends string = string>(
+export const Select = forwardRef(SelectInner) as <
+  TValue extends string = string,
+>(
   props: SelectProps<TValue> & { ref?: ForwardedRef<HTMLSelectElement> },
 ) => ReactElement;
 

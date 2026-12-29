@@ -7,6 +7,7 @@ import { GroupCard } from "@/components/groups/GroupCard";
 import { GroupForm } from "@/components/groups/groupForm/GroupForm";
 import { GroupCardsSkeleton } from "@/components/loaders/GroupSkeletons";
 import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { cn } from "@/lib/utils";
@@ -28,21 +29,14 @@ export default function GroupsPage() {
     <div className="mx-auto min-h-screen max-w-3xl px-4 py-10">
       <h1 className="sr-only">ჯგუფები</h1>
 
-      <div className="mb-4 flex gap-2">
-        <div className="relative min-w-0 flex-1">
-          <Search
-            size={18}
-            className="absolute top-1/2 left-3 -translate-y-1/2 text-text-secondary"
-          />
-          <input
-            type="search"
-            aria-label="ჯგუფების ძებნა"
-            placeholder="ძებნა..."
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            className="glass h-10 w-full rounded-md border border-border bg-surface-1 pr-3 pl-10 text-sm text-text-primary placeholder:text-text-secondary focus:border-highlight focus:outline-none"
-          />
-        </div>
+      <div className="mb-4 flex items-end gap-2">
+        <Input
+          type="search"
+          label="ჯგუფების ძებნა"
+          leftIcon={<Search size={18} />}
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+        />
         <Button onClick={() => setIsCreating(true)} className="shrink-0">
           <Plus size={18} />
           <span className="max-sm:sr-only">ჯგუფის დამატება</span>

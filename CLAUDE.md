@@ -20,7 +20,7 @@ Talk to the user in Georgian. Be critical, don't just agree.
 - Text the user sees is Georgian.
 - **Text must be readable:** contrast 4.5:1 or more, never smaller than 12px. The
   sizes and what each is for are in `app/globals.css` (`text-2xs` to `text-lg`).
-  `text-accent` is light, `bg-accent` is dark. Green (`bg-primary` with
+  `text-accent` is light, `bg-accent` is dark. Amber (`bg-primary` with
   `text-primary-foreground`) is for main buttons, `bg-highlight` for small marks.
 - **One font:** the device's own (`--font-sans` in `app/globals.css`). No
   `font-mono`, `uppercase`, `italic` or `tracking-*`: in Georgian they look like
@@ -59,10 +59,21 @@ without a service.
 - **Errors:** `getApiErrorMessage(error, fallback)`. `apiClient` rejects with a
   plain `Error`, not an `AxiosError`. Every request needs a failure state: a
   missing `catch` leaves the spinner turning forever.
+- **Behind a window:** the class `behind-window` on the layer that covers the page
+  (dimmed and blurred), never a black background. Only full-screen photos differ.
+- **The window itself:** `window-glass`, smoked glass that the page shows through.
+  Boxes inside it are see-through too, never a solid background.
+- **Form fields:** `Input`, `Textarea`, `Select` and `DateInput` from
+  `components/ui`, always with `label`. The label lies inside like a placeholder
+  and moves onto the frame, so nothing else may name the field above it. Never
+  write a bare `<input>`, `<select>` or `<textarea>` in a form; a new kind of
+  field is built on `FieldFrame` (its styles are in `app/field.css`). Only the
+  chat, comments, the search in the header and the SMS code have their own.
 - **Long lists:** `useInfiniteScroll<T>`.
 - **Uploads:** `useMediaUpload`. **SMS codes:** `useOtpRequest`.
 - **Colours:** the tokens in `app/globals.css`, never hex values. `primary` is
-  the green action colour. `accent` is a quiet grey, not a highlight.
+  the amber action colour, that of the dials in a BMW E90. `accent` is a quiet
+  grey, not a highlight.
   Both themes are there, so never write `text-white` or `bg-black` on a page.
   What lies over a photo or a black backdrop gets the class `dark`.
 - **Corners:** one size for the whole site, `--radius` in `app/globals.css`. Use

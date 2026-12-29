@@ -218,7 +218,7 @@ export const ProfileCarCard = ({
             </div>
           )}
 
-          {/* ── LISTED: სურათზე მსუბუქი მწვანე border glow ── */}
+          {/* ── LISTED: სურათზე მსუბუქი ქარვისფერი border glow ── */}
           {isListed && (
             <div className="absolute inset-0 pointer-events-none border-2 border-success/20" />
           )}

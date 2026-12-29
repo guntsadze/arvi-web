@@ -61,7 +61,7 @@ export const MinimizedChat = ({ chat, index }: FloatingChatProps) => {
         <span
           className={cn(
             "w-1 h-1 rounded-full",
-            online ? "bg-success shadow-[0_0_5px_#22c55e]" : "bg-surface-2",
+            online ? "bg-success shadow-[0_0_5px_hsl(var(--success))]" : "bg-surface-2",
           )}
         />
       </button>

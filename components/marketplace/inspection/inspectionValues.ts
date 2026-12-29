@@ -17,10 +17,11 @@ export const hasAnswers = (inspection: Inspection) =>
   ].some(({ name }) => isAnswered(inspection[name]));
 
 /**
- * How much of a part is filled, from 0 to 1. What is typed does not count: not
- * everyone can measure a tyre, and there may be nothing to write.
+ * How many questions about a part are answered, and of how many. What is typed
+ * does not count: not everyone can measure a tyre, and there may be nothing to
+ * write.
  */
-export function filledShare(
+export function countAnswers(
   { fields }: InspectionSection,
   inspection: Inspection,
 ) {
@@ -28,7 +29,7 @@ export function filledShare(
     ({ kind }) => kind !== "text" && kind !== "number",
   );
   const answered = asked.filter(({ name }) => isAnswered(inspection[name]));
-  return answered.length / asked.length;
+  return { answered: answered.length, asked: asked.length };
 }
 
 /** What was left blank goes as null, so it also clears an older answer. */

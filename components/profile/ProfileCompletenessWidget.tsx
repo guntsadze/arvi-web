@@ -174,7 +174,7 @@ export function ProfileCompletenessWidget({
 
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface-2">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-primary/60 via-primary to-primary/90 shadow-[0_0_10px_-1px_rgba(20,168,0,0.6)] transition-[width] duration-500 ease-out"
+          className="h-full rounded-full bg-gradient-to-r from-primary/60 via-primary to-primary/90 shadow-[0_0_10px_-1px_hsl(var(--primary)/0.6)] transition-[width] duration-500 ease-out"
           style={{ width: `${clampedPercentage}%` }}
         />
       </div>

@@ -12,7 +12,7 @@ export const SwitchRow = (props: SwitchRowProps) => (
   <div
     role="group"
     aria-label={props.label}
-    className="flex rounded-md bg-background p-1"
+    className="flex rounded-md bg-[var(--field-bg,var(--color-background))] p-1"
   >
     {props.options.map(({ value, label }) => {
       const isPicked = value === props.value;

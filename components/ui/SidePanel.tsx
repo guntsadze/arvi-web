@@ -27,7 +27,7 @@ export function SidePanel(props: SidePanelProps) {
         {...fade}
         initial={isInPlace ? false : fade.initial}
         onClick={onClose}
-        className="absolute inset-0 bg-background/80"
+        className="absolute inset-0 behind-window"
       />
       <motion.div
         {...fromRight}
@@ -38,7 +38,7 @@ export function SidePanel(props: SidePanelProps) {
         // React passes events on to a form around it, which would save itself.
         onSubmit={(event) => event.stopPropagation()}
         className={cn(
-          "relative flex h-full w-full flex-col gap-5 overflow-y-auto border-l border-border bg-card p-5",
+          "relative flex h-full w-full flex-col gap-5 overflow-y-auto window-glass border-l border-border p-5",
           wide ? "max-w-2xl" : "max-w-md",
         )}
       >

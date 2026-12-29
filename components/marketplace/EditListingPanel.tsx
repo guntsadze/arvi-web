@@ -103,7 +103,7 @@ export const EditListingPanel = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] behind-window"
           />
 
           <motion.div
@@ -111,10 +111,10 @@ export const EditListingPanel = ({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 260 }}
-            className="fixed right-0 top-0 h-full z-[80] w-full max-w-lg bg-surface-1 border-l border-border flex flex-col shadow-2xl"
+            className="fixed right-0 top-0 h-full z-[80] w-full max-w-lg window-glass border-l border-border flex flex-col shadow-2xl"
           >
             {/* HEADER */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-background shrink-0">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 bg-highlight animate-pulse" />
                 <span className="text-sm font-bold text-accent">
@@ -234,7 +234,7 @@ export const EditListingPanel = ({
             </FormProvider>
 
             {/* FOOTER */}
-            <div className="px-5 py-4 border-t border-border bg-background shrink-0">
+            <div className="px-5 py-4 border-t border-border shrink-0">
               <button
                 type="submit"
                 form="edit-form"
@@ -290,7 +290,7 @@ const Toggle = ({
   register: any;
   checked: boolean;
 }) => (
-  <label className="flex items-center justify-between w-full p-3 bg-background border border-border hover:border-border transition-colors cursor-pointer group">
+  <label className="flex items-center justify-between w-full p-3 bg-(--field-bg) border border-border hover:border-border transition-colors cursor-pointer group">
     {/* დამალული ინპუტი, რომელიც მართავს ფორმის მნიშვნელობას */}
     <input type="checkbox" {...register(name)} className="hidden" />
     <span className="text-sm text-text-secondary">
